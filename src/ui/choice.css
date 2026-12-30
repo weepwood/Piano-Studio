@@ -1,0 +1,191 @@
+.choice,
+.choiceMenu {
+  --focus: #17614e;
+  --highlight: #e4f1ec;
+  --hint: #676f6b;
+  --edge: #d5d8d1;
+  --surface: #fffffc;
+  color: #202e2a;
+  font-variant-numeric: tabular-nums;
+}
+.choice[data-dark],
+.choiceMenu[data-dark] {
+  --focus: #ffdb99;
+  --highlight: #393634;
+  --hint: #aab9c9;
+  --edge: #ffffff26;
+  --surface: #17212f;
+  color: #edf2f8;
+}
+button.choice {
+  justify-content: space-between;
+  background: var(--surface);
+  border: 1px solid var(--edge);
+  gap: 9px;
+  padding: 5px 11px;
+  min-width: 0;
+  font-size: 14px;
+  border-radius: 8px;
+}
+button.choice[data-dark] {
+  background: #ffffff06;
+}
+button.choice[data-popup-open],
+button.choice:hover:not(:disabled) {
+  border-color: color-mix(in srgb, var(--focus) 60%, transparent);
+  color: var(--focus);
+}
+.choiceValue {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-align: left;
+}
+.choice .caret {
+  display: flex;
+  color: var(--hint);
+}
+.choice .caret svg {
+  width: 15px;
+  height: 15px;
+}
+.choice[data-popup-open] .caret {
+  transform: rotate(180deg);
+  color: inherit;
+}
+.choicePos {
+  z-index: 100;
+  outline: 0;
+}
+.choiceMenu {
+  display: flex;
+  flex-direction: column;
+  outline: 0;
+  overflow: hidden;
+  min-width: max(156px, var(--anchor-width));
+  max-width: min(360px, calc(100vw - 24px));
+  max-height: min(368px, var(--available-height));
+  background: var(--surface);
+  border: 1px solid var(--edge);
+  border-radius: 12px;
+  box-shadow:
+    0 14px 36px #0003,
+    0 2px 6px #0001;
+  transform-origin: var(--transform-origin);
+  transition:
+    opacity 180ms var(--ease-out),
+    transform 180ms var(--ease-out);
+}
+.choiceMenu[data-starting-style],
+.choiceMenu[data-ending-style] {
+  opacity: 0;
+  transform: scale(0.96);
+}
+.choiceMenu[data-ending-style] {
+  pointer-events: none;
+}
+.choiceTitle {
+  font-size: 12px;
+  color: var(--hint);
+  border-bottom: 1px solid var(--edge);
+  padding: 9px 14px;
+  letter-spacing: 0.04em;
+}
+.choiceList {
+  padding: 5px;
+  overflow: auto;
+  scrollbar-width: thin;
+  overscroll-behavior: contain;
+  outline: none;
+}
+.choiceRow {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 36px 6px 10px;
+  font-size: 14px;
+  line-height: 1.45;
+  min-height: 36px;
+  border-radius: 7px;
+  outline: none;
+  cursor: pointer;
+  user-select: none;
+  overflow-wrap: anywhere;
+}
+.choiceRow i {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px #fff3;
+}
+.choiceRow small {
+  color: var(--hint);
+  font-size: 12px;
+  margin-left: auto;
+}
+.choiceRow[data-selected] {
+  color: var(--focus);
+  font-weight: 600;
+}
+.choiceRow[data-highlighted] {
+  background: var(--highlight);
+}
+.choiceRow .tick {
+  position: absolute;
+  right: 9px;
+  display: flex;
+}
+.choiceRow .tick svg {
+  width: 16px;
+  height: 16px;
+  stroke-width: 2.25;
+}
+.filters .choice {
+  min-width: 94px;
+  max-width: 156px;
+}
+.setting .choice {
+  max-width: 70%;
+}
+button.speed {
+  font: 14px var(--num);
+  width: 86px;
+}
+@media (pointer: coarse) {
+  .choiceRow {
+    min-height: 44px;
+  }
+}
+@media (max-width: 760px) {
+  .filters button.choice {
+    flex: 1 1 0;
+    min-width: 0;
+    max-width: none;
+    padding-inline: 7px;
+    gap: 2px;
+    font-size: 13px;
+  }
+  .adjust button.speed {
+    width: 66px;
+    min-height: 34px;
+    font-size: 12px;
+    gap: 2px;
+    padding-inline: 6px;
+  }
+}
+@media (max-width: 385px) {
+  .filters button.choice {
+    font-size: 12px;
+    padding-inline: 4px;
+  }
+  .filters button.choice:first-of-type {
+    flex-grow: 1.15;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .choiceMenu[data-starting-style],
+  .choiceMenu[data-ending-style] {
+    transform: none;
+  }
+}

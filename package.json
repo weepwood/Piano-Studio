@@ -1,0 +1,50 @@
+{
+  "name": "xianjian-piano-studio",
+  "version": "1.9.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "tsc --noEmit && vite build && node scripts/pack.mjs",
+    "test": "tsx --test tests/*.test.ts",
+    "preview": "vite preview --host 127.0.0.1",
+    "test:browser": "node tests/browser.mjs",
+    "catalog": "tsx scripts/catalog.ts",
+    "prebuild": "node scripts/vendor.mjs && npm run catalog",
+    "predev": "node scripts/vendor.mjs",
+    "test:playback": "node tests/performance.mjs",
+    "test:voices": "node tests/voices.mjs",
+    "test:stress": "STRESS=1 node tests/stress.mjs",
+    "test:originals": "tsx tests/songbook.mjs --originals",
+    "test:songbook": "tsx tests/songbook.mjs",
+    "test:moonlight": "tsx tests/moonlight.mjs",
+    "test:chain": "node tests/chain.mjs",
+    "test:local": "node tests/local.mjs",
+    "test:repertoire": "node tests/repertoire.mjs",
+    "test:transfer": "node tests/transfer.mjs",
+    "test:stage": "node tests/stage.mjs",
+    "test:tone": "node tests/tone.mjs",
+    "test:levels": "node tests/levels.mjs"
+  },
+  "dependencies": {
+    "@base-ui/react": "1.10.0",
+    "@vexflow-fonts/bravura": "1.0.2",
+    "@xmldom/xmldom": "0.9.12",
+    "fflate": "0.8.4",
+    "lucide-react": "1.97.0",
+    "opensheetmusicdisplay": "3.0.0",
+    "pdfjs-dist": "6.5.438",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.12",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "playwright": "1.65.2",
+    "prettier": "3.10.3",
+    "tsx": "4.23.18",
+    "typescript": "7.1.2",
+    "vite": "8.4.6"
+  }
+}

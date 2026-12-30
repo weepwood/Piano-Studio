@@ -1,0 +1,5722 @@
+{
+ "v1-21": {
+  "size": 150540,
+  "source": "velocity1/A0v1",
+  "rms": 0.030936,
+  "peak": 0.094152,
+  "onset": 0.0018,
+  "sha256": "12a2e49f5418120c5af7719c25fab0031f7b98d7f5a0316546b15c3b8132bb99",
+  "cents": -23.72,
+  "stereoPeak": 0.075
+ },
+ "v2-21": {
+  "size": 155189,
+  "source": "velocity2/A0v2",
+  "rms": 0.057339,
+  "peak": 0.178428,
+  "onset": 0.0059,
+  "sha256": "20d680278b2c16a0aa5c046a6900400dbe41325a60deb287851affa4ecb6b9bc",
+  "cents": -24.12,
+  "stereoPeak": 0.1552
+ },
+ "v3-21": {
+  "size": 159442,
+  "source": "velocity3/A0v3",
+  "rms": 0.069122,
+  "peak": 0.219364,
+  "onset": 0.0051,
+  "sha256": "ce6accf5c78df6daea7dfb8f4bcd34735afbe8d9e4c795eadb6c56dbbb97d032",
+  "cents": -24.23,
+  "stereoPeak": 0.1976
+ },
+ "v4-21": {
+  "size": 163895,
+  "source": "velocity4/A0v4",
+  "rms": 0.08201,
+  "peak": 0.265232,
+  "onset": 0.0043,
+  "sha256": "3648915c9186d652ee59cd2f50984d295651ecd8779bbc216380d6a0f2432d90",
+  "cents": -24.23,
+  "stereoPeak": 0.2369
+ },
+ "v5-21": {
+  "size": 166084,
+  "source": "velocity5/A0v5",
+  "rms": 0.097365,
+  "peak": 0.307915,
+  "onset": 0.007,
+  "sha256": "69734f0fe30632afb391755a27e16994846c5cc4a0cbdb460f982aa2256fcfd6",
+  "cents": -24.21,
+  "stereoPeak": 0.2919
+ },
+ "v6-21": {
+  "size": 168087,
+  "source": "velocity6/A0v6",
+  "rms": 0.106779,
+  "peak": 0.358008,
+  "onset": 0.0067,
+  "sha256": "cbecc174aba9e0d3d7a1a37884cdaf66ea9c29955d78c04241cc75913fe03b6c",
+  "cents": -24.16,
+  "stereoPeak": 0.3186
+ },
+ "v7-21": {
+  "size": 170590,
+  "source": "velocity7/A0v7",
+  "rms": 0.119954,
+  "peak": 0.388089,
+  "onset": 0.0024,
+  "sha256": "2be1e25bc562c86d9de3f5f61f1d5a3c97dc14e0667be709e3c2c72a5ef3771e",
+  "cents": -24.14,
+  "stereoPeak": 0.3543
+ },
+ "v8-21": {
+  "size": 172309,
+  "source": "velocity8/A0v8",
+  "rms": 0.128945,
+  "peak": 0.408118,
+  "onset": 0.0084,
+  "sha256": "91ef3fa32c70bac941a1d377c49b53766139cf3374c7f9388d76049625a208ad",
+  "cents": -24.17,
+  "stereoPeak": 0.3981
+ },
+ "v9-21": {
+  "size": 173141,
+  "source": "velocity9/A0v9",
+  "rms": 0.1345,
+  "peak": 0.438164,
+  "onset": 0.0077,
+  "sha256": "7c5fd019160ba3b9cbe468aec1c4373cdd1e7a85d0de6e0f9d5cbc7e75faef5c",
+  "cents": -24.18,
+  "stereoPeak": 0.4128
+ },
+ "v10-21": {
+  "size": 174263,
+  "source": "velocity10/A0v10",
+  "rms": 0.140738,
+  "peak": 0.471388,
+  "onset": 0.0084,
+  "sha256": "faacb3de9e3ec8d191446214ffce361e80ccbf39984f2b2d6856e8299edb9395",
+  "cents": -24.1,
+  "stereoPeak": 0.4523
+ },
+ "v11-21": {
+  "size": 176401,
+  "source": "velocity11/A0v11",
+  "rms": 0.162272,
+  "peak": 0.530497,
+  "onset": 0.0091,
+  "sha256": "facc96b35ef3fc774f60f9795a9035ce1790493723915ec6c0333f07eb744a58",
+  "cents": -24.25,
+  "stereoPeak": 0.4876
+ },
+ "v12-21": {
+  "size": 177184,
+  "source": "velocity12/A0v12",
+  "rms": 0.171512,
+  "peak": 0.571787,
+  "onset": 0.0083,
+  "sha256": "230f44372ed749bbf17af8f1aa229231416a25ca999bf700f71191fbaa1051ce",
+  "cents": -24.24,
+  "stereoPeak": 0.5196
+ },
+ "v13-21": {
+  "size": 178561,
+  "source": "velocity13/A0v13",
+  "rms": 0.190139,
+  "peak": 0.648551,
+  "onset": 0.0141,
+  "sha256": "726e17ba08bd4387bd56fabe06097e6409be7a413bbbbb6261626db099cdedd2",
+  "cents": -24.18,
+  "stereoPeak": 0.5847
+ },
+ "v14-21": {
+  "size": 179110,
+  "source": "velocity14/A0v14",
+  "rms": 0.195581,
+  "peak": 0.661545,
+  "onset": 0.0123,
+  "sha256": "653854ec70de4f7fc62249e94e35dd021b6094ba1b4f719319ff64993c21d0e9",
+  "cents": -24.26,
+  "stereoPeak": 0.6149
+ },
+ "v15-21": {
+  "size": 181323,
+  "source": "velocity15/A0v15",
+  "rms": 0.224189,
+  "peak": 0.783698,
+  "onset": 0.0036,
+  "sha256": "d56e6f0e270eea24cb9aeae4d07d8400b5db45a71cefe91272b7a7754aaf6bfe",
+  "cents": -24.19,
+  "stereoPeak": 0.7022
+ },
+ "v16-21": {
+  "size": 182886,
+  "source": "velocity16/A0v16",
+  "rms": 0.255591,
+  "peak": 0.89829,
+  "onset": 0.0181,
+  "sha256": "2e921eca107a2367ad17c7b490f341b59d5df674ec54d6c137c141c49bbab8aa",
+  "cents": -23.97,
+  "stereoPeak": 0.8522
+ },
+ "h-21": {
+  "size": 10134,
+  "source": "harmonics/harmV3A0",
+  "rms": 0.001437,
+  "peak": 0.006669,
+  "onset": 0.0029,
+  "sha256": "85bb4165e597db5bdfb461faa7b39e9a29b1cb8cd8cd2176b15dbfe59878648a"
+ },
+ "v1-24": {
+  "size": 151516,
+  "source": "velocity1/C1v1",
+  "rms": 0.048487,
+  "peak": 0.151641,
+  "onset": 0.0154,
+  "sha256": "1c58a5a5f40eec4f9f1d5bac80d46166b55d7d8a750a9bfb5f4d2370448b6702",
+  "cents": -23.21,
+  "stereoPeak": 0.159
+ },
+ "v2-24": {
+  "size": 155353,
+  "source": "velocity2/C1v2",
+  "rms": 0.070435,
+  "peak": 0.22345,
+  "onset": 0.0288,
+  "sha256": "545b17f9fcbb102b5f3501ae7b432e6524a0e476991675bd57e6cf10a2008612",
+  "cents": -23.22,
+  "stereoPeak": 0.2262
+ },
+ "v3-24": {
+  "size": 159358,
+  "source": "velocity3/C1v3",
+  "rms": 0.089998,
+  "peak": 0.279036,
+  "onset": 0.0129,
+  "sha256": "cfac6efbe7f6f9100c6e84d8785f81e57e3b3bfd02c6272282f10d4331c5262c",
+  "cents": -23.29,
+  "stereoPeak": 0.2829
+ },
+ "v4-24": {
+  "size": 162080,
+  "source": "velocity4/C1v4",
+  "rms": 0.098819,
+  "peak": 0.299239,
+  "onset": 0.0294,
+  "sha256": "55c4b06df6f79505b5602dd4e0efda45badcabc120f4054763410ba5624ece60",
+  "cents": -23.26,
+  "stereoPeak": 0.3332
+ },
+ "v5-24": {
+  "size": 162926,
+  "source": "velocity5/C1v5",
+  "rms": 0.104966,
+  "peak": 0.323911,
+  "onset": 0.0238,
+  "sha256": "b9d47e3374982ce982c213ec09aeaddd1537b35f557e8a48d42ba69939dd2f3c",
+  "cents": -23.35,
+  "stereoPeak": 0.3496
+ },
+ "v6-24": {
+  "size": 163455,
+  "source": "velocity6/C1v6",
+  "rms": 0.109768,
+  "peak": 0.337835,
+  "onset": 0.0179,
+  "sha256": "e5020353d421683ab95e1cbfc2b85204531bbdfe2e2d9e9161470494e8af38da",
+  "cents": -23.37,
+  "stereoPeak": 0.3699
+ },
+ "v7-24": {
+  "size": 163003,
+  "source": "velocity7/C1v7",
+  "rms": 0.112778,
+  "peak": 0.353217,
+  "onset": 0.0183,
+  "sha256": "0553d70a7f06fac1ba1e507f6e5f0a6377c91bd6ff7694696e66d3bea9a6141a",
+  "cents": -23.47,
+  "stereoPeak": 0.376
+ },
+ "v8-24": {
+  "size": 164392,
+  "source": "velocity8/C1v8",
+  "rms": 0.122483,
+  "peak": 0.378992,
+  "onset": 0.0181,
+  "sha256": "9df0aa7b3b07670a8484a5e85aa1faae19cdb44218c7e5ca74e2774ffee13994",
+  "cents": -23.43,
+  "stereoPeak": 0.395
+ },
+ "v9-24": {
+  "size": 165978,
+  "source": "velocity9/C1v9",
+  "rms": 0.131021,
+  "peak": 0.41367,
+  "onset": 0.0081,
+  "sha256": "6c7dcced276d92c6730fb780b7a14b3b08187edecf5c61ea8dd519bc1a2cc977",
+  "cents": -23.42,
+  "stereoPeak": 0.4443
+ },
+ "v10-24": {
+  "size": 166976,
+  "source": "velocity10/C1v10",
+  "rms": 0.135136,
+  "peak": 0.437952,
+  "onset": 0.0057,
+  "sha256": "f3a4a530ca63887579a2e8794c51f81a34865ce928530ae58013b9e21a964347",
+  "cents": -23.48,
+  "stereoPeak": 0.46
+ },
+ "v11-24": {
+  "size": 169848,
+  "source": "velocity11/C1v11",
+  "rms": 0.143001,
+  "peak": 0.455024,
+  "onset": 0.0163,
+  "sha256": "bdfffba4e9d43da0fc958d9a813f3a509fe60306adc1b3d0447a96e1184e5caf",
+  "cents": -23.45,
+  "stereoPeak": 0.5013
+ },
+ "v12-24": {
+  "size": 172197,
+  "source": "velocity12/C1v12",
+  "rms": 0.15591,
+  "peak": 0.498802,
+  "onset": 0.0141,
+  "sha256": "1e1f72d74addbd73105216e622972cf86be656cd0ce7feac1ae6d72a411107cd",
+  "cents": -23.52,
+  "stereoPeak": 0.5457
+ },
+ "v13-24": {
+  "size": 174308,
+  "source": "velocity13/C1v13",
+  "rms": 0.170735,
+  "peak": 0.539488,
+  "onset": 0.0218,
+  "sha256": "3331a25093289eafe2b017b43c996a6319e9432e37a97de43a6af0ea2295b5ba",
+  "cents": -23.56,
+  "stereoPeak": 0.5878
+ },
+ "v14-24": {
+  "size": 177824,
+  "source": "velocity14/C1v14",
+  "rms": 0.187317,
+  "peak": 0.620742,
+  "onset": 0.0266,
+  "sha256": "9ae848d4c93d61a3a3ad0f41eda178486561c0fea835f286283e85758d4638e6",
+  "cents": -23.41,
+  "stereoPeak": 0.6744
+ },
+ "v15-24": {
+  "size": 178105,
+  "source": "velocity15/C1v15",
+  "rms": 0.201379,
+  "peak": 0.662572,
+  "onset": 0.0247,
+  "sha256": "b1af8886619aad4180bec7ed2e70c75f6c5f407959cd68176d88e642f389aed5",
+  "cents": -24.13,
+  "stereoPeak": 0.7396
+ },
+ "v16-24": {
+  "size": 178058,
+  "source": "velocity16/C1v16",
+  "rms": 0.223112,
+  "peak": 0.728639,
+  "onset": 0.0226,
+  "sha256": "3170b8673872ca74464c6f1c4939a6df0c64c2c19c7669d127d04a029dba7f00",
+  "cents": -23.92,
+  "stereoPeak": 0.8087
+ },
+ "h-24": {
+  "size": 10083,
+  "source": "harmonics/harmV3C1",
+  "rms": 0.001083,
+  "peak": 0.00394,
+  "onset": 0.0018,
+  "sha256": "206c0380fb75f37bb79537f7d553a49ec2e456d4117fae2e060985e326b3d3c3"
+ },
+ "v1-27": {
+  "size": 171403,
+  "source": "velocity1/D#1v1",
+  "rms": 0.04766,
+  "peak": 0.131509,
+  "onset": 0.0045,
+  "sha256": "55020aa585ef1733447ba59d406c011e4d7ca22d5c0e3eea7689dd2a83b3619f",
+  "cents": -17.29,
+  "stereoPeak": 0.1416
+ },
+ "v2-27": {
+  "size": 183713,
+  "source": "velocity2/D#1v2",
+  "rms": 0.073239,
+  "peak": 0.209342,
+  "onset": 0.0094,
+  "sha256": "89ef8a309f7fd301b27601f51babbdc4a1dcf43c196feaa7286760c7d692dbad",
+  "cents": -17.22,
+  "stereoPeak": 0.2201
+ },
+ "v3-27": {
+  "size": 184339,
+  "source": "velocity3/D#1v3",
+  "rms": 0.074543,
+  "peak": 0.220109,
+  "onset": 0.0045,
+  "sha256": "e9d05eb89a0bfbd8ab4494098670dca4dfb45d47aa6a1d41bc7a35ab6b8e3941",
+  "cents": -17.36,
+  "stereoPeak": 0.2242
+ },
+ "v4-27": {
+  "size": 188631,
+  "source": "velocity4/D#1v4",
+  "rms": 0.087754,
+  "peak": 0.278446,
+  "onset": 0.0157,
+  "sha256": "e70231a95384cc9cfed36044704571baa83ef5d078289755e1529499d9425550",
+  "cents": -17.3,
+  "stereoPeak": 0.2815
+ },
+ "v5-27": {
+  "size": 190220,
+  "source": "velocity5/D#1v5",
+  "rms": 0.102264,
+  "peak": 0.323062,
+  "onset": 0.0093,
+  "sha256": "0f24968757b12d78030b26aada9beb780f83c1e0a5c9c1079b4662fe023d8b6f",
+  "cents": -17.04,
+  "stereoPeak": 0.3228
+ },
+ "v6-27": {
+  "size": 190794,
+  "source": "velocity6/D#1v6",
+  "rms": 0.102236,
+  "peak": 0.317608,
+  "onset": 0.0093,
+  "sha256": "f4a76e1cb36536811543d2868fdadaa956b8b0973d749000a7cf68853a3b4de9",
+  "cents": -17.37,
+  "stereoPeak": 0.3188
+ },
+ "v7-27": {
+  "size": 193732,
+  "source": "velocity7/D#1v7",
+  "rms": 0.119775,
+  "peak": 0.39645,
+  "onset": 0.0039,
+  "sha256": "03254b4e48a18dfd842e21ffd07998a12f04cbdd08d8e90400139aa589c0deb7",
+  "cents": -17.18,
+  "stereoPeak": 0.395
+ },
+ "v8-27": {
+  "size": 196439,
+  "source": "velocity8/D#1v8",
+  "rms": 0.128509,
+  "peak": 0.418746,
+  "onset": 0.0065,
+  "sha256": "b8467c4d92e057c7379eebfd4c8c5f87757661aab7221004b94c1d9b1076bc87",
+  "cents": -17.3,
+  "stereoPeak": 0.4225
+ },
+ "v9-27": {
+  "size": 198576,
+  "source": "velocity9/D#1v9",
+  "rms": 0.145861,
+  "peak": 0.464183,
+  "onset": 0.0107,
+  "sha256": "b3e07029fb72fecfd39eac02679369f331865c49aed4a5ba00af7f9731ed97e3",
+  "cents": -17.03,
+  "stereoPeak": 0.4793
+ },
+ "v10-27": {
+  "size": 199298,
+  "source": "velocity10/D#1v10",
+  "rms": 0.151351,
+  "peak": 0.471889,
+  "onset": 0.0052,
+  "sha256": "b1a07bf7b035c7636f8d1a15c42f2a7844cd95cb18e18571014c77a6da6bfcea",
+  "cents": -17.17,
+  "stereoPeak": 0.4875
+ },
+ "v11-27": {
+  "size": 199406,
+  "source": "velocity11/D#1v11",
+  "rms": 0.153888,
+  "peak": 0.479127,
+  "onset": 0.0058,
+  "sha256": "313031c02b2dec4c6d5eb120df4c84be9146d02321a7e7c934ed613f50cef543",
+  "cents": -17.06,
+  "stereoPeak": 0.481
+ },
+ "v12-27": {
+  "size": 201485,
+  "source": "velocity12/D#1v12",
+  "rms": 0.170553,
+  "peak": 0.531127,
+  "onset": 0.0077,
+  "sha256": "8dddbce378efe80209026d5d5cf461ae18f409d6264654d9e2bdb00a9d8d3e1c",
+  "cents": -17.11,
+  "stereoPeak": 0.5471
+ },
+ "v13-27": {
+  "size": 203046,
+  "source": "velocity13/D#1v13",
+  "rms": 0.180465,
+  "peak": 0.561954,
+  "onset": 0.0097,
+  "sha256": "e8c6cf981ac6c09db9de390260c61f440248f7385a2464ffc81c533956fce38b",
+  "cents": -17.01,
+  "stereoPeak": 0.5713
+ },
+ "v14-27": {
+  "size": 205676,
+  "source": "velocity14/D#1v14",
+  "rms": 0.198697,
+  "peak": 0.621123,
+  "onset": 0.0047,
+  "sha256": "e8746f07293d02ea44654605c7d3908aee4514e351d79534c22ba1c4f295c5bf",
+  "cents": -17.03,
+  "stereoPeak": 0.6502
+ },
+ "v15-27": {
+  "size": 207552,
+  "source": "velocity15/D#1v15",
+  "rms": 0.225231,
+  "peak": 0.711463,
+  "onset": 0.0132,
+  "sha256": "0e96b26b067eb0ec71b78d4c4350513b2d55d2da8cf2b43fda1d78f21f625c88",
+  "cents": -16.95,
+  "stereoPeak": 0.731
+ },
+ "v16-27": {
+  "size": 210707,
+  "source": "velocity16/D#1v16",
+  "rms": 0.255272,
+  "peak": 0.851296,
+  "onset": 0.011,
+  "sha256": "2235051d33cdb1a6fd966d3374d907fd30ac1bc93eb02308292e935cb0d07241",
+  "cents": -17.04,
+  "stereoPeak": 0.8333
+ },
+ "h-27": {
+  "size": 10395,
+  "source": "harmonics/harmV3D#1",
+  "rms": 0.001285,
+  "peak": 0.005593,
+  "onset": 0.0009,
+  "sha256": "0af3c999ddc7da6d3e9d1a58b26be5843f658c6d5b1a10923f1198cfc4fb21a8"
+ },
+ "v1-30": {
+  "size": 133385,
+  "source": "velocity1/F#1v1",
+  "rms": 0.02497,
+  "peak": 0.063455,
+  "onset": 0.0077,
+  "sha256": "56311e664b1292dabe819a4ff05da0b9f700140911171bc0b26ec13d47060d1d",
+  "cents": -10.34,
+  "stereoPeak": 0.0644
+ },
+ "v2-30": {
+  "size": 155612,
+  "source": "velocity2/F#1v2",
+  "rms": 0.06119,
+  "peak": 0.153794,
+  "onset": 0.0075,
+  "sha256": "273910bf729d740f16d131c49cf5c953df705de000ea03de0e599c81ef4222b6",
+  "cents": -10.53,
+  "stereoPeak": 0.1673
+ },
+ "v3-30": {
+  "size": 161552,
+  "source": "velocity3/F#1v3",
+  "rms": 0.079358,
+  "peak": 0.203728,
+  "onset": 0.013,
+  "sha256": "0572060458972adce50e8507f4b7ad5aa63c932f21b9c02214721042639307ca",
+  "cents": -10.5,
+  "stereoPeak": 0.2222
+ },
+ "v4-30": {
+  "size": 166800,
+  "source": "velocity4/F#1v4",
+  "rms": 0.094658,
+  "peak": 0.247329,
+  "onset": 0.007,
+  "sha256": "36b12c727d19493b8757bd612ae37e3c4639c176fafad093d06e1bb49bcdb2c5",
+  "cents": -10.57,
+  "stereoPeak": 0.277
+ },
+ "v5-30": {
+  "size": 171926,
+  "source": "velocity5/F#1v5",
+  "rms": 0.113682,
+  "peak": 0.311109,
+  "onset": 0.0101,
+  "sha256": "be7f88df258b9e81f159d49822c723e2d20c7fed2d10a5518f7bf09bca523494",
+  "cents": -10.6,
+  "stereoPeak": 0.3531
+ },
+ "v6-30": {
+  "size": 172237,
+  "source": "velocity6/F#1v6",
+  "rms": 0.115663,
+  "peak": 0.32382,
+  "onset": 0.0085,
+  "sha256": "f47e0c24e9c16f570e7146a2324d7bfa2082e4cf049c547ce3d5e222dcf81014",
+  "cents": -10.53,
+  "stereoPeak": 0.3751
+ },
+ "v7-30": {
+  "size": 174816,
+  "source": "velocity7/F#1v7",
+  "rms": 0.136315,
+  "peak": 0.369445,
+  "onset": 0.0098,
+  "sha256": "745ad35975bab82e017a72cd3bf01e522ee523beb84ed049a6fc288f634d1064",
+  "cents": -10.58,
+  "stereoPeak": 0.4112
+ },
+ "v8-30": {
+  "size": 176559,
+  "source": "velocity8/F#1v8",
+  "rms": 0.14176,
+  "peak": 0.367447,
+  "onset": 0.0111,
+  "sha256": "8faa4b0f460c83518c72b22ba7246d55ec2a89780d756b98981dd5a89c0a2cf6",
+  "cents": -10.58,
+  "stereoPeak": 0.4236
+ },
+ "v9-30": {
+  "size": 176846,
+  "source": "velocity9/F#1v9",
+  "rms": 0.146127,
+  "peak": 0.398216,
+  "onset": 0.0114,
+  "sha256": "59d94da267da6205a6a2ea23101a85108ffcc24b28ff130be60ba27387f207f1",
+  "cents": -10.52,
+  "stereoPeak": 0.4629
+ },
+ "v10-30": {
+  "size": 178356,
+  "source": "velocity10/F#1v10",
+  "rms": 0.149748,
+  "peak": 0.401722,
+  "onset": 0.0043,
+  "sha256": "111b9e00061770bc09470c0865765b4b93f5b0a02de9c50f657b80e47b9f1144",
+  "cents": -10.55,
+  "stereoPeak": 0.4658
+ },
+ "v11-30": {
+  "size": 178666,
+  "source": "velocity11/F#1v11",
+  "rms": 0.155688,
+  "peak": 0.420699,
+  "onset": 0.0106,
+  "sha256": "812fc31042e33ccdc945c5d59423342febe2dced02ec275b2689d83d2efaafda",
+  "cents": -10.54,
+  "stereoPeak": 0.4878
+ },
+ "v12-30": {
+  "size": 179889,
+  "source": "velocity12/F#1v12",
+  "rms": 0.172524,
+  "peak": 0.481932,
+  "onset": 0.0111,
+  "sha256": "96afab8944f9dc7f45d6c02aedc4408f66023a81f62cfac5348c452fbdbbc436",
+  "cents": -10.55,
+  "stereoPeak": 0.5601
+ },
+ "v13-30": {
+  "size": 181894,
+  "source": "velocity13/F#1v13",
+  "rms": 0.18643,
+  "peak": 0.535923,
+  "onset": 0.0125,
+  "sha256": "6a2a0ea3d2e1b3bba2f76c3083baccd9c921ee29a7e1d1b44b0e72ef549e4dcc",
+  "cents": -10.52,
+  "stereoPeak": 0.6233
+ },
+ "v14-30": {
+  "size": 194414,
+  "source": "velocity14/F#1v14",
+  "rms": 0.21126,
+  "peak": 0.616532,
+  "onset": 0.0132,
+  "sha256": "2c0de8a07fae7da6b0bd69e756ad6696214621c737bef192dab4f279f4164185",
+  "cents": -10.55,
+  "stereoPeak": 0.6959
+ },
+ "v15-30": {
+  "size": 185721,
+  "source": "velocity15/F#1v15",
+  "rms": 0.222637,
+  "peak": 0.629059,
+  "onset": 0.0131,
+  "sha256": "7a56ed7deb4990e17b9e350651cbc9c39b70d21b9b66c045133ec5e250115975",
+  "cents": -10.56,
+  "stereoPeak": 0.7259
+ },
+ "v16-30": {
+  "size": 189290,
+  "source": "velocity16/F#1v16",
+  "rms": 0.258492,
+  "peak": 0.74047,
+  "onset": 0.0126,
+  "sha256": "d9725c0eb5443680d85eb6892a86ba4e5fc53ce6896c38de8f50af16cc0c651b",
+  "cents": -10.54,
+  "stereoPeak": 0.8408
+ },
+ "h-30": {
+  "size": 10577,
+  "source": "harmonics/harmV3F#1",
+  "rms": 0.001164,
+  "peak": 0.0063,
+  "onset": 0.0022,
+  "sha256": "a5651c1b7adcc71be349924b6134aa6daaf8c43f7894f64e2e1a7bb15b1dfa68"
+ },
+ "v1-33": {
+  "size": 153614,
+  "source": "velocity1/A1v1",
+  "rms": 0.027875,
+  "peak": 0.078055,
+  "onset": 0.0016,
+  "sha256": "1dfe13793e6a99d852f0220dcfde9ca4d1b184b85dfb64bc38a524ecb3d8c53d",
+  "cents": -7.05,
+  "stereoPeak": 0.0897
+ },
+ "v2-33": {
+  "size": 163431,
+  "source": "velocity2/A1v2",
+  "rms": 0.049653,
+  "peak": 0.138591,
+  "onset": 0.0053,
+  "sha256": "c379936e905b0bac5a216d6231ec7cc5dacac2ac6cea47946e7ee6b20a0929ca",
+  "cents": -7.11,
+  "stereoPeak": 0.1637
+ },
+ "v3-33": {
+  "size": 167062,
+  "source": "velocity3/A1v3",
+  "rms": 0.067338,
+  "peak": 0.200791,
+  "onset": 0.0019,
+  "sha256": "21ff5f91d83e31b88f872729b2bc8980d2614b76f7040b045a8f135e9237c55e",
+  "cents": -7.27,
+  "stereoPeak": 0.2141
+ },
+ "v4-33": {
+  "size": 170938,
+  "source": "velocity4/A1v4",
+  "rms": 0.080634,
+  "peak": 0.248515,
+  "onset": 0.0016,
+  "sha256": "8b445af105e77392c8896a9a276a76e711fd166ae4100e0f7aa382d329aada61",
+  "cents": -7.26,
+  "stereoPeak": 0.2658
+ },
+ "v5-33": {
+  "size": 176301,
+  "source": "velocity5/A1v5",
+  "rms": 0.090242,
+  "peak": 0.28765,
+  "onset": 0.0011,
+  "sha256": "b1512a30d9fba3b915623e00a53347cd20b0821a83ac9d6bd72e011be08c01a1",
+  "cents": -7.29,
+  "stereoPeak": 0.2954
+ },
+ "v6-33": {
+  "size": 179294,
+  "source": "velocity6/A1v6",
+  "rms": 0.105015,
+  "peak": 0.339275,
+  "onset": 0.0064,
+  "sha256": "8fe8a8d204804ec8088c0c236569603b908f7cfbc4b8a9fac40c4e6d520dcfe0",
+  "cents": -7.32,
+  "stereoPeak": 0.3446
+ },
+ "v7-33": {
+  "size": 175650,
+  "source": "velocity7/A1v7",
+  "rms": 0.104639,
+  "peak": 0.332455,
+  "onset": 0.0069,
+  "sha256": "a771b121c2177ea92920d79a0f6e50f1a5108dc125aca4601269317bfdb7b219",
+  "cents": -7.29,
+  "stereoPeak": 0.3367
+ },
+ "v8-33": {
+  "size": 176378,
+  "source": "velocity8/A1v8",
+  "rms": 0.111438,
+  "peak": 0.362464,
+  "onset": 0.0044,
+  "sha256": "bcc4cd009dce1abe4fc6b1da2943b353bf5f9544f7251462f7dd12624062cf96",
+  "cents": -7.32,
+  "stereoPeak": 0.3658
+ },
+ "v9-33": {
+  "size": 176637,
+  "source": "velocity9/A1v9",
+  "rms": 0.114261,
+  "peak": 0.365832,
+  "onset": 0.0029,
+  "sha256": "a7f67efa3996fcb15792bfda494738e54458d0ba46c19b7407398226618807ea",
+  "cents": -7.35,
+  "stereoPeak": 0.3811
+ },
+ "v10-33": {
+  "size": 177522,
+  "source": "velocity10/A1v10",
+  "rms": 0.119141,
+  "peak": 0.398788,
+  "onset": 0.0061,
+  "sha256": "d843fad7045ae736fb5e40fb1b7a1ab69ffb1b5c6d9bb6064aa5486125a6e5a8",
+  "cents": -7.28,
+  "stereoPeak": 0.4029
+ },
+ "v11-33": {
+  "size": 178431,
+  "source": "velocity11/A1v11",
+  "rms": 0.133977,
+  "peak": 0.454244,
+  "onset": 0.0041,
+  "sha256": "b58d7b743fc8e7a84e396cb6650cc01e4f03cb87994919c5cc47966da0f5a2a2",
+  "cents": -7.31,
+  "stereoPeak": 0.4473
+ },
+ "v12-33": {
+  "size": 181037,
+  "source": "velocity12/A1v12",
+  "rms": 0.150998,
+  "peak": 0.514092,
+  "onset": 0.0041,
+  "sha256": "37ccad3f1209a980fb29875b6e0b6ce7f0ac7236a38d81ac7d3476de35c4295b",
+  "cents": -7.24,
+  "stereoPeak": 0.5201
+ },
+ "v13-33": {
+  "size": 183898,
+  "source": "velocity13/A1v13",
+  "rms": 0.162554,
+  "peak": 0.577735,
+  "onset": 0.0033,
+  "sha256": "9fb335442f54573119d1d21a3e185c60508caf8e4d1e9d576facd8e32509e1a9",
+  "cents": -7.24,
+  "stereoPeak": 0.5687
+ },
+ "v14-33": {
+  "size": 185878,
+  "source": "velocity14/A1v14",
+  "rms": 0.187282,
+  "peak": 0.6558,
+  "onset": 0.0059,
+  "sha256": "32d2c2cdc20eec0ee7c1cec139ae0ecdd3bb480de4607082f658feb537d06486",
+  "cents": -7.24,
+  "stereoPeak": 0.6661
+ },
+ "v15-33": {
+  "size": 187754,
+  "source": "velocity15/A1v15",
+  "rms": 0.217714,
+  "peak": 0.74282,
+  "onset": 0.0054,
+  "sha256": "2143ada93d653a3f73704a5cb09f3d2d3e2e1d1e2cd7533bae24e46f8f1d7226",
+  "cents": -7.19,
+  "stereoPeak": 0.7724
+ },
+ "v16-33": {
+  "size": 205841,
+  "source": "velocity16/A1v16",
+  "rms": 0.223684,
+  "peak": 0.791368,
+  "onset": 0.0046,
+  "sha256": "91f9148e16f3ff89e5f4197bd3a54f2e66986144bd027b6a5f8654a234d47acd",
+  "cents": -7.17,
+  "stereoPeak": 0.8186
+ },
+ "h-33": {
+  "size": 10655,
+  "source": "harmonics/harmV3A1",
+  "rms": 0.001092,
+  "peak": 0.005059,
+  "onset": 0.001,
+  "sha256": "ea829a72290cb206a181c2ae536934c9323d711579a3519aaba2469513f906a5"
+ },
+ "v1-36": {
+  "size": 151501,
+  "source": "velocity1/C2v1",
+  "rms": 0.018245,
+  "peak": 0.051953,
+  "onset": 0.0022,
+  "sha256": "eced05c10f3e4f6156f1130d55a5bb3e3e71c7259073e309cb7091ce5e56f39e",
+  "cents": -11.15,
+  "stereoPeak": 0.0727
+ },
+ "v2-36": {
+  "size": 166770,
+  "source": "velocity2/C2v2",
+  "rms": 0.046254,
+  "peak": 0.115666,
+  "onset": 0.0063,
+  "sha256": "d9855e959edf8cc9d501a4023f3994e9b5658ee6ffed14d1c90df1cb6c385a37",
+  "cents": -11.23,
+  "stereoPeak": 0.172
+ },
+ "v3-36": {
+  "size": 170990,
+  "source": "velocity3/C2v3",
+  "rms": 0.062036,
+  "peak": 0.164659,
+  "onset": 0.0021,
+  "sha256": "a60e74fe062d327e0bbcf2e21e37e1fcec596e69d50802b7ef46703d29a0fdde",
+  "cents": -10.57,
+  "stereoPeak": 0.2375
+ },
+ "v4-36": {
+  "size": 173384,
+  "source": "velocity4/C2v4",
+  "rms": 0.071391,
+  "peak": 0.193799,
+  "onset": 0.0088,
+  "sha256": "77a9c8fb04b266b7e4c33d4f7992e18492afd6836029b9210a39a5b1f15bf774",
+  "cents": -10.31,
+  "stereoPeak": 0.2766
+ },
+ "v5-36": {
+  "size": 176794,
+  "source": "velocity5/C2v5",
+  "rms": 0.080758,
+  "peak": 0.220034,
+  "onset": 0.0029,
+  "sha256": "745fa20022ed3b47e06ca28cce4a5e0c4498e66abc657bd65a2c7bf0f190e767",
+  "cents": -10.08,
+  "stereoPeak": 0.3222
+ },
+ "v6-36": {
+  "size": 177759,
+  "source": "velocity6/C2v6",
+  "rms": 0.085346,
+  "peak": 0.231532,
+  "onset": 0.0014,
+  "sha256": "de036d97890f6c8cc2d4e542f2d56bd5a6d57f18c0217254731747d87db11a03",
+  "cents": -9.94,
+  "stereoPeak": 0.3321
+ },
+ "v7-36": {
+  "size": 179498,
+  "source": "velocity7/C2v7",
+  "rms": 0.0936,
+  "peak": 0.252929,
+  "onset": 0.0074,
+  "sha256": "6bb3d2434b7785e4ae242a258eecc5068f820178fa6fd388d5601fdae0b0b5c3",
+  "cents": -9.77,
+  "stereoPeak": 0.3665
+ },
+ "v8-36": {
+  "size": 181528,
+  "source": "velocity8/C2v8",
+  "rms": 0.100395,
+  "peak": 0.270591,
+  "onset": 0.0068,
+  "sha256": "834d5119bd1bc74cf4ba88aff4634b6af8129b7fc0a9b637b6095cf841d03c17",
+  "cents": -9.61,
+  "stereoPeak": 0.3638
+ },
+ "v9-36": {
+  "size": 184545,
+  "source": "velocity9/C2v9",
+  "rms": 0.107444,
+  "peak": 0.298506,
+  "onset": 0.0063,
+  "sha256": "33a3c78c1519dc5e6f3fdf68aab673782b0e4881396bb22d8759949eaea8abff",
+  "cents": -9.53,
+  "stereoPeak": 0.4123
+ },
+ "v10-36": {
+  "size": 184287,
+  "source": "velocity10/C2v10",
+  "rms": 0.117351,
+  "peak": 0.309504,
+  "onset": 0.0079,
+  "sha256": "c91ceca108cab1353f377590056a46e3216ca7f2c8d26ae4b61bd570429cfb66",
+  "cents": -9.4,
+  "stereoPeak": 0.4327
+ },
+ "v11-36": {
+  "size": 186291,
+  "source": "velocity11/C2v11",
+  "rms": 0.127865,
+  "peak": 0.357387,
+  "onset": 0.0066,
+  "sha256": "958954e68a3d86c0a0a1826d6ec1f929df596c63eebb7ea98f86ef6b3933c7ac",
+  "cents": -9.37,
+  "stereoPeak": 0.4862
+ },
+ "v12-36": {
+  "size": 187957,
+  "source": "velocity12/C2v12",
+  "rms": 0.136827,
+  "peak": 0.403351,
+  "onset": 0.0037,
+  "sha256": "3344d65c118a1e5a7da736637595c5774dcd8eedb566dcd8bf29cc9a6819a28b",
+  "cents": -9.3,
+  "stereoPeak": 0.5513
+ },
+ "v13-36": {
+  "size": 190695,
+  "source": "velocity13/C2v13",
+  "rms": 0.157891,
+  "peak": 0.455758,
+  "onset": 0.0065,
+  "sha256": "bff942794c86f983d4e7bd11ae155ee39f95be3cd40db6c8fb4736c6bc92602a",
+  "cents": -9.21,
+  "stereoPeak": 0.5863
+ },
+ "v14-36": {
+  "size": 192879,
+  "source": "velocity14/C2v14",
+  "rms": 0.17185,
+  "peak": 0.465571,
+  "onset": 0.0041,
+  "sha256": "b2ab16242380e30bb1b26559af0628166864491a78c4a3a300944d80394e0f71",
+  "cents": -9.18,
+  "stereoPeak": 0.6424
+ },
+ "v15-36": {
+  "size": 195587,
+  "source": "velocity15/C2v15",
+  "rms": 0.201783,
+  "peak": 0.567116,
+  "onset": 0.0048,
+  "sha256": "827db715271c51420842e91fafc4b34b8006b825da8ba0dd903a59fbdf585f97",
+  "cents": -9.18,
+  "stereoPeak": 0.7553
+ },
+ "v16-36": {
+  "size": 197307,
+  "source": "velocity16/C2v16",
+  "rms": 0.226559,
+  "peak": 0.647219,
+  "onset": 0.0074,
+  "sha256": "f22139881d86d960c0fa66d39ae65fb65edd5a6b7b017920083f121610cea890",
+  "cents": -9.16,
+  "stereoPeak": 0.8404
+ },
+ "h-36": {
+  "size": 10577,
+  "source": "harmonics/harmV3C2",
+  "rms": 0.00101,
+  "peak": 0.005384,
+  "onset": 0.0014,
+  "sha256": "9c8016850ba854be5f33e2911f4482db881c21f9926446f513e239a4e69d5cbe"
+ },
+ "v1-39": {
+  "size": 176010,
+  "source": "velocity1/D#2v1",
+  "rms": 0.047113,
+  "peak": 0.143025,
+  "onset": 0.0047,
+  "sha256": "f27662b99733b68fca69c94dc06ba9762d22967cb78cfb84de3ab788878b2bbd",
+  "cents": -11.38,
+  "stereoPeak": 0.1463
+ },
+ "v2-39": {
+  "size": 179161,
+  "source": "velocity2/D#2v2",
+  "rms": 0.061926,
+  "peak": 0.177724,
+  "onset": 0.0028,
+  "sha256": "2c08fb95ddbbd2e93fc8ca0e71056604d86504e166fe23379bed5493671f5bd5",
+  "cents": -11.19,
+  "stereoPeak": 0.1814
+ },
+ "v3-39": {
+  "size": 181999,
+  "source": "velocity3/D#2v3",
+  "rms": 0.085037,
+  "peak": 0.265361,
+  "onset": 0.0021,
+  "sha256": "20481cbe9f022afa7f4dc4b08c43d07c4d540f95ad8e928f75032e2802e3f2d8",
+  "cents": -11.09,
+  "stereoPeak": 0.2648
+ },
+ "v4-39": {
+  "size": 184028,
+  "source": "velocity4/D#2v4",
+  "rms": 0.095982,
+  "peak": 0.279283,
+  "onset": 0.0014,
+  "sha256": "1f0fd815293f686fd5f7b0d72bd8597fb4289a07688a983a30c329f09489c83d",
+  "cents": -10.9,
+  "stereoPeak": 0.2857
+ },
+ "v5-39": {
+  "size": 184937,
+  "source": "velocity5/D#2v5",
+  "rms": 0.103478,
+  "peak": 0.309424,
+  "onset": 0.0026,
+  "sha256": "0485f72edf39af7d1338a252c8ae8a5d65c69650bce4623fb4451473e7d2d045",
+  "cents": -10.87,
+  "stereoPeak": 0.3131
+ },
+ "v6-39": {
+  "size": 185926,
+  "source": "velocity6/D#2v6",
+  "rms": 0.110393,
+  "peak": 0.341799,
+  "onset": 0.0045,
+  "sha256": "434f0798fc4c90ef17cdb89df2801f0bcce1bc0aabfe69ae12070301b036758d",
+  "cents": -10.95,
+  "stereoPeak": 0.3353
+ },
+ "v7-39": {
+  "size": 186316,
+  "source": "velocity7/D#2v7",
+  "rms": 0.11605,
+  "peak": 0.343557,
+  "onset": 0.0041,
+  "sha256": "11bfc3a4509ce60f18a00fa7090731cd8eb1f686f2f1764d36457310a1caf290",
+  "cents": -10.93,
+  "stereoPeak": 0.3419
+ },
+ "v8-39": {
+  "size": 187878,
+  "source": "velocity8/D#2v8",
+  "rms": 0.123617,
+  "peak": 0.37187,
+  "onset": 0.0068,
+  "sha256": "8210da4320a2f66a8c15c8be5ae5c8c175dec69c7a188958c9f4da9915b887ab",
+  "cents": -10.96,
+  "stereoPeak": 0.3649
+ },
+ "v9-39": {
+  "size": 187902,
+  "source": "velocity9/D#2v9",
+  "rms": 0.129939,
+  "peak": 0.393182,
+  "onset": 0.0059,
+  "sha256": "22fc094fa554b7cd2eb0c9ffc0683406e84901e902c0d6aac810eff8e11d4fe6",
+  "cents": -11.02,
+  "stereoPeak": 0.4054
+ },
+ "v10-39": {
+  "size": 188916,
+  "source": "velocity10/D#2v10",
+  "rms": 0.134596,
+  "peak": 0.402198,
+  "onset": 0.0069,
+  "sha256": "709fd0e8fb0200ea87e82cee0c3234d5af38c017f010e9e438e2ab31c2603f12",
+  "cents": -10.9,
+  "stereoPeak": 0.4153
+ },
+ "v11-39": {
+  "size": 189620,
+  "source": "velocity11/D#2v11",
+  "rms": 0.138739,
+  "peak": 0.428475,
+  "onset": 0.0042,
+  "sha256": "a361758f271e5e4bb56a3c750d932f086458a793bca9542fdffffd3276bdcae5",
+  "cents": -10.92,
+  "stereoPeak": 0.4527
+ },
+ "v12-39": {
+  "size": 191778,
+  "source": "velocity12/D#2v12",
+  "rms": 0.148455,
+  "peak": 0.462581,
+  "onset": 0.0052,
+  "sha256": "2b30174b56f1111806d4150c259114708101640dcecaaae6956599bec8d12dac",
+  "cents": -10.87,
+  "stereoPeak": 0.476
+ },
+ "v13-39": {
+  "size": 193265,
+  "source": "velocity13/D#2v13",
+  "rms": 0.168773,
+  "peak": 0.552146,
+  "onset": 0.0062,
+  "sha256": "ed949b92811d199741bd479fc08a1ee6122f924ed11b6d67fd4facb38fb91c55",
+  "cents": -10.97,
+  "stereoPeak": 0.551
+ },
+ "v14-39": {
+  "size": 195191,
+  "source": "velocity14/D#2v14",
+  "rms": 0.192388,
+  "peak": 0.60799,
+  "onset": 0.0097,
+  "sha256": "3050c7b6a24fd4b06f84588ec5ca9857127af75d2ead363871974d52480392e9",
+  "cents": -10.99,
+  "stereoPeak": 0.6401
+ },
+ "v15-39": {
+  "size": 198109,
+  "source": "velocity15/D#2v15",
+  "rms": 0.213975,
+  "peak": 0.688797,
+  "onset": 0.0091,
+  "sha256": "bf60704a84f92d13000d901399165987561e9e133b321ec83cfd5c8bb24dfcbd",
+  "cents": -10.88,
+  "stereoPeak": 0.7082
+ },
+ "v16-39": {
+  "size": 200347,
+  "source": "velocity16/D#2v16",
+  "rms": 0.240939,
+  "peak": 0.78168,
+  "onset": 0.0089,
+  "sha256": "1fe1ec3b5d3f58c7475cb3797cef01c2c347d6ae131075505d926e10cab64fd7",
+  "cents": -10.72,
+  "stereoPeak": 0.8575
+ },
+ "h-39": {
+  "size": 10342,
+  "source": "harmonics/harmV3D#2",
+  "rms": 0.001008,
+  "peak": 0.004696,
+  "onset": 0.0008,
+  "sha256": "3cd2ed61d2ac4d30bb68a4a2f97309dd413fb423d101800400d0313cbe82051b"
+ },
+ "v1-42": {
+  "size": 159582,
+  "source": "velocity1/F#2v1",
+  "rms": 0.0345,
+  "peak": 0.075648,
+  "onset": 0.0018,
+  "sha256": "a9c3a6e4619e7746c0e2c9c9f29e5dcfe038be5841715da0c217dfba1cfecdf3",
+  "cents": -5.17,
+  "stereoPeak": 0.0877
+ },
+ "v2-42": {
+  "size": 163846,
+  "source": "velocity2/F#2v2",
+  "rms": 0.058005,
+  "peak": 0.139164,
+  "onset": 0.0068,
+  "sha256": "bad0b58d2647d1dbdd688bc8b3ecd010b89cf1f2ef4e65a56ccac354ee35a701",
+  "cents": -5.37,
+  "stereoPeak": 0.1573
+ },
+ "v3-42": {
+  "size": 169016,
+  "source": "velocity3/F#2v3",
+  "rms": 0.07886,
+  "peak": 0.196517,
+  "onset": 0.0076,
+  "sha256": "b1e5e595c149ab9e7362e295b3a15e1b0ffaa30ed429c4a72d5ae511f4891146",
+  "cents": -5.41,
+  "stereoPeak": 0.2213
+ },
+ "v4-42": {
+  "size": 171853,
+  "source": "velocity4/F#2v4",
+  "rms": 0.086659,
+  "peak": 0.218179,
+  "onset": 0.0025,
+  "sha256": "8f7afae8248c270f0fda67578ef119b97c9390db2118a099e564563b80baa26e",
+  "cents": -5.37,
+  "stereoPeak": 0.2498
+ },
+ "v5-42": {
+  "size": 172867,
+  "source": "velocity5/F#2v5",
+  "rms": 0.096138,
+  "peak": 0.23579,
+  "onset": 0.0037,
+  "sha256": "1bfdcb94fbe7b2e42cfb66be9ff66e0eb90130a5deeae96aea92bf469859a966",
+  "cents": -5.38,
+  "stereoPeak": 0.2721
+ },
+ "v6-42": {
+  "size": 174663,
+  "source": "velocity6/F#2v6",
+  "rms": 0.107072,
+  "peak": 0.28005,
+  "onset": 0.0039,
+  "sha256": "bfce5bc07d87f8c8f4865c240e7ae468b29b6209e313e568b281e7a6c328c7cc",
+  "cents": -5.39,
+  "stereoPeak": 0.3199
+ },
+ "v7-42": {
+  "size": 176900,
+  "source": "velocity7/F#2v7",
+  "rms": 0.115793,
+  "peak": 0.293152,
+  "onset": 0.0081,
+  "sha256": "5746186f2846de28ff8218d2d11e8887e59f533772f912e8765321a4c451dc9c",
+  "cents": -5.35,
+  "stereoPeak": 0.3454
+ },
+ "v8-42": {
+  "size": 178436,
+  "source": "velocity8/F#2v8",
+  "rms": 0.131276,
+  "peak": 0.333861,
+  "onset": 0.0049,
+  "sha256": "924ba20db72e7ceeda52e60b010aaf8c420b7272dc76ded0e779d47e20bcd777",
+  "cents": -5.39,
+  "stereoPeak": 0.3844
+ },
+ "v9-42": {
+  "size": 178438,
+  "source": "velocity9/F#2v9",
+  "rms": 0.135094,
+  "peak": 0.34833,
+  "onset": 0.0088,
+  "sha256": "ca7844da6dafc697c67c576b8c2a4340b67b8171cceb06183efe557b2ab87a86",
+  "cents": -5.38,
+  "stereoPeak": 0.3953
+ },
+ "v10-42": {
+  "size": 180806,
+  "source": "velocity10/F#2v10",
+  "rms": 0.145156,
+  "peak": 0.384952,
+  "onset": 0.0094,
+  "sha256": "cc456d3cc2516814a03b9a5ae0b9ea856a08f942be32d214bec0ce7416806261",
+  "cents": -5.42,
+  "stereoPeak": 0.4517
+ },
+ "v11-42": {
+  "size": 181636,
+  "source": "velocity11/F#2v11",
+  "rms": 0.151799,
+  "peak": 0.402232,
+  "onset": 0.0074,
+  "sha256": "88256a15e9b518065d1f16839be8df7ce473a72c2b5c52d9a694a6a5a277f722",
+  "cents": -5.41,
+  "stereoPeak": 0.4739
+ },
+ "v12-42": {
+  "size": 182418,
+  "source": "velocity12/F#2v12",
+  "rms": 0.158592,
+  "peak": 0.407856,
+  "onset": 0.0094,
+  "sha256": "fd5df868e7f10e25ed58866a7e0a8655829d5b6f9a563dc6bcef42e0058f83d6",
+  "cents": -5.45,
+  "stereoPeak": 0.4868
+ },
+ "v13-42": {
+  "size": 185306,
+  "source": "velocity13/F#2v13",
+  "rms": 0.187058,
+  "peak": 0.497337,
+  "onset": 0.0089,
+  "sha256": "5cfb1bd05247d039613e3cddf319767c6811fb830523124ae028761eab5aa849",
+  "cents": -5.49,
+  "stereoPeak": 0.572
+ },
+ "v14-42": {
+  "size": 187365,
+  "source": "velocity14/F#2v14",
+  "rms": 0.203293,
+  "peak": 0.542162,
+  "onset": 0.0082,
+  "sha256": "dfafb2e505e875041df8b9928b636686c49dd864b8333df8453ae6520375f22f",
+  "cents": -5.51,
+  "stereoPeak": 0.6768
+ },
+ "v15-42": {
+  "size": 190516,
+  "source": "velocity15/F#2v15",
+  "rms": 0.23544,
+  "peak": 0.607629,
+  "onset": 0.0074,
+  "sha256": "132e1bb84d6c3e1cca40dd61336e3122c7e3e650d174314d44b638b9902e2dda",
+  "cents": -5.48,
+  "stereoPeak": 0.7573
+ },
+ "v16-42": {
+  "size": 193041,
+  "source": "velocity16/F#2v16",
+  "rms": 0.272434,
+  "peak": 0.68666,
+  "onset": 0.0067,
+  "sha256": "04afea7b428c7d10634399ca51aed84737c9a99e148583c8b65d6ae3d2c8521b",
+  "cents": -5.47,
+  "stereoPeak": 0.8522
+ },
+ "h-42": {
+  "size": 10423,
+  "source": "harmonics/harmV3F#2",
+  "rms": 0.000932,
+  "peak": 0.004114,
+  "onset": 0.0018,
+  "sha256": "e9b89c1799123348251ae380245801f770eb0b7a386a9f5dfc037b2ac0d1a42c"
+ },
+ "v1-45": {
+  "size": 121873,
+  "source": "velocity1/A2v1",
+  "rms": 0.030567,
+  "peak": 0.095656,
+  "onset": 0.0072,
+  "sha256": "8e7c36396548c8991551e3e7ef4ca784910fe472e58dc0015f99192cd99a517a",
+  "cents": -5.49,
+  "stereoPeak": 0.0744
+ },
+ "v2-45": {
+  "size": 129210,
+  "source": "velocity2/A2v2",
+  "rms": 0.054563,
+  "peak": 0.1702,
+  "onset": 0.0046,
+  "sha256": "d38df752f694facee9bdb3c9b8eca410a66aeb152ad97de6fbaeb13ac29776be",
+  "cents": -5.61,
+  "stereoPeak": 0.1478
+ },
+ "v3-45": {
+  "size": 131842,
+  "source": "velocity3/A2v3",
+  "rms": 0.066463,
+  "peak": 0.215878,
+  "onset": 0.0018,
+  "sha256": "6d16e60c4194db95f976f838779e9dbb1e9f77c10184b4ef22157afcb8a3b316",
+  "cents": -5.61,
+  "stereoPeak": 0.1886
+ },
+ "v4-45": {
+  "size": 132337,
+  "source": "velocity4/A2v4",
+  "rms": 0.078715,
+  "peak": 0.253298,
+  "onset": 0.0017,
+  "sha256": "883f49fa3c4817ec4146084fab7724b1bbc57da4966ba818898051dc5cc9b0aa",
+  "cents": -5.62,
+  "stereoPeak": 0.2285
+ },
+ "v5-45": {
+  "size": 133664,
+  "source": "velocity5/A2v5",
+  "rms": 0.085785,
+  "peak": 0.276915,
+  "onset": 0.0089,
+  "sha256": "8e3c6aea02e46af4284d2323af957f505a6cf0a46ee1f55e1a778509e00f366c",
+  "cents": -5.61,
+  "stereoPeak": 0.2593
+ },
+ "v6-45": {
+  "size": 133584,
+  "source": "velocity6/A2v6",
+  "rms": 0.09239,
+  "peak": 0.294372,
+  "onset": 0.004,
+  "sha256": "79c94026e0e9de2971339d5688fcb92750bd72d8875af994c34ad5c3c87a75b0",
+  "cents": -5.6,
+  "stereoPeak": 0.2679
+ },
+ "v7-45": {
+  "size": 135798,
+  "source": "velocity7/A2v7",
+  "rms": 0.103228,
+  "peak": 0.337437,
+  "onset": 0.0097,
+  "sha256": "3f10aefc56470363274973d46142cca426401686389b4c33933f75e841979d9e",
+  "cents": -5.61,
+  "stereoPeak": 0.3138
+ },
+ "v8-45": {
+  "size": 136212,
+  "source": "velocity8/A2v8",
+  "rms": 0.10445,
+  "peak": 0.336683,
+  "onset": 0.0015,
+  "sha256": "1dcc1dc54b1faa7fc300f9e3445b7ee16a46009bebabe3a89deb6e74edaaec6f",
+  "cents": -5.62,
+  "stereoPeak": 0.3208
+ },
+ "v9-45": {
+  "size": 136576,
+  "source": "velocity9/A2v9",
+  "rms": 0.113434,
+  "peak": 0.371105,
+  "onset": 0.0095,
+  "sha256": "9c06cbead1ac503d278f7f62d72f0db7819a721dcd29a78ce45b28d1f6830b2d",
+  "cents": -5.61,
+  "stereoPeak": 0.3487
+ },
+ "v10-45": {
+  "size": 136839,
+  "source": "velocity10/A2v10",
+  "rms": 0.120007,
+  "peak": 0.378103,
+  "onset": 0.0066,
+  "sha256": "5c3ddadb9568bdfa5ad2418a34e4fdac569395fee888e937dc5ab4a4bad30e50",
+  "cents": -5.61,
+  "stereoPeak": 0.36
+ },
+ "v11-45": {
+  "size": 138193,
+  "source": "velocity11/A2v11",
+  "rms": 0.13676,
+  "peak": 0.451522,
+  "onset": 0.0062,
+  "sha256": "91fe502ab5d845e6bff05c2b4e642c4b3bb8eb587f7c5686fb14de6ef9fa3178",
+  "cents": -5.6,
+  "stereoPeak": 0.4199
+ },
+ "v12-45": {
+  "size": 137881,
+  "source": "velocity12/A2v12",
+  "rms": 0.145295,
+  "peak": 0.483291,
+  "onset": 0.0068,
+  "sha256": "76a834b355e28c7242f351b3fbe4f3b1d172d1d94577ccb883b05ec03326f8ed",
+  "cents": -5.59,
+  "stereoPeak": 0.4419
+ },
+ "v13-45": {
+  "size": 140307,
+  "source": "velocity13/A2v13",
+  "rms": 0.181453,
+  "peak": 0.574842,
+  "onset": 0.0083,
+  "sha256": "31c3266177c7435141d6e828198d1f45a13bb56283aa0aeaa93041bead0a2f77",
+  "cents": -5.54,
+  "stereoPeak": 0.5827
+ },
+ "v14-45": {
+  "size": 140230,
+  "source": "velocity14/A2v14",
+  "rms": 0.1939,
+  "peak": 0.624624,
+  "onset": 0.0109,
+  "sha256": "884353b0583d8bb8f1eb4e2598f2f9c8b9e3eb035bf2121a58eec59f4cd5370f",
+  "cents": -5.56,
+  "stereoPeak": 0.6349
+ },
+ "v15-45": {
+  "size": 141297,
+  "source": "velocity15/A2v15",
+  "rms": 0.226327,
+  "peak": 0.71542,
+  "onset": 0.0091,
+  "sha256": "5c073c1f1ab0d473882b40db5e2a54c793eede0c3be19537c124cc03f64b2b53",
+  "cents": -5.55,
+  "stereoPeak": 0.6953
+ },
+ "v16-45": {
+  "size": 143644,
+  "source": "velocity16/A2v16",
+  "rms": 0.263771,
+  "peak": 0.849921,
+  "onset": 0.0087,
+  "sha256": "6615c3f5af8326fee51b9a854b97d7cc844b3d7472b68c99adee49c98bc34afd",
+  "cents": -5.53,
+  "stereoPeak": 0.8438
+ },
+ "h-45": {
+  "size": 9640,
+  "source": "harmonics/harmV3A2",
+  "rms": 0.000814,
+  "peak": 0.004336,
+  "onset": 0.0009,
+  "sha256": "8d899b230c527f56449c7cd015a8809d637c682289d943277e61b33fc331e94b"
+ },
+ "v1-48": {
+  "size": 95094,
+  "source": "velocity1/C3v1",
+  "rms": 0.029793,
+  "peak": 0.090531,
+  "onset": 0.0126,
+  "sha256": "aa25b06432949de1ccd32ad4204e6654d600e458a866f37ce919083db0574032",
+  "cents": -15.91,
+  "stereoPeak": 0.0894
+ },
+ "v2-48": {
+  "size": 102228,
+  "source": "velocity2/C3v2",
+  "rms": 0.049586,
+  "peak": 0.151294,
+  "onset": 0.0119,
+  "sha256": "0eef15f0617c25d843cc02c98b5bb6a812fdd3d713c31b4586401d6d2b771cb1",
+  "cents": -13.65,
+  "stereoPeak": 0.1546
+ },
+ "v3-48": {
+  "size": 107008,
+  "source": "velocity3/C3v3",
+  "rms": 0.064725,
+  "peak": 0.196013,
+  "onset": 0.0086,
+  "sha256": "afc3d4b2caf6cafef215d442f27440023ad963f4b8e1f0b9941f37b78e293b9f",
+  "cents": -3.16,
+  "stereoPeak": 0.2013
+ },
+ "v4-48": {
+  "size": 109187,
+  "source": "velocity4/C3v4",
+  "rms": 0.076042,
+  "peak": 0.231974,
+  "onset": 0.0031,
+  "sha256": "d0208b8aeacc4fe4abe1e5ff7a6d2c735f69bbb43f347e03587e6ef29d50e948",
+  "cents": -6.37,
+  "stereoPeak": 0.238
+ },
+ "v5-48": {
+  "size": 110264,
+  "source": "velocity5/C3v5",
+  "rms": 0.083665,
+  "peak": 0.257839,
+  "onset": 0.0047,
+  "sha256": "9dd53217fa2df3189a4aff69b67ddab6c78ea8c455a44c0a5f4ee3730565a6da",
+  "cents": -6.3,
+  "stereoPeak": 0.2604
+ },
+ "v6-48": {
+  "size": 110478,
+  "source": "velocity6/C3v6",
+  "rms": 0.085756,
+  "peak": 0.26809,
+  "onset": 0.0104,
+  "sha256": "9cd1595453e7100dff0a56cc75d6088a69df85bbb689695274c7748e2cace84f",
+  "cents": -7.05,
+  "stereoPeak": 0.2687
+ },
+ "v7-48": {
+  "size": 112097,
+  "source": "velocity7/C3v7",
+  "rms": 0.096211,
+  "peak": 0.298657,
+  "onset": 0.0037,
+  "sha256": "8473e41fd9f92c019850203e484cc86abd2f542e309a4e137403517b34362fea",
+  "cents": -6.45,
+  "stereoPeak": 0.3033
+ },
+ "v8-48": {
+  "size": 114344,
+  "source": "velocity8/C3v8",
+  "rms": 0.113289,
+  "peak": 0.353582,
+  "onset": 0.0027,
+  "sha256": "ca7f4da76ed9a22ea5a7caf527439980a7abc0c16a7b2d5eef3aff0ed7d2caa7",
+  "cents": -7.2,
+  "stereoPeak": 0.3604
+ },
+ "v9-48": {
+  "size": 115622,
+  "source": "velocity9/C3v9",
+  "rms": 0.120335,
+  "peak": 0.366712,
+  "onset": 0.0048,
+  "sha256": "5443ea2412f5bbee2693d34952c6411f4419204e4a90245fc5f113c048b608e0",
+  "cents": -8.27,
+  "stereoPeak": 0.3798
+ },
+ "v10-48": {
+  "size": 115884,
+  "source": "velocity10/C3v10",
+  "rms": 0.127687,
+  "peak": 0.396873,
+  "onset": 0.0101,
+  "sha256": "04ec774edc0e8a73bdcbf7247232c6ef44bb54a7189aa6b61e5050ed88bd6a2f",
+  "cents": -8.41,
+  "stereoPeak": 0.4076
+ },
+ "v11-48": {
+  "size": 115750,
+  "source": "velocity11/C3v11",
+  "rms": 0.131184,
+  "peak": 0.402139,
+  "onset": 0.0042,
+  "sha256": "88fee5a129c92d08ea22ab8b567f651cec908b71eea2b092eab57c6782884aae",
+  "cents": -8.32,
+  "stereoPeak": 0.4147
+ },
+ "v12-48": {
+  "size": 117654,
+  "source": "velocity12/C3v12",
+  "rms": 0.14506,
+  "peak": 0.435618,
+  "onset": 0.0107,
+  "sha256": "30627b49e695cc934d4bbbaab9928e941064d0cb8d64857ace8e2233da40f769",
+  "cents": -8.25,
+  "stereoPeak": 0.461
+ },
+ "v13-48": {
+  "size": 118590,
+  "source": "velocity13/C3v13",
+  "rms": 0.15907,
+  "peak": 0.491501,
+  "onset": 0.0122,
+  "sha256": "5b9c3822089276b3df69294271e5eb88c7b1d02933127e9d19969bbb951493e4",
+  "cents": -9.16,
+  "stereoPeak": 0.5181
+ },
+ "v14-48": {
+  "size": 120519,
+  "source": "velocity14/C3v14",
+  "rms": 0.179711,
+  "peak": 0.565265,
+  "onset": 0.0151,
+  "sha256": "bfed8191bb3536e74cf61c8a380a638d0713d880967450013cc7b978a781a5a9",
+  "cents": -9.17,
+  "stereoPeak": 0.6022
+ },
+ "v15-48": {
+  "size": 122341,
+  "source": "velocity15/C3v15",
+  "rms": 0.20964,
+  "peak": 0.684467,
+  "onset": 0.013,
+  "sha256": "b67990296d92dfd343541d9a228630382b2fbd34a6a9745e0bec7fa88408e182",
+  "cents": -10.48,
+  "stereoPeak": 0.703
+ },
+ "v16-48": {
+  "size": 124032,
+  "source": "velocity16/C3v16",
+  "rms": 0.241603,
+  "peak": 0.801718,
+  "onset": 0.0129,
+  "sha256": "43b63284de093b021f44bd85c77f408a7eef95037de463498454e715e07e4eed",
+  "cents": -11.29,
+  "stereoPeak": 0.8283
+ },
+ "h-48": {
+  "size": 9354,
+  "source": "harmonics/harmV3C3",
+  "rms": 0.000888,
+  "peak": 0.002993,
+  "onset": 0.0016,
+  "sha256": "6d87d56ed1e351e168a5b51286efb22e724ff798dc171ac9770de44b6e78c875"
+ },
+ "v1-51": {
+  "size": 103275,
+  "source": "velocity1/D#3v1",
+  "rms": 0.040199,
+  "peak": 0.1129,
+  "onset": 0.0084,
+  "sha256": "9c15153d10765ed65b3c3d650b0ba7858125f7ae4a0c53caf4984048e439887a",
+  "cents": -1.67,
+  "stereoPeak": 0.1053
+ },
+ "v2-51": {
+  "size": 107373,
+  "source": "velocity2/D#3v2",
+  "rms": 0.057258,
+  "peak": 0.167273,
+  "onset": 0.0029,
+  "sha256": "09cddc165823aa98f2957333639fe032534e3e80791e85c563cb49c0b044b61f",
+  "cents": -1.68,
+  "stereoPeak": 0.1615
+ },
+ "v3-51": {
+  "size": 113905,
+  "source": "velocity3/D#3v3",
+  "rms": 0.078361,
+  "peak": 0.236142,
+  "onset": 0.0019,
+  "sha256": "6e71d536c4a8047cd1633be60e03fce4477900fb66914455c07287480e7e3494",
+  "cents": -1.75,
+  "stereoPeak": 0.225
+ },
+ "v4-51": {
+  "size": 117026,
+  "source": "velocity4/D#3v4",
+  "rms": 0.09827,
+  "peak": 0.300334,
+  "onset": 0.0021,
+  "sha256": "0d17dea8223c94bea64e3f93ff51399f881ae136a394cecdc6e1114d9e00eb35",
+  "cents": -1.83,
+  "stereoPeak": 0.2913
+ },
+ "v5-51": {
+  "size": 117910,
+  "source": "velocity5/D#3v5",
+  "rms": 0.106006,
+  "peak": 0.327164,
+  "onset": 0.0109,
+  "sha256": "fc715cdade111ed695d516bbd2c0cc41214df6287b3017adb595063d3ab4ff66",
+  "cents": -1.85,
+  "stereoPeak": 0.3091
+ },
+ "v6-51": {
+  "size": 119555,
+  "source": "velocity6/D#3v6",
+  "rms": 0.112539,
+  "peak": 0.339219,
+  "onset": 0.0014,
+  "sha256": "7c5f2faef02e85b4b3aef8f8867e8d19e32e3e9e175cccc005fbdb08c1c77374",
+  "cents": -1.84,
+  "stereoPeak": 0.3187
+ },
+ "v7-51": {
+  "size": 119579,
+  "source": "velocity7/D#3v7",
+  "rms": 0.116635,
+  "peak": 0.354562,
+  "onset": 0.0102,
+  "sha256": "59c1ca7e8e93b1b45ce8ae89ae561da2acb6c8cea55840d34bd92b6dc3e11efb",
+  "cents": -1.84,
+  "stereoPeak": 0.3412
+ },
+ "v8-51": {
+  "size": 120233,
+  "source": "velocity8/D#3v8",
+  "rms": 0.12301,
+  "peak": 0.380028,
+  "onset": 0.0117,
+  "sha256": "10fc2e664859fb64e45a433c235920af49a379dfe214a1d7810e832f15c2e7e5",
+  "cents": -1.86,
+  "stereoPeak": 0.3609
+ },
+ "v9-51": {
+  "size": 121221,
+  "source": "velocity9/D#3v9",
+  "rms": 0.133832,
+  "peak": 0.425748,
+  "onset": 0.0128,
+  "sha256": "6664b7dc02edcde51fc615d6d73e5f59c20d47d3f8977d0e12eca26cfc38fc74",
+  "cents": -1.86,
+  "stereoPeak": 0.4033
+ },
+ "v10-51": {
+  "size": 121715,
+  "source": "velocity10/D#3v10",
+  "rms": 0.142818,
+  "peak": 0.447919,
+  "onset": 0.01,
+  "sha256": "72ec208acd9ee814abe6c3d6dcec50810254a12cd8b7436263a60a7bee8a075e",
+  "cents": -1.85,
+  "stereoPeak": 0.433
+ },
+ "v11-51": {
+  "size": 122209,
+  "source": "velocity11/D#3v11",
+  "rms": 0.146203,
+  "peak": 0.451698,
+  "onset": 0.0107,
+  "sha256": "397bdf1e4f3bce63faa4a298de344309c78a883b2a7fe740928ab53e4888be09",
+  "cents": -1.87,
+  "stereoPeak": 0.4392
+ },
+ "v12-51": {
+  "size": 123017,
+  "source": "velocity12/D#3v12",
+  "rms": 0.15385,
+  "peak": 0.472709,
+  "onset": 0.0105,
+  "sha256": "88ef6210e5e5655267fa683a5a7aa7f0e33b75338db8f39cc17e32cf4de9933a",
+  "cents": -1.87,
+  "stereoPeak": 0.4634
+ },
+ "v13-51": {
+  "size": 123825,
+  "source": "velocity13/D#3v13",
+  "rms": 0.181063,
+  "peak": 0.572688,
+  "onset": 0.0118,
+  "sha256": "75165ca79b6233934a356bb8bd7ff4b70d1421d10f88c01b854a15ddde958324",
+  "cents": -1.8,
+  "stereoPeak": 0.56
+ },
+ "v14-51": {
+  "size": 125308,
+  "source": "velocity14/D#3v14",
+  "rms": 0.19682,
+  "peak": 0.617406,
+  "onset": 0.0099,
+  "sha256": "0336f3d20a7afef2b553b524ea1022f3779cc743757d1fb2f4ad6ff2232bc469",
+  "cents": -1.77,
+  "stereoPeak": 0.6069
+ },
+ "v15-51": {
+  "size": 126532,
+  "source": "velocity15/D#3v15",
+  "rms": 0.226531,
+  "peak": 0.694168,
+  "onset": 0.0111,
+  "sha256": "6182fc28b7c38669e64dd403a390e7785c3427afaca617cde4b830b962527fab",
+  "cents": -1.7,
+  "stereoPeak": 0.6974
+ },
+ "v16-51": {
+  "size": 127158,
+  "source": "velocity16/D#3v16",
+  "rms": 0.263241,
+  "peak": 0.779726,
+  "onset": 0.0096,
+  "sha256": "d4b12641df98f23cfaa5e30d495b498b9c289db7ee110969eaf9e6f7721157bf",
+  "cents": -1.62,
+  "stereoPeak": 0.8379
+ },
+ "h-51": {
+  "size": 10501,
+  "source": "harmonics/harmV3D#3",
+  "rms": 0.001335,
+  "peak": 0.004683,
+  "onset": 0.0031,
+  "sha256": "02e9e14f52e4ae88be4628ab3a21ae1f32d101f23ca44ce69c651e267b0e76ff"
+ },
+ "v1-54": {
+  "size": 108334,
+  "source": "velocity1/F#3v1",
+  "rms": 0.016548,
+  "peak": 0.07252,
+  "onset": 0.002,
+  "sha256": "b4939e9d26371f5f6f0fedd018fbf38b164379f7bf4f7c20064025197ec3c93b",
+  "cents": -6.9,
+  "stereoPeak": 0.0884
+ },
+ "v2-54": {
+  "size": 110824,
+  "source": "velocity2/F#3v2",
+  "rms": 0.026074,
+  "peak": 0.104912,
+  "onset": 0.0018,
+  "sha256": "3548c3b5a602d3d89d18c2d72a35cee4bd69c725dc31d10474a875031df7cb52",
+  "cents": -6.24,
+  "stereoPeak": 0.1297
+ },
+ "v3-54": {
+  "size": 112993,
+  "source": "velocity3/F#3v3",
+  "rms": 0.03234,
+  "peak": 0.131212,
+  "onset": 0.0016,
+  "sha256": "2a378909800e36ec63434eb70d037e3b9c6624c78027988c31eed4d2c27448f5",
+  "cents": -6.05,
+  "stereoPeak": 0.1584
+ },
+ "v4-54": {
+  "size": 114680,
+  "source": "velocity4/F#3v4",
+  "rms": 0.039763,
+  "peak": 0.155951,
+  "onset": 0.008,
+  "sha256": "528c05f3896d2df302a209f7e556f857ff2f727eeab395ef86e430ed88fdb26f",
+  "cents": -6.23,
+  "stereoPeak": 0.1893
+ },
+ "v5-54": {
+  "size": 116872,
+  "source": "velocity5/F#3v5",
+  "rms": 0.044895,
+  "peak": 0.178091,
+  "onset": 0.0107,
+  "sha256": "666835a143b5fda4f864118c26b7f2829f327d72165346b179e9831c2fb5c7f4",
+  "cents": -6.23,
+  "stereoPeak": 0.2169
+ },
+ "v6-54": {
+  "size": 119422,
+  "source": "velocity6/F#3v6",
+  "rms": 0.054196,
+  "peak": 0.217425,
+  "onset": 0.0079,
+  "sha256": "df00016192a9ade1c4cff8b93ad99565fd4cd4289969d79c0bd9a0f0c2367a13",
+  "cents": -3.07,
+  "stereoPeak": 0.261
+ },
+ "v7-54": {
+  "size": 120727,
+  "source": "velocity7/F#3v7",
+  "rms": 0.06061,
+  "peak": 0.248123,
+  "onset": 0.0096,
+  "sha256": "20a1f1f21a2f1f562507a1328dfa1e27a5122905da5d8dea7701b32ee1824cbb",
+  "cents": -3.07,
+  "stereoPeak": 0.2934
+ },
+ "v8-54": {
+  "size": 121871,
+  "source": "velocity8/F#3v8",
+  "rms": 0.065786,
+  "peak": 0.272134,
+  "onset": 0.0064,
+  "sha256": "1208ade9a4ff86d954eeac32fd136a8f84485d8dfd83f9311201bbdf7df1d3fb",
+  "cents": -3.07,
+  "stereoPeak": 0.3222
+ },
+ "v9-54": {
+  "size": 122027,
+  "source": "velocity9/F#3v9",
+  "rms": 0.068576,
+  "peak": 0.273256,
+  "onset": 0.0107,
+  "sha256": "655f51647ef533bb59c13d202a2f618a925850c02e7b47a243101cd37d2b4bc3",
+  "cents": -3.07,
+  "stereoPeak": 0.3264
+ },
+ "v10-54": {
+  "size": 123069,
+  "source": "velocity10/F#3v10",
+  "rms": 0.073784,
+  "peak": 0.302612,
+  "onset": 0.0076,
+  "sha256": "7d297ade32f981e883b6ce58d10198c4a1bcb627260e40caeace07f031796377",
+  "cents": -3.07,
+  "stereoPeak": 0.3527
+ },
+ "v11-54": {
+  "size": 124450,
+  "source": "velocity11/F#3v11",
+  "rms": 0.080595,
+  "peak": 0.337144,
+  "onset": 0.0076,
+  "sha256": "eb5333c3949dad568f844a7cd62fabf33060063b5ac03d6bb8c433d3a7fefd28",
+  "cents": -3.06,
+  "stereoPeak": 0.3891
+ },
+ "v12-54": {
+  "size": 125543,
+  "source": "velocity12/F#3v12",
+  "rms": 0.08763,
+  "peak": 0.372444,
+  "onset": 0.0109,
+  "sha256": "4f36a9071c908c02086ccf3b01514b56fc52bd51d9972b9ad0f28730207de1dc",
+  "cents": -3.05,
+  "stereoPeak": 0.4309
+ },
+ "v13-54": {
+  "size": 126142,
+  "source": "velocity13/F#3v13",
+  "rms": 0.096037,
+  "peak": 0.395712,
+  "onset": 0.0119,
+  "sha256": "0e052def4cdebde90a2f7a4ae8bb9ea62a6e05479173330eeb4032e9f1ff39bf",
+  "cents": -3.05,
+  "stereoPeak": 0.4636
+ },
+ "v14-54": {
+  "size": 126531,
+  "source": "velocity14/F#3v14",
+  "rms": 0.106979,
+  "peak": 0.447481,
+  "onset": 0.0091,
+  "sha256": "9252ba67a70823ff6f98f76d3c2abf8ef53684caa0544aee57a9cfc93c903336",
+  "cents": -3.05,
+  "stereoPeak": 0.5144
+ },
+ "v15-54": {
+  "size": 127677,
+  "source": "velocity15/F#3v15",
+  "rms": 0.13362,
+  "peak": 0.543062,
+  "onset": 0.0064,
+  "sha256": "a63ec72e2cff026746e7f5731e60c85a79d3e77566d1c0f7a994182601d0086c",
+  "cents": -3.02,
+  "stereoPeak": 0.6185
+ },
+ "v16-54": {
+  "size": 129712,
+  "source": "velocity16/F#3v16",
+  "rms": 0.171403,
+  "peak": 0.737562,
+  "onset": 0.0037,
+  "sha256": "70332c012ffd570399c05c424b51fef88d150bcabf75d937b5e362b039ea2f3f",
+  "cents": -2.98,
+  "stereoPeak": 0.8093
+ },
+ "h-54": {
+  "size": 9693,
+  "source": "harmonics/harmV3F#3",
+  "rms": 0.000701,
+  "peak": 0.002388,
+  "onset": 0.0018,
+  "sha256": "484b29a3049d2a6fad4bac671b45c8ff6dd0c401efa172d89d7dfc2f169bfd28"
+ },
+ "v1-57": {
+  "size": 112448,
+  "source": "velocity1/A3v1",
+  "rms": 0.008872,
+  "peak": 0.036442,
+  "onset": 0.0015,
+  "sha256": "c47a6f55372dcef54153636808fadd0fd45e9e5c4cd7f1020d4a3343d2bd26f4",
+  "cents": 0.99,
+  "stereoPeak": 0.0371
+ },
+ "v2-57": {
+  "size": 118540,
+  "source": "velocity2/A3v2",
+  "rms": 0.014632,
+  "peak": 0.072846,
+  "onset": 0.0065,
+  "sha256": "859065c96a78949b1af7e06eafcdd18a8b4aa12e0c35c4953f024f799c93a673",
+  "cents": 0.85,
+  "stereoPeak": 0.0625
+ },
+ "v3-57": {
+  "size": 121298,
+  "source": "velocity3/A3v3",
+  "rms": 0.023196,
+  "peak": 0.119291,
+  "onset": 0.0049,
+  "sha256": "4957460c7b74d1b1d13ffcb8c8cefb30031bbd8072c55311e6b28d1aecb6815c",
+  "cents": 0.73,
+  "stereoPeak": 0.1069
+ },
+ "v4-57": {
+  "size": 122756,
+  "source": "velocity4/A3v4",
+  "rms": 0.030362,
+  "peak": 0.152068,
+  "onset": 0.0026,
+  "sha256": "84aa0f89754c4436ecb489132d681795f36f90e85a63fecf85f2a0e51e4747f8",
+  "cents": 0.75,
+  "stereoPeak": 0.143
+ },
+ "v5-57": {
+  "size": 124238,
+  "source": "velocity5/A3v5",
+  "rms": 0.03578,
+  "peak": 0.172905,
+  "onset": 0.0059,
+  "sha256": "c500a4dee70793e715306b53aeafa80ff0ec239161500d99ad0e414ad46e43da",
+  "cents": 0.77,
+  "stereoPeak": 0.1748
+ },
+ "v6-57": {
+  "size": 125928,
+  "source": "velocity6/A3v6",
+  "rms": 0.041191,
+  "peak": 0.207556,
+  "onset": 0.0014,
+  "sha256": "af3ccf5e274c80b3d0687d07225e71c50f3101275505b8423ed9ad5e22b67f71",
+  "cents": 0.75,
+  "stereoPeak": 0.2162
+ },
+ "v7-57": {
+  "size": 124862,
+  "source": "velocity7/A3v7",
+  "rms": 0.043609,
+  "peak": 0.218831,
+  "onset": 0.0077,
+  "sha256": "e80cb31d251539d4806f2f26eb9feba25045cfe8c0f23589ac99e786a14e4786",
+  "cents": 0.73,
+  "stereoPeak": 0.2334
+ },
+ "v8-57": {
+  "size": 126760,
+  "source": "velocity8/A3v8",
+  "rms": 0.04872,
+  "peak": 0.240847,
+  "onset": 0.0099,
+  "sha256": "237b6c29461b672614a04bedd0b1897a287db6f8f96b2b3e9d9fa378f6717058",
+  "cents": 0.7,
+  "stereoPeak": 0.2633
+ },
+ "v9-57": {
+  "size": 129154,
+  "source": "velocity9/A3v9",
+  "rms": 0.055344,
+  "peak": 0.276286,
+  "onset": 0.0086,
+  "sha256": "7d18857e141bbc06c86e3930e1cae66c5a2e595292a419b75c7c4a416ba7c948",
+  "cents": 0.66,
+  "stereoPeak": 0.3016
+ },
+ "v10-57": {
+  "size": 129258,
+  "source": "velocity10/A3v10",
+  "rms": 0.060947,
+  "peak": 0.293111,
+  "onset": 0.0086,
+  "sha256": "8a24ff7220298be3b5e3512327c0ab9df2d0bf9c54d180e59880777162ff31a3",
+  "cents": 0.63,
+  "stereoPeak": 0.3356
+ },
+ "v11-57": {
+  "size": 130924,
+  "source": "velocity11/A3v11",
+  "rms": 0.075817,
+  "peak": 0.402208,
+  "onset": 0.0097,
+  "sha256": "e586d95d21ad51f1b8dd394eacab8a16da3936cd5e59a54a1f74f30f44fd81af",
+  "cents": 0.64,
+  "stereoPeak": 0.4264
+ },
+ "v12-57": {
+  "size": 131939,
+  "source": "velocity12/A3v12",
+  "rms": 0.078858,
+  "peak": 0.394843,
+  "onset": 0.0115,
+  "sha256": "5f42ebd02c992e9e692db152a6b2dcc183e5696351ceaaac51802abfd060673f",
+  "cents": 0.62,
+  "stereoPeak": 0.4496
+ },
+ "v13-57": {
+  "size": 131838,
+  "source": "velocity13/A3v13",
+  "rms": 0.095078,
+  "peak": 0.488524,
+  "onset": 0.0096,
+  "sha256": "39143f8362e6a3f2b391c179b2ff9885ffce7e888a5c94239a7e8a60879ac6d9",
+  "cents": 0.64,
+  "stereoPeak": 0.5439
+ },
+ "v14-57": {
+  "size": 132100,
+  "source": "velocity14/A3v14",
+  "rms": 0.103306,
+  "peak": 0.534163,
+  "onset": 0.0145,
+  "sha256": "0a4648c24ab3de06c37b72386e273e6faddf7f92a52a029c2c99ffd91bb2c418",
+  "cents": 0.64,
+  "stereoPeak": 0.5903
+ },
+ "v15-57": {
+  "size": 132596,
+  "source": "velocity15/A3v15",
+  "rms": 0.121455,
+  "peak": 0.658115,
+  "onset": 0.0094,
+  "sha256": "8c69893138df0ed488036db2135a456600c84797906a930e31ef8579094a77f8",
+  "cents": 0.63,
+  "stereoPeak": 0.7365
+ },
+ "v16-57": {
+  "size": 132648,
+  "source": "velocity16/A3v16",
+  "rms": 0.138795,
+  "peak": 0.756251,
+  "onset": 0.0107,
+  "sha256": "c69efc8dff5e951ba0125eabbf7afcf09cec0f1de0020edd59628ada5cff0bd8",
+  "cents": 0.64,
+  "stereoPeak": 0.8358
+ },
+ "h-57": {
+  "size": 9666,
+  "source": "harmonics/harmV3A3",
+  "rms": 0.000606,
+  "peak": 0.003191,
+  "onset": 0.0026,
+  "sha256": "664b8fb8914006041b27dfcb7592615c2b847ebfde027404ec94910ee34e322a"
+ },
+ "v1-60": {
+  "size": 99427,
+  "source": "velocity1/C4v1",
+  "rms": 0.030986,
+  "peak": 0.106708,
+  "onset": 0.0046,
+  "sha256": "5b4c39d0ed3ca1ac8086a84f8430dce457af7d67ccb87443def1a2f71eb33f4b",
+  "cents": -1.28,
+  "stereoPeak": 0.1081
+ },
+ "v2-60": {
+  "size": 106776,
+  "source": "velocity2/C4v2",
+  "rms": 0.049696,
+  "peak": 0.155777,
+  "onset": 0.0037,
+  "sha256": "4f1adbec9d2e8204c138e0fcfb6ccb41bbafc3e3ba0846bd9151b24ba929982a",
+  "cents": -1.25,
+  "stereoPeak": 0.1705
+ },
+ "v3-60": {
+  "size": 112628,
+  "source": "velocity3/C4v3",
+  "rms": 0.062685,
+  "peak": 0.207705,
+  "onset": 0.0107,
+  "sha256": "43e5549f453de3604725db23131b69a851a2bb28c1791294d25af64f527ccdd5",
+  "cents": -1.31,
+  "stereoPeak": 0.2197
+ },
+ "v4-60": {
+  "size": 111199,
+  "source": "velocity4/C4v4",
+  "rms": 0.076441,
+  "peak": 0.235166,
+  "onset": 0.0123,
+  "sha256": "5b6b8be98b24ca2a2443dcc61a9fd0675b4091845493036b2089fc8112c27208",
+  "cents": -1.3,
+  "stereoPeak": 0.2627
+ },
+ "v5-60": {
+  "size": 112921,
+  "source": "velocity5/C4v5",
+  "rms": 0.089451,
+  "peak": 0.274352,
+  "onset": 0.0058,
+  "sha256": "44d4de00c2b95c7f89703dc5ba3752aa868b9bda140188ac6c515e1980c81625",
+  "cents": -1.35,
+  "stereoPeak": 0.3
+ },
+ "v6-60": {
+  "size": 114044,
+  "source": "velocity6/C4v6",
+  "rms": 0.095998,
+  "peak": 0.304722,
+  "onset": 0.0102,
+  "sha256": "123c2aba6298956c1166c1c0c2f695dfe97a04a6c76664399a5638d954b44e83",
+  "cents": -1.39,
+  "stereoPeak": 0.3307
+ },
+ "v7-60": {
+  "size": 115717,
+  "source": "velocity7/C4v7",
+  "rms": 0.107849,
+  "peak": 0.340439,
+  "onset": 0.0111,
+  "sha256": "da3affe2d84f5dcd52270ff3c13e136f8a069c6b826c19cd3c223e085b632a0f",
+  "cents": -1.42,
+  "stereoPeak": 0.3692
+ },
+ "v8-60": {
+  "size": 116364,
+  "source": "velocity8/C4v8",
+  "rms": 0.115094,
+  "peak": 0.36,
+  "onset": 0.0132,
+  "sha256": "a9869fa58dfb908ff4912be02b1ce1361ecc309b8b02f6408a9aec2f132ce5fb",
+  "cents": -1.46,
+  "stereoPeak": 0.3925
+ },
+ "v9-60": {
+  "size": 118350,
+  "source": "velocity9/C4v9",
+  "rms": 0.123416,
+  "peak": 0.413567,
+  "onset": 0.0139,
+  "sha256": "1fcf13c4efae6f31d46ce86e1f961ca09f5d2ab2c7dce24ee05ddfebdb6df6a0",
+  "cents": -1.48,
+  "stereoPeak": 0.4426
+ },
+ "v10-60": {
+  "size": 119126,
+  "source": "velocity10/C4v10",
+  "rms": 0.151438,
+  "peak": 0.482335,
+  "onset": 0.009,
+  "sha256": "a268c59f49f8d1b76d004e50a013b602a7bf8294c62599f6e385a66ffee40128",
+  "cents": -1.55,
+  "stereoPeak": 0.521
+ },
+ "v11-60": {
+  "size": 120772,
+  "source": "velocity11/C4v11",
+  "rms": 0.17614,
+  "peak": 0.576443,
+  "onset": 0.0123,
+  "sha256": "3c86904f152f63f162b2d2eb37682085f7cde81b4798be4a8b33db949044c1e3",
+  "cents": -1.61,
+  "stereoPeak": 0.6031
+ },
+ "v12-60": {
+  "size": 121140,
+  "source": "velocity12/C4v12",
+  "rms": 0.191809,
+  "peak": 0.639091,
+  "onset": 0.0121,
+  "sha256": "331b563f7b126c6e3cab68ee3fb6b1d5546cd363a4379722c8e5ee17509d0c12",
+  "cents": -1.63,
+  "stereoPeak": 0.6585
+ },
+ "v13-60": {
+  "size": 121557,
+  "source": "velocity13/C4v13",
+  "rms": 0.203442,
+  "peak": 0.678074,
+  "onset": 0.0141,
+  "sha256": "5ce7e449126f6d9d7ee24ec853edf515f41826e7a8c78e307ae2e7ac83123c9d",
+  "cents": -1.69,
+  "stereoPeak": 0.7043
+ },
+ "v14-60": {
+  "size": 125227,
+  "source": "velocity14/C4v14",
+  "rms": 0.256718,
+  "peak": 0.897328,
+  "onset": 0.0118,
+  "sha256": "ee70a979c58e8bf0456a77de7ac9f8fd6dba10e3e76e30d55e5bd07b384e569b",
+  "cents": -1.78,
+  "stereoPeak": 0.9074
+ },
+ "v15-60": {
+  "size": 125520,
+  "source": "velocity15/C4v15",
+  "rms": 0.25098,
+  "peak": 0.866843,
+  "onset": 0.0122,
+  "sha256": "819ef0b1e1b852a0901c8ede3ccd3336ba3e4b7a65b2b102405ea1efb1fbd121",
+  "cents": -1.81,
+  "stereoPeak": 0.8915
+ },
+ "v16-60": {
+  "size": 123430,
+  "source": "velocity16/C4v16",
+  "rms": 0.240146,
+  "peak": 0.835515,
+  "onset": 0.0131,
+  "sha256": "7a7bfe483e189bb2bcd466c8567e7449804e21487dd7fd8ac8ea41c72817b8f7",
+  "cents": -1.78,
+  "stereoPeak": 0.8564
+ },
+ "h-60": {
+  "size": 10420,
+  "source": "harmonics/harmV3C4",
+  "rms": 0.000199,
+  "peak": 0.000741,
+  "onset": 0.0012,
+  "sha256": "0da246ad8ea1954b0f1f11c980ba38e34a866ee613f8d70c66900b92c497f181"
+ },
+ "v1-63": {
+  "size": 82976,
+  "source": "velocity1/D#4v1",
+  "rms": 0.020501,
+  "peak": 0.085285,
+  "onset": 0.0011,
+  "sha256": "fe858399b924f18eb6df85825535bb906858ffdc43219e02a24d978e21c983fe",
+  "cents": 1.48,
+  "stereoPeak": 0.0793
+ },
+ "v2-63": {
+  "size": 91145,
+  "source": "velocity2/D#4v2",
+  "rms": 0.035958,
+  "peak": 0.156897,
+  "onset": 0.01,
+  "sha256": "73e7d821745689e1517bdafa14d2f3b2718b575914ef7ac1c8ee9b6c358c6041",
+  "cents": 1.24,
+  "stereoPeak": 0.1434
+ },
+ "v3-63": {
+  "size": 95768,
+  "source": "velocity3/D#4v3",
+  "rms": 0.049127,
+  "peak": 0.22843,
+  "onset": 0.0116,
+  "sha256": "d07ae6470278eb093accbe4bb4904a25c9a796f73073eea5ce768b8d9d151b74",
+  "cents": 1.15,
+  "stereoPeak": 0.2009
+ },
+ "v4-63": {
+  "size": 96816,
+  "source": "velocity4/D#4v4",
+  "rms": 0.054216,
+  "peak": 0.25797,
+  "onset": 0.0142,
+  "sha256": "9ebf2626b3edfec92e2f58b64d7105d8344cfb25eb1953ce94b2726a5c15b7fd",
+  "cents": 1.15,
+  "stereoPeak": 0.2203
+ },
+ "v5-63": {
+  "size": 98674,
+  "source": "velocity5/D#4v5",
+  "rms": 0.064122,
+  "peak": 0.299289,
+  "onset": 0.0126,
+  "sha256": "e2a9b14e347e087d9790cf37986f919f0bc0d57a3de658669723b3cc12d9c128",
+  "cents": 1.13,
+  "stereoPeak": 0.2633
+ },
+ "v6-63": {
+  "size": 99697,
+  "source": "velocity6/D#4v6",
+  "rms": 0.06888,
+  "peak": 0.321979,
+  "onset": 0.0119,
+  "sha256": "58d8415959a21d1a5cccd135625480b8263fc654ec8dc47d39583d8cd721443a",
+  "cents": 1.14,
+  "stereoPeak": 0.2866
+ },
+ "v7-63": {
+  "size": 100984,
+  "source": "velocity7/D#4v7",
+  "rms": 0.07895,
+  "peak": 0.369551,
+  "onset": 0.0126,
+  "sha256": "6919bf8ad6a4b51cb43ee681cdd2434a90eaca3295def361cf75fc7d6fac5ea3",
+  "cents": 1.18,
+  "stereoPeak": 0.3269
+ },
+ "v8-63": {
+  "size": 102425,
+  "source": "velocity8/D#4v8",
+  "rms": 0.088069,
+  "peak": 0.408214,
+  "onset": 0.0127,
+  "sha256": "27b7875f574d554c77608fc03186d1e27cb9e94b3dcccb371187c98205a3b60f",
+  "cents": 1.19,
+  "stereoPeak": 0.3692
+ },
+ "v9-63": {
+  "size": 105077,
+  "source": "velocity9/D#4v9",
+  "rms": 0.09558,
+  "peak": 0.453156,
+  "onset": 0.0115,
+  "sha256": "118091d85715fd098308c5da9ade6127029aa08e9d298fa15929b3a3aae3a499",
+  "cents": 1.19,
+  "stereoPeak": 0.4041
+ },
+ "v10-63": {
+  "size": 103758,
+  "source": "velocity10/D#4v10",
+  "rms": 0.101143,
+  "peak": 0.476499,
+  "onset": 0.0118,
+  "sha256": "f158e2542aae2c0207f2559f5d83b6a7c545d4a3cd18b89fff18a34eaeaccfd6",
+  "cents": 1.2,
+  "stereoPeak": 0.4273
+ },
+ "v11-63": {
+  "size": 104151,
+  "source": "velocity11/D#4v11",
+  "rms": 0.106783,
+  "peak": 0.51078,
+  "onset": 0.0131,
+  "sha256": "57b28acd526ca51fdc21b337e33479a4586955cfd15653a5330e03026a798a95",
+  "cents": 1.2,
+  "stereoPeak": 0.4549
+ },
+ "v12-63": {
+  "size": 105066,
+  "source": "velocity12/D#4v12",
+  "rms": 0.11444,
+  "peak": 0.555524,
+  "onset": 0.0104,
+  "sha256": "a750d1fb56267eec9ef5851e616f93bf85a22d6ac3a7cb5db1fd57eed8c1aac4",
+  "cents": 1.21,
+  "stereoPeak": 0.5002
+ },
+ "v13-63": {
+  "size": 106342,
+  "source": "velocity13/D#4v13",
+  "rms": 0.125408,
+  "peak": 0.605481,
+  "onset": 0.0116,
+  "sha256": "922c26bc8a0ea4a218566cdd90502247438f316892da9a303ebc36bf829ba8c4",
+  "cents": 1.22,
+  "stereoPeak": 0.5386
+ },
+ "v14-63": {
+  "size": 106875,
+  "source": "velocity14/D#4v14",
+  "rms": 0.150054,
+  "peak": 0.727389,
+  "onset": 0.0114,
+  "sha256": "0591915330c4eaf2d2fb6392c39eb00113ad0fa4a9eff6c31860016dd32ac18b",
+  "cents": 1.25,
+  "stereoPeak": 0.6443
+ },
+ "v15-63": {
+  "size": 107660,
+  "source": "velocity15/D#4v15",
+  "rms": 0.163468,
+  "peak": 0.798839,
+  "onset": 0.0109,
+  "sha256": "5fd84ac2b7134be4625d3645e2a83620eaf74a069cec01066b476db4276aeef9",
+  "cents": 1.28,
+  "stereoPeak": 0.6894
+ },
+ "v16-63": {
+  "size": 109442,
+  "source": "velocity16/D#4v16",
+  "rms": 0.198393,
+  "peak": 0.993105,
+  "onset": 0.0126,
+  "sha256": "e56ce1c7c0c51c440aad256a43ff3002ac4c3a9441c212cb8953faa744a58da0",
+  "cents": 1.31,
+  "stereoPeak": 0.8383
+ },
+ "h-63": {
+  "size": 9822,
+  "source": "harmonics/harmV3D#4",
+  "rms": 0.000396,
+  "peak": 0.001918,
+  "onset": 0.004,
+  "sha256": "d023883b5d794641542beb61941d3fbbdd092675154c225a4db7f1f797de8a22"
+ },
+ "v1-66": {
+  "size": 76185,
+  "source": "velocity1/F#4v1",
+  "rms": 0.021256,
+  "peak": 0.065566,
+  "onset": 0.0043,
+  "sha256": "9059f4707c6b487f9fe896656e0ac8c6bd42753067952c5a2e263a154c16b713",
+  "cents": -2.92,
+  "stereoPeak": 0.0536
+ },
+ "v2-66": {
+  "size": 80737,
+  "source": "velocity2/F#4v2",
+  "rms": 0.030593,
+  "peak": 0.0973,
+  "onset": 0.009,
+  "sha256": "7ef93bcda2305a652ceb6435b2ff0b2652297db3888c9ddaf79046265df32ae5",
+  "cents": -2.9,
+  "stereoPeak": 0.0802
+ },
+ "v3-66": {
+  "size": 86001,
+  "source": "velocity3/F#4v3",
+  "rms": 0.046906,
+  "peak": 0.149933,
+  "onset": 0.0106,
+  "sha256": "ce420f4a4adcfdadffeaba0f2e0de8c3fc4f90aff090e93bcce9c2eae514596d",
+  "cents": -2.89,
+  "stereoPeak": 0.1297
+ },
+ "v4-66": {
+  "size": 89610,
+  "source": "velocity4/F#4v4",
+  "rms": 0.060703,
+  "peak": 0.194936,
+  "onset": 0.0101,
+  "sha256": "d08998ff6ebe002e1143ae21de34ba2ea045fd0964b4b26002609148e4c5d6a1",
+  "cents": -2.88,
+  "stereoPeak": 0.1699
+ },
+ "v5-66": {
+  "size": 90894,
+  "source": "velocity5/F#4v5",
+  "rms": 0.06482,
+  "peak": 0.208841,
+  "onset": 0.009,
+  "sha256": "419c32bf83084b7bc50403bcd3062e36cdc234b180f04dc370ebfff3ff572558",
+  "cents": -2.88,
+  "stereoPeak": 0.1831
+ },
+ "v6-66": {
+  "size": 94453,
+  "source": "velocity6/F#4v6",
+  "rms": 0.079468,
+  "peak": 0.251268,
+  "onset": 0.0127,
+  "sha256": "a1fa90ac6e7989790cc61d5e1807ca1a4fef7e9cb98f259e3884568a3a930b69",
+  "cents": -2.88,
+  "stereoPeak": 0.226
+ },
+ "v7-66": {
+  "size": 95941,
+  "source": "velocity7/F#4v7",
+  "rms": 0.089535,
+  "peak": 0.28604,
+  "onset": 0.0104,
+  "sha256": "c74def12c1a81003fd107e82eee1f65f2f759b48f625babc7199ddb47dfc1d3a",
+  "cents": -2.87,
+  "stereoPeak": 0.2563
+ },
+ "v8-66": {
+  "size": 96674,
+  "source": "velocity8/F#4v8",
+  "rms": 0.09428,
+  "peak": 0.304625,
+  "onset": 0.0139,
+  "sha256": "f470aa75d22135cc54f1c69634659fc68ec0175d4ba819b6367da6484ef584be",
+  "cents": -2.87,
+  "stereoPeak": 0.273
+ },
+ "v9-66": {
+  "size": 99231,
+  "source": "velocity9/F#4v9",
+  "rms": 0.106423,
+  "peak": 0.343174,
+  "onset": 0.0141,
+  "sha256": "e3b039e5ee0746cbf7cc232e9bd69b7b251c691bec5af260fe5607331579c8a3",
+  "cents": -2.88,
+  "stereoPeak": 0.3034
+ },
+ "v10-66": {
+  "size": 99704,
+  "source": "velocity10/F#4v10",
+  "rms": 0.114309,
+  "peak": 0.369195,
+  "onset": 0.01,
+  "sha256": "c4173528dce939c57d4d5d71a9da66ade96e60fd2a5de40bc3369f33b0ac92e5",
+  "cents": -2.86,
+  "stereoPeak": 0.3333
+ },
+ "v11-66": {
+  "size": 101481,
+  "source": "velocity11/F#4v11",
+  "rms": 0.126643,
+  "peak": 0.408472,
+  "onset": 0.0118,
+  "sha256": "956ccdbd99f2c7b47808548e11a02828d9a99dda3ab6cbaa632dd1f9d93b8f59",
+  "cents": -2.85,
+  "stereoPeak": 0.3659
+ },
+ "v12-66": {
+  "size": 102001,
+  "source": "velocity12/F#4v12",
+  "rms": 0.13896,
+  "peak": 0.451711,
+  "onset": 0.0124,
+  "sha256": "61a71e55272f262d615a819c1cfc7e8ba59f6288fbc4cb3a35ec60974646d2c2",
+  "cents": -2.84,
+  "stereoPeak": 0.4128
+ },
+ "v13-66": {
+  "size": 103832,
+  "source": "velocity13/F#4v13",
+  "rms": 0.160908,
+  "peak": 0.533894,
+  "onset": 0.0086,
+  "sha256": "6a0d031d2cde8d7d27d0f526850ff1fadc107ef9cae7d4c51d2e36b1009cf082",
+  "cents": -2.82,
+  "stereoPeak": 0.4819
+ },
+ "v14-66": {
+  "size": 105345,
+  "source": "velocity14/F#4v14",
+  "rms": 0.188542,
+  "peak": 0.643425,
+  "onset": 0.0097,
+  "sha256": "31dcbbb178d9a834e7d9ecc62231a342bc4e91534630684b8d3ba4ad24a49172",
+  "cents": -2.78,
+  "stereoPeak": 0.5575
+ },
+ "v15-66": {
+  "size": 106338,
+  "source": "velocity15/F#4v15",
+  "rms": 0.217591,
+  "peak": 0.736601,
+  "onset": 0.0101,
+  "sha256": "087856c10c65ade43b5825cb07a48f366e30b0781fd60a3754e75f6ed0670e60",
+  "cents": -2.74,
+  "stereoPeak": 0.6489
+ },
+ "v16-66": {
+  "size": 107984,
+  "source": "velocity16/F#4v16",
+  "rms": 0.281563,
+  "peak": 0.95486,
+  "onset": 0.0088,
+  "sha256": "ac62737f6830edf91424075dd26e20d74474bdb2cf57930d6272e5845485bb08",
+  "cents": -2.66,
+  "stereoPeak": 0.8372
+ },
+ "h-66": {
+  "size": 10161,
+  "source": "harmonics/harmV3F#4",
+  "rms": 0.000458,
+  "peak": 0.001795,
+  "onset": 0.0007,
+  "sha256": "c18043afd5f3b1d7a6439490e598adadddc90b3b75cbd96aa86d047368f0de66"
+ },
+ "v1-69": {
+  "size": 84028,
+  "source": "velocity1/A4v1",
+  "rms": 0.015793,
+  "peak": 0.054508,
+  "onset": 0.0027,
+  "sha256": "7addf997168718371fcb61d705ed54dbd6b089625242ab37400af1a99ce07168",
+  "cents": 0.76,
+  "stereoPeak": 0.0674
+ },
+ "v2-69": {
+  "size": 88490,
+  "source": "velocity2/A4v2",
+  "rms": 0.025498,
+  "peak": 0.085748,
+  "onset": 0.0034,
+  "sha256": "9950b247db3ffaba61c96b637f7e2e0478b5e006f87e0208328f0a8ff2eb40cb",
+  "cents": 0.74,
+  "stereoPeak": 0.109
+ },
+ "v3-69": {
+  "size": 90434,
+  "source": "velocity3/A4v3",
+  "rms": 0.030503,
+  "peak": 0.106319,
+  "onset": 0.0028,
+  "sha256": "b3b7b18ae125061b614937f254353869e3f6f9b7757c07dbae46ff9ef6d6690f",
+  "cents": 0.74,
+  "stereoPeak": 0.133
+ },
+ "v4-69": {
+  "size": 93710,
+  "source": "velocity4/A4v4",
+  "rms": 0.040125,
+  "peak": 0.136113,
+  "onset": 0.0093,
+  "sha256": "88031f789e35c1aef8427825e06b1bad42614bc3bb8d09c87b70139c647d9ad8",
+  "cents": 0.77,
+  "stereoPeak": 0.1755
+ },
+ "v5-69": {
+  "size": 96642,
+  "source": "velocity5/A4v5",
+  "rms": 0.052905,
+  "peak": 0.181197,
+  "onset": 0.0125,
+  "sha256": "f2fb090f7fc9a0e4de61b89539358b8321fa1cf96b480a82fe6d018f9384d52f",
+  "cents": 0.86,
+  "stereoPeak": 0.2318
+ },
+ "v6-69": {
+  "size": 99283,
+  "source": "velocity6/A4v6",
+  "rms": 0.060982,
+  "peak": 0.212845,
+  "onset": 0.0119,
+  "sha256": "cb89312c7b8ce8bdb136607e2c21fc53d7262c13410d27ae8ee3014cadf76205",
+  "cents": 0.88,
+  "stereoPeak": 0.267
+ },
+ "v7-69": {
+  "size": 99441,
+  "source": "velocity7/A4v7",
+  "rms": 0.06465,
+  "peak": 0.228445,
+  "onset": 0.0108,
+  "sha256": "4106d5fca1d59819191f43cd8b4b1dc9fffe568b8fcf828d66fd1b81c71fa5a4",
+  "cents": 0.91,
+  "stereoPeak": 0.2835
+ },
+ "v8-69": {
+  "size": 100115,
+  "source": "velocity8/A4v8",
+  "rms": 0.070073,
+  "peak": 0.245699,
+  "onset": 0.0118,
+  "sha256": "69ab008c85e1623a41c5565aadde9b785164bfee4ea133f29eeb8a32c643e2e8",
+  "cents": 0.96,
+  "stereoPeak": 0.3131
+ },
+ "v9-69": {
+  "size": 100769,
+  "source": "velocity9/A4v9",
+  "rms": 0.075409,
+  "peak": 0.264328,
+  "onset": 0.0116,
+  "sha256": "fc0aa199c37d043f58d28336db3e37b456ab2031a07d2a096ca0ba83f4e7c787",
+  "cents": 1.0,
+  "stereoPeak": 0.3334
+ },
+ "v10-69": {
+  "size": 101683,
+  "source": "velocity10/A4v10",
+  "rms": 0.083827,
+  "peak": 0.282908,
+  "onset": 0.0115,
+  "sha256": "a253a027bf40dc723bd638dd58a33923f32d93deef70834713b4a95a91b38a23",
+  "cents": 1.1,
+  "stereoPeak": 0.3673
+ },
+ "v11-69": {
+  "size": 102180,
+  "source": "velocity11/A4v11",
+  "rms": 0.093376,
+  "peak": 0.328147,
+  "onset": 0.0122,
+  "sha256": "df1ace89bbe5a9b6bed9dce44ad0439f71f0eb4c4a1710d9858588cc8680bfeb",
+  "cents": 1.16,
+  "stereoPeak": 0.4179
+ },
+ "v12-69": {
+  "size": 102991,
+  "source": "velocity12/A4v12",
+  "rms": 0.102976,
+  "peak": 0.353393,
+  "onset": 0.0101,
+  "sha256": "332a9275348516e737ecc887e59536c0dcf8fe50ad7a7f3f9a3f1cebdc5f329e",
+  "cents": 1.23,
+  "stereoPeak": 0.4636
+ },
+ "v13-69": {
+  "size": 103644,
+  "source": "velocity13/A4v13",
+  "rms": 0.109168,
+  "peak": 0.373068,
+  "onset": 0.0101,
+  "sha256": "0f557524afc48788d92aaf2f1c71ee81f27514c62f9428dd48517b4333bf97cd",
+  "cents": 1.29,
+  "stereoPeak": 0.4911
+ },
+ "v14-69": {
+  "size": 105261,
+  "source": "velocity14/A4v14",
+  "rms": 0.128874,
+  "peak": 0.452362,
+  "onset": 0.0089,
+  "sha256": "e3755ddad76845cc22ad426ca44a5d9e641afd5f28910e5b5bab768d71b4d1b8",
+  "cents": 1.42,
+  "stereoPeak": 0.5963
+ },
+ "v15-69": {
+  "size": 106782,
+  "source": "velocity15/A4v15",
+  "rms": 0.148247,
+  "peak": 0.524229,
+  "onset": 0.0088,
+  "sha256": "637c1ab5ccb8955e0d8699158fcc7973f686c25bb688e576fd7be4f5824c6a29",
+  "cents": 1.46,
+  "stereoPeak": 0.7006
+ },
+ "v16-69": {
+  "size": 107328,
+  "source": "velocity16/A4v16",
+  "rms": 0.171292,
+  "peak": 0.629677,
+  "onset": 0.0077,
+  "sha256": "cd7aa26fcbc971958be594445e42d3eb1f6c55efc9d95a34b43973c7d1fbd1b4",
+  "cents": 1.53,
+  "stereoPeak": 0.8322
+ },
+ "h-69": {
+  "size": 9952,
+  "source": "harmonics/harmV3A4",
+  "rms": 0.000428,
+  "peak": 0.001935,
+  "onset": 0.0029,
+  "sha256": "4357b10527e5a30478d9de6d6bf5e81167b8dc4ed5b8e3c35bb5377c211039a4"
+ },
+ "v1-72": {
+  "size": 68766,
+  "source": "velocity1/C5v1",
+  "rms": 0.008753,
+  "peak": 0.030056,
+  "onset": 0.001,
+  "sha256": "c71a744a6584820fdc31b84444e75a1e783834c79973e7fca63529b809ea3192",
+  "cents": 1.71,
+  "stereoPeak": 0.06
+ },
+ "v2-72": {
+  "size": 75902,
+  "source": "velocity2/C5v2",
+  "rms": 0.015359,
+  "peak": 0.049111,
+  "onset": 0.0062,
+  "sha256": "22ed73f1115f25df429395523bbf65745e514250236a5932bc9705978c104a31",
+  "cents": 4.8,
+  "stereoPeak": 0.1038
+ },
+ "v3-72": {
+  "size": 81367,
+  "source": "velocity3/C5v3",
+  "rms": 0.022215,
+  "peak": 0.068879,
+  "onset": 0.0099,
+  "sha256": "93ccbd5113d8250e30b81875ca94306bc77314d61dfc880b6c3df06350c14f22",
+  "cents": 4.84,
+  "stereoPeak": 0.1568
+ },
+ "v4-72": {
+  "size": 83766,
+  "source": "velocity4/C5v4",
+  "rms": 0.027194,
+  "peak": 0.084879,
+  "onset": 0.0081,
+  "sha256": "231edbe7985d9c83e9af8dfa20c4086207215f96415836431234b6effbe882a3",
+  "cents": 4.82,
+  "stereoPeak": 0.1933
+ },
+ "v5-72": {
+  "size": 86898,
+  "source": "velocity5/C5v5",
+  "rms": 0.03261,
+  "peak": 0.106525,
+  "onset": 0.0092,
+  "sha256": "b925d905fbdb6b797f0ce74089bbb4a20cbf8ae47462bc58472b10e84b3e6453",
+  "cents": 4.75,
+  "stereoPeak": 0.2356
+ },
+ "v6-72": {
+  "size": 87422,
+  "source": "velocity6/C5v6",
+  "rms": 0.034965,
+  "peak": 0.114006,
+  "onset": 0.0062,
+  "sha256": "c3989841caf6dc9d68cdb63a06f14a1370cdfac963a49e8ad66befaaac4da9f4",
+  "cents": 4.71,
+  "stereoPeak": 0.2521
+ },
+ "v7-72": {
+  "size": 88860,
+  "source": "velocity7/C5v7",
+  "rms": 0.038314,
+  "peak": 0.131377,
+  "onset": 0.0079,
+  "sha256": "aff4968bcb6eaed7a8b21901d15a47ef6a64b23d8e80526f302b3d5de0e5ad3a",
+  "cents": 4.77,
+  "stereoPeak": 0.2707
+ },
+ "v8-72": {
+  "size": 88911,
+  "source": "velocity8/C5v8",
+  "rms": 0.039309,
+  "peak": 0.138883,
+  "onset": 0.0087,
+  "sha256": "12d40252edeb16d3980cb62d48d3c5de8a4847daed8c3cc5b4a3128f2386597e",
+  "cents": 4.78,
+  "stereoPeak": 0.2777
+ },
+ "v9-72": {
+  "size": 90244,
+  "source": "velocity9/C5v9",
+  "rms": 0.044492,
+  "peak": 0.156561,
+  "onset": 0.0054,
+  "sha256": "1bb584fc31c9b9c9a8c21d2da56a02c47b8b3905e8ea4371bd652c833bb75848",
+  "cents": 4.72,
+  "stereoPeak": 0.319
+ },
+ "v10-72": {
+  "size": 91078,
+  "source": "velocity10/C5v10",
+  "rms": 0.049129,
+  "peak": 0.180581,
+  "onset": 0.0063,
+  "sha256": "8327a492ee6f0d0497cb0a58a9fde358570756b0be60bf61cf8923470c39f4de",
+  "cents": 4.66,
+  "stereoPeak": 0.3521
+ },
+ "v11-72": {
+  "size": 92359,
+  "source": "velocity11/C5v11",
+  "rms": 0.055957,
+  "peak": 0.215492,
+  "onset": 0.0123,
+  "sha256": "3a6a8c2d6ba6bdd91c9e2801741c829bbd0ad08aeb7c4dd5d66720e208245250",
+  "cents": 4.65,
+  "stereoPeak": 0.393
+ },
+ "v12-72": {
+  "size": 93040,
+  "source": "velocity12/C5v12",
+  "rms": 0.063271,
+  "peak": 0.257156,
+  "onset": 0.0088,
+  "sha256": "5bb764d85802d68b494e90e49f0fc7634f233704504efcb88c867bc70422338e",
+  "cents": 4.58,
+  "stereoPeak": 0.4434
+ },
+ "v13-72": {
+  "size": 94058,
+  "source": "velocity13/C5v13",
+  "rms": 0.075013,
+  "peak": 0.31797,
+  "onset": 0.0079,
+  "sha256": "dd29f53d8b85859d0d023f081c3ab45e7010344286aadef00fe8c9ebeac85dda",
+  "cents": 4.49,
+  "stereoPeak": 0.5243
+ },
+ "v14-72": {
+  "size": 95365,
+  "source": "velocity14/C5v14",
+  "rms": 0.088567,
+  "peak": 0.389583,
+  "onset": 0.0076,
+  "sha256": "04ba4e29d4b8518fd1bb6a1714436c8ce24d33a69f4c19268f3f599c748ad718",
+  "cents": 4.32,
+  "stereoPeak": 0.618
+ },
+ "v15-72": {
+  "size": 97144,
+  "source": "velocity15/C5v15",
+  "rms": 0.103598,
+  "peak": 0.460919,
+  "onset": 0.0055,
+  "sha256": "751446af0833b1aff186e2c0c1e7f6139cc18ff01094dff3a0243edcfa869c9d",
+  "cents": 4.26,
+  "stereoPeak": 0.7164
+ },
+ "v16-72": {
+  "size": 107360,
+  "source": "velocity16/C5v16",
+  "rms": 0.116488,
+  "peak": 0.546695,
+  "onset": 0.0063,
+  "sha256": "45765296ca4aec0b0e9abbd5977b45714c513c3b098a826686e72d5f456fc807",
+  "cents": 4.26,
+  "stereoPeak": 0.8346
+ },
+ "h-72": {
+  "size": 9692,
+  "source": "harmonics/harmV3C5",
+  "rms": 0.000356,
+  "peak": 0.001234,
+  "onset": 0.0019,
+  "sha256": "a06891844523b907eed81e661f8c1aa9c401a3ba977064a4002bb741a49f2801"
+ },
+ "v1-75": {
+  "size": 53042,
+  "source": "velocity1/D#5v1",
+  "rms": 0.025499,
+  "peak": 0.070486,
+  "onset": 0.0093,
+  "sha256": "b6c51b1de8c34aa8c3baafc58162edd3b5672b713136f6305a1ccf0c3bf40ca0",
+  "cents": 3.36,
+  "stereoPeak": 0.1089
+ },
+ "v2-75": {
+  "size": 53696,
+  "source": "velocity2/D#5v2",
+  "rms": 0.027096,
+  "peak": 0.075682,
+  "onset": 0.0106,
+  "sha256": "3a2cb8f2a4d28b38fa176f629c25c7fe4fae5a456144cd7ba2f6b731c73b464b",
+  "cents": 3.36,
+  "stereoPeak": 0.116
+ },
+ "v3-75": {
+  "size": 57436,
+  "source": "velocity3/D#5v3",
+  "rms": 0.035454,
+  "peak": 0.104217,
+  "onset": 0.008,
+  "sha256": "60f095cd8e8b3b792e2bc3f92bb5a270cfe15c1e559b9d1348809aa7f42fc603",
+  "cents": 3.33,
+  "stereoPeak": 0.1538
+ },
+ "v4-75": {
+  "size": 59214,
+  "source": "velocity4/D#5v4",
+  "rms": 0.039974,
+  "peak": 0.127423,
+  "onset": 0.0106,
+  "sha256": "a90a08e7c6ed4a207c4262929d15d0cb53e461c4f77792108a8b1aa7ac515eb1",
+  "cents": 3.31,
+  "stereoPeak": 0.1835
+ },
+ "v5-75": {
+  "size": 59580,
+  "source": "velocity5/D#5v5",
+  "rms": 0.041875,
+  "peak": 0.13379,
+  "onset": 0.0106,
+  "sha256": "73a2f4e086bc70a085b28317c0e12f53befd715fdea9e23994731b75ac7e04fc",
+  "cents": 3.31,
+  "stereoPeak": 0.1915
+ },
+ "v6-75": {
+  "size": 60182,
+  "source": "velocity6/D#5v6",
+  "rms": 0.044936,
+  "peak": 0.142965,
+  "onset": 0.0106,
+  "sha256": "ef6c0ad4f71134f42b21904be5ef34f98118cea3e353488361e7d039c544364e",
+  "cents": 3.3,
+  "stereoPeak": 0.2057
+ },
+ "v7-75": {
+  "size": 61593,
+  "source": "velocity7/D#5v7",
+  "rms": 0.049787,
+  "peak": 0.164312,
+  "onset": 0.0117,
+  "sha256": "ce300371df1b6a6eed3426df5d6c9dbffcaab1eb99e0a22bd35932b606bf41f8",
+  "cents": 3.28,
+  "stereoPeak": 0.2304
+ },
+ "v8-75": {
+  "size": 62376,
+  "source": "velocity8/D#5v8",
+  "rms": 0.053909,
+  "peak": 0.178333,
+  "onset": 0.0144,
+  "sha256": "32167ab8fcbf0190e6085daf214235e335c579cd6a9ba3ceeb5cce1e4b8016e4",
+  "cents": 3.28,
+  "stereoPeak": 0.2486
+ },
+ "v9-75": {
+  "size": 63605,
+  "source": "velocity9/D#5v9",
+  "rms": 0.058957,
+  "peak": 0.198627,
+  "onset": 0.0143,
+  "sha256": "0bffbedba435fecddff575ae39740e45863cd3ec18442fa03da1df89827014ec",
+  "cents": 3.26,
+  "stereoPeak": 0.2749
+ },
+ "v10-75": {
+  "size": 64441,
+  "source": "velocity10/D#5v10",
+  "rms": 0.067192,
+  "peak": 0.224858,
+  "onset": 0.0077,
+  "sha256": "7f669668a7841aa2b71f984e3ab671f2a38c91a9310a61133dc939d0030e7e3c",
+  "cents": 3.25,
+  "stereoPeak": 0.3066
+ },
+ "v11-75": {
+  "size": 65622,
+  "source": "velocity11/D#5v11",
+  "rms": 0.076415,
+  "peak": 0.24939,
+  "onset": 0.0099,
+  "sha256": "de143830d80efd3e304fc4d1057badf8ab51ae9790c6cfc5f4c9ad7a0c62f812",
+  "cents": 3.24,
+  "stereoPeak": 0.3451
+ },
+ "v12-75": {
+  "size": 66663,
+  "source": "velocity12/D#5v12",
+  "rms": 0.086558,
+  "peak": 0.280965,
+  "onset": 0.0099,
+  "sha256": "ab881e2d82bb0eb16e1e65a97c871e04600236e4ff584a4df83af200ce8271b5",
+  "cents": 3.22,
+  "stereoPeak": 0.3856
+ },
+ "v13-75": {
+  "size": 67759,
+  "source": "velocity13/D#5v13",
+  "rms": 0.105184,
+  "peak": 0.33879,
+  "onset": 0.0089,
+  "sha256": "ee00af82ef1c650cd52a3c5ad1e94d09866b69c13c055f998c82c0ab1430d964",
+  "cents": 3.22,
+  "stereoPeak": 0.4633
+ },
+ "v14-75": {
+  "size": 69565,
+  "source": "velocity14/D#5v14",
+  "rms": 0.130315,
+  "peak": 0.423685,
+  "onset": 0.0066,
+  "sha256": "e12d75a7fe01cbcb24307a01bb4ada5a935049e564a261e538bf8f28b15a06df",
+  "cents": 3.23,
+  "stereoPeak": 0.5716
+ },
+ "v15-75": {
+  "size": 71001,
+  "source": "velocity15/D#5v15",
+  "rms": 0.170554,
+  "peak": 0.554762,
+  "onset": 0.0057,
+  "sha256": "2f974529fe14e81b707b96ffcd72f39619ce5d3d571474eae8cbeb3224c7d814",
+  "cents": 3.26,
+  "stereoPeak": 0.7487
+ },
+ "v16-75": {
+  "size": 74774,
+  "source": "velocity16/D#5v16",
+  "rms": 0.190672,
+  "peak": 0.664859,
+  "onset": 0.0059,
+  "sha256": "17f86a36e4fce367884098a0679bd1f2c153f9dc8e72b478c096f8a66fc0f2e7",
+  "cents": 3.26,
+  "stereoPeak": 0.8407
+ },
+ "h-75": {
+  "size": 9588,
+  "source": "harmonics/harmV3D#5",
+  "rms": 0.000521,
+  "peak": 0.002469,
+  "onset": 0.0019,
+  "sha256": "e91a8e3aa506aa925d9f14cbaaed706f16f9e69dafa35e57adb319e0084a2ba3"
+ },
+ "v1-78": {
+  "size": 44622,
+  "source": "velocity1/F#5v1",
+  "rms": 0.01637,
+  "peak": 0.055187,
+  "onset": 0.0021,
+  "sha256": "c33fd0181f6b774af731f4584e14add0e161720efdb88d6a9ca35698a75dede1",
+  "cents": 4.11,
+  "stereoPeak": 0.0646
+ },
+ "v2-78": {
+  "size": 49195,
+  "source": "velocity2/F#5v2",
+  "rms": 0.028567,
+  "peak": 0.096292,
+  "onset": 0.0023,
+  "sha256": "f7eff4734c4e4e6dc95d5a50f57a47052ac761676eae01c0aae5f2fcd8b043fd",
+  "cents": 4.35,
+  "stereoPeak": 0.1061
+ },
+ "v3-78": {
+  "size": 51260,
+  "source": "velocity3/F#5v3",
+  "rms": 0.038836,
+  "peak": 0.130593,
+  "onset": 0.0127,
+  "sha256": "f4e79edf64b7ab2e17a1478f17103ac29ae988994cb322fec6901a3bc5646dd9",
+  "cents": 4.43,
+  "stereoPeak": 0.1452
+ },
+ "v4-78": {
+  "size": 53191,
+  "source": "velocity4/F#5v4",
+  "rms": 0.049433,
+  "peak": 0.169399,
+  "onset": 0.0122,
+  "sha256": "f4764567cba5520b0164083034d2b266ccd6b8b08b42a8f50425a45eb52b55be",
+  "cents": 4.5,
+  "stereoPeak": 0.1841
+ },
+ "v5-78": {
+  "size": 54420,
+  "source": "velocity5/F#5v5",
+  "rms": 0.055025,
+  "peak": 0.186907,
+  "onset": 0.0121,
+  "sha256": "5fde821f6f841e779370c9ff359a5ecce36677252745ca1a3adcb956ad6fcfde",
+  "cents": 4.52,
+  "stereoPeak": 0.2047
+ },
+ "v6-78": {
+  "size": 55413,
+  "source": "velocity6/F#5v6",
+  "rms": 0.061777,
+  "peak": 0.214189,
+  "onset": 0.0129,
+  "sha256": "73cfde42d9cf8120b7bfd6caa36d2df00ddbebbd48b7af42f852e6e1eba401e9",
+  "cents": 4.55,
+  "stereoPeak": 0.2347
+ },
+ "v7-78": {
+  "size": 56123,
+  "source": "velocity7/F#5v7",
+  "rms": 0.067718,
+  "peak": 0.234415,
+  "onset": 0.0117,
+  "sha256": "831be63dbfe28f06147a0d55033484678670502366b485c5dfeb40d75835c617",
+  "cents": 4.55,
+  "stereoPeak": 0.2533
+ },
+ "v8-78": {
+  "size": 57169,
+  "source": "velocity8/F#5v8",
+  "rms": 0.073878,
+  "peak": 0.256087,
+  "onset": 0.0123,
+  "sha256": "72187d9e9c74bc128069b552672403d54eb7c17f8e45b9648b75d0d8378a687d",
+  "cents": 4.54,
+  "stereoPeak": 0.2752
+ },
+ "v9-78": {
+  "size": 57406,
+  "source": "velocity9/F#5v9",
+  "rms": 0.077401,
+  "peak": 0.26294,
+  "onset": 0.0143,
+  "sha256": "41ff226eb02453f058c3f7f4c03e53905d71ea5be9fa95395700be36320c245a",
+  "cents": 4.55,
+  "stereoPeak": 0.2884
+ },
+ "v10-78": {
+  "size": 58791,
+  "source": "velocity10/F#5v10",
+  "rms": 0.091061,
+  "peak": 0.319026,
+  "onset": 0.0118,
+  "sha256": "94dd83b8fc91a8e20cce17d5d8675f0ecc687095ad8401fccfc11581f47dd3f4",
+  "cents": 4.55,
+  "stereoPeak": 0.3458
+ },
+ "v11-78": {
+  "size": 59732,
+  "source": "velocity11/F#5v11",
+  "rms": 0.101724,
+  "peak": 0.354311,
+  "onset": 0.0145,
+  "sha256": "657741bf81570c3df9fb488ca9bccb20474525f5d52f13e0961db427151b8783",
+  "cents": 4.58,
+  "stereoPeak": 0.3752
+ },
+ "v12-78": {
+  "size": 60701,
+  "source": "velocity12/F#5v12",
+  "rms": 0.112053,
+  "peak": 0.394117,
+  "onset": 0.0122,
+  "sha256": "6fdf6093b70055335b7de610bfe5efc871e3111ed845a03f14352f70eed35d88",
+  "cents": 4.57,
+  "stereoPeak": 0.4201
+ },
+ "v13-78": {
+  "size": 61744,
+  "source": "velocity13/F#5v13",
+  "rms": 0.132495,
+  "peak": 0.44009,
+  "onset": 0.0118,
+  "sha256": "04797838403b017c46efd047294f0a2ad9baff8b86f7190d3d91a27219bcbf9b",
+  "cents": 4.58,
+  "stereoPeak": 0.5125
+ },
+ "v14-78": {
+  "size": 62269,
+  "source": "velocity14/F#5v14",
+  "rms": 0.145531,
+  "peak": 0.491491,
+  "onset": 0.0114,
+  "sha256": "8b9f3f160c127cb72dea21baef94912609e506cf1abe35c499ec63da1df667ae",
+  "cents": 4.6,
+  "stereoPeak": 0.5737
+ },
+ "v15-78": {
+  "size": 64046,
+  "source": "velocity15/F#5v15",
+  "rms": 0.192183,
+  "peak": 0.647645,
+  "onset": 0.0124,
+  "sha256": "f4a0201cf93a97bfc15085006dd2ca22364230839d72f14fe09addb58d43ca72",
+  "cents": 4.61,
+  "stereoPeak": 0.7572
+ },
+ "v16-78": {
+  "size": 68667,
+  "source": "velocity16/F#5v16",
+  "rms": 0.217947,
+  "peak": 0.759875,
+  "onset": 0.0124,
+  "sha256": "0f3b9ed2d7bdde8d4b61968d7bb7aa37534bb27815e88ac715b3c9f7335e2791",
+  "cents": 4.61,
+  "stereoPeak": 0.8515
+ },
+ "h-78": {
+  "size": 10316,
+  "source": "harmonics/harmV3F#5",
+  "rms": 0.000721,
+  "peak": 0.004017,
+  "onset": 0.0044,
+  "sha256": "ae57fdddab52084ac404418de5613b578691665134dfa406b27e4f12ee250e8b"
+ },
+ "v1-81": {
+  "size": 51133,
+  "source": "velocity1/A5v1",
+  "rms": 0.007323,
+  "peak": 0.028334,
+  "onset": 0.0014,
+  "sha256": "883855521665523a34eb94a72e40e02f84a14549d5200b226389cf9183e303fc",
+  "cents": 7.56,
+  "stereoPeak": 0.0275
+ },
+ "v2-81": {
+  "size": 51978,
+  "source": "velocity2/A5v2",
+  "rms": 0.012437,
+  "peak": 0.042564,
+  "onset": 0.0024,
+  "sha256": "9f5081baf8a0f041ddc94536a3ed5107187f37184bb6f0cb456da086e6ef1e96",
+  "cents": 7.5,
+  "stereoPeak": 0.0446
+ },
+ "v3-81": {
+  "size": 53184,
+  "source": "velocity3/A5v3",
+  "rms": 0.017534,
+  "peak": 0.062961,
+  "onset": 0.0115,
+  "sha256": "3316142a43b37b951d5ce98baa75d064ec8a49a7558c42416214b20846087b10",
+  "cents": 7.43,
+  "stereoPeak": 0.0644
+ },
+ "v4-81": {
+  "size": 55486,
+  "source": "velocity4/A5v4",
+  "rms": 0.028332,
+  "peak": 0.115218,
+  "onset": 0.0048,
+  "sha256": "b3b8034571b03d35dcb8c6e84750b0330a54eb46b4911f352d18a1bcc37a214a",
+  "cents": 7.33,
+  "stereoPeak": 0.1314
+ },
+ "v5-81": {
+  "size": 58122,
+  "source": "velocity5/A5v5",
+  "rms": 0.032827,
+  "peak": 0.121655,
+  "onset": 0.0149,
+  "sha256": "c19a2f1c36bd39face0279416027779d44a274147cfe3bba3ae97ee2d40031b2",
+  "cents": 7.32,
+  "stereoPeak": 0.1417
+ },
+ "v6-81": {
+  "size": 59013,
+  "source": "velocity6/A5v6",
+  "rms": 0.03799,
+  "peak": 0.145791,
+  "onset": 0.0201,
+  "sha256": "0a4ace4be6cf46584e03b009ae5ad911201c57e5d5e67d0fd2fa816f98734cb9",
+  "cents": 7.3,
+  "stereoPeak": 0.2034
+ },
+ "v7-81": {
+  "size": 60716,
+  "source": "velocity7/A5v7",
+  "rms": 0.04867,
+  "peak": 0.203152,
+  "onset": 0.0067,
+  "sha256": "f13e47683db3b6e45369fe77f49def1b08d77e9f145861c3421588cafadd319e",
+  "cents": 7.26,
+  "stereoPeak": 0.2486
+ },
+ "v8-81": {
+  "size": 61141,
+  "source": "velocity8/A5v8",
+  "rms": 0.052652,
+  "peak": 0.229754,
+  "onset": 0.0096,
+  "sha256": "f579115500beda45fff05675f9800b663c06e8e65ca458b4777571354ad9926a",
+  "cents": 7.25,
+  "stereoPeak": 0.2783
+ },
+ "v9-81": {
+  "size": 61401,
+  "source": "velocity9/A5v9",
+  "rms": 0.05683,
+  "peak": 0.243779,
+  "onset": 0.0046,
+  "sha256": "c71a30b876b8b80d1ce2fbdf63060ce01322b0af28936039d7ffe74f3c44501c",
+  "cents": 7.24,
+  "stereoPeak": 0.3031
+ },
+ "v10-81": {
+  "size": 62422,
+  "source": "velocity10/A5v10",
+  "rms": 0.063503,
+  "peak": 0.273943,
+  "onset": 0.0094,
+  "sha256": "7204adc15bad0f7e158fafec8c656ed26794e2227c13197c1ea1853eff209dfd",
+  "cents": 7.23,
+  "stereoPeak": 0.342
+ },
+ "v11-81": {
+  "size": 63709,
+  "source": "velocity11/A5v11",
+  "rms": 0.070433,
+  "peak": 0.303526,
+  "onset": 0.0076,
+  "sha256": "7baba1cfcd7fbe54c8d6b8eb2fcfca024746303cca1754a736c21e1f159d32e1",
+  "cents": 7.22,
+  "stereoPeak": 0.3923
+ },
+ "v12-81": {
+  "size": 64625,
+  "source": "velocity12/A5v12",
+  "rms": 0.078644,
+  "peak": 0.346567,
+  "onset": 0.0111,
+  "sha256": "d11c3287a147c8f002ef955363395c0024e4fb5a1c167ea04a10cfdf8853b4d7",
+  "cents": 7.21,
+  "stereoPeak": 0.4172
+ },
+ "v13-81": {
+  "size": 65596,
+  "source": "velocity13/A5v13",
+  "rms": 0.091608,
+  "peak": 0.401748,
+  "onset": 0.0136,
+  "sha256": "c550d4217f2bef3b5443b5a5eb7c23d2030de1c356ba303572f0875f9d697422",
+  "cents": 7.2,
+  "stereoPeak": 0.4797
+ },
+ "v14-81": {
+  "size": 67352,
+  "source": "velocity14/A5v14",
+  "rms": 0.104808,
+  "peak": 0.47473,
+  "onset": 0.0129,
+  "sha256": "9f35acd772752e3edb55b8d0e3d922aa83608dcd2b3ad8621e68768fc4d0a687",
+  "cents": 7.2,
+  "stereoPeak": 0.5621
+ },
+ "v15-81": {
+  "size": 67556,
+  "source": "velocity15/A5v15",
+  "rms": 0.118617,
+  "peak": 0.562992,
+  "onset": 0.0064,
+  "sha256": "43e20e23d6a90bca48300dd7830f64c2baa178fc2edf66ae74b7b33b0335a73e",
+  "cents": 7.21,
+  "stereoPeak": 0.6282
+ },
+ "v16-81": {
+  "size": 68414,
+  "source": "velocity16/A5v16",
+  "rms": 0.142376,
+  "peak": 0.689822,
+  "onset": 0.0266,
+  "sha256": "84339d8b23c263ba08648bf418cd078b8cfaea2356d3da303748009695a08db3",
+  "cents": 7.18,
+  "stereoPeak": 0.8263
+ },
+ "h-81": {
+  "size": 9458,
+  "source": "harmonics/harmV3A5",
+  "rms": 0.000439,
+  "peak": 0.0021,
+  "onset": 0.0031,
+  "sha256": "6eb9353a80334e7139c85b5709e5fc8185f90e9d8ed463e3e7b03cbe3978b0c3"
+ },
+ "v1-84": {
+  "size": 56312,
+  "source": "velocity1/C6v1",
+  "rms": 0.01042,
+  "peak": 0.072436,
+  "onset": 0.0075,
+  "sha256": "61e747417835ec5ca7a38909d637d4c6abd48e333e540a7bafa1292a6729c361",
+  "cents": 8.45,
+  "stereoPeak": 0.0789
+ },
+ "v2-84": {
+  "size": 52867,
+  "source": "velocity2/C6v2",
+  "rms": 0.016244,
+  "peak": 0.11428,
+  "onset": 0.0143,
+  "sha256": "7ecb955503dcf082f7b6bc72ef1cbfb48c30cea84d5ac9618b5e68e9aa86f6a9",
+  "cents": 8.41,
+  "stereoPeak": 0.1127
+ },
+ "v3-84": {
+  "size": 57818,
+  "source": "velocity3/C6v3",
+  "rms": 0.021303,
+  "peak": 0.156488,
+  "onset": 0.0116,
+  "sha256": "6208bc24714463fa23c042ac5c60f4453c4b121f1068e642348bcc027a1252f8",
+  "cents": 8.4,
+  "stereoPeak": 0.1657
+ },
+ "v4-84": {
+  "size": 60351,
+  "source": "velocity4/C6v4",
+  "rms": 0.020745,
+  "peak": 0.146171,
+  "onset": 0.0121,
+  "sha256": "614a5f4a36a532556d8c0264ec3d5b1c751d215af4a89d77b6514cac7d3b1a73",
+  "cents": 8.66,
+  "stereoPeak": 0.1545
+ },
+ "v5-84": {
+  "size": 64576,
+  "source": "velocity5/C6v5",
+  "rms": 0.021059,
+  "peak": 0.133971,
+  "onset": 0.0071,
+  "sha256": "260a397ab92df215485c7a0e81040a3436a6e508ef42417eca30d87c4187d076",
+  "cents": 8.64,
+  "stereoPeak": 0.1343
+ },
+ "v6-84": {
+  "size": 67473,
+  "source": "velocity6/C6v6",
+  "rms": 0.027059,
+  "peak": 0.205307,
+  "onset": 0.0125,
+  "sha256": "a69976f329d8a1c4ac154aa54b8c927501e54f4e3f74a995e230ad387028cfc9",
+  "cents": 8.64,
+  "stereoPeak": 0.2034
+ },
+ "v7-84": {
+  "size": 67083,
+  "source": "velocity7/C6v7",
+  "rms": 0.034263,
+  "peak": 0.217716,
+  "onset": 0.0094,
+  "sha256": "0d0393b7d241ea1676cba38c4f78e06468ce44e88975f4360a22ae4b347647ba",
+  "cents": 8.64,
+  "stereoPeak": 0.2308
+ },
+ "v8-84": {
+  "size": 69557,
+  "source": "velocity8/C6v8",
+  "rms": 0.036403,
+  "peak": 0.270959,
+  "onset": 0.0099,
+  "sha256": "64fb048e7bd80e6a06094d23f46469017e67498b04c59820867d784884228201",
+  "cents": 8.62,
+  "stereoPeak": 0.2877
+ },
+ "v9-84": {
+  "size": 68773,
+  "source": "velocity9/C6v9",
+  "rms": 0.055597,
+  "peak": 0.354388,
+  "onset": 0.0088,
+  "sha256": "3ecf29000160ccc93e856af3138dc2143adc11ab0af53ee7b46a60a57ca5d79c",
+  "cents": 8.35,
+  "stereoPeak": 0.3558
+ },
+ "v10-84": {
+  "size": 68694,
+  "source": "velocity10/C6v10",
+  "rms": 0.061096,
+  "peak": 0.378754,
+  "onset": 0.0091,
+  "sha256": "2557bc3e050ffaf2a339841d964b6fc55ba2336e88cd8d2ae9054bffd500d723",
+  "cents": 8.34,
+  "stereoPeak": 0.3917
+ },
+ "v11-84": {
+  "size": 75870,
+  "source": "velocity11/C6v11",
+  "rms": 0.073605,
+  "peak": 0.469575,
+  "onset": 0.0114,
+  "sha256": "c2b48a06de63f2d1d3bc2f420b25bef0703c34b5209a1d91429708040fb8e19c",
+  "cents": 8.29,
+  "stereoPeak": 0.4584
+ },
+ "v12-84": {
+  "size": 72969,
+  "source": "velocity12/C6v12",
+  "rms": 0.083648,
+  "peak": 0.554635,
+  "onset": 0.0103,
+  "sha256": "2540a3af0625d05eb9a05578af6fd4c9d808ad25a46150f53303810d13923290",
+  "cents": 8.27,
+  "stereoPeak": 0.498
+ },
+ "v13-84": {
+  "size": 69606,
+  "source": "velocity13/C6v13",
+  "rms": 0.082211,
+  "peak": 0.519015,
+  "onset": 0.0112,
+  "sha256": "17db9f54c6ed0a872e4835a3f10cbc25fea84a1a4662712760a2d3986669b424",
+  "cents": 8.26,
+  "stereoPeak": 0.5065
+ },
+ "v14-84": {
+  "size": 63466,
+  "source": "velocity14/C6v14",
+  "rms": 0.09477,
+  "peak": 0.635668,
+  "onset": 0.0096,
+  "sha256": "d237131af1f91e987000941972e2e1544470ee860d33180cc8e52a15817ddb4e",
+  "cents": 8.19,
+  "stereoPeak": 0.5782
+ },
+ "v15-84": {
+  "size": 70909,
+  "source": "velocity15/C6v15",
+  "rms": 0.111424,
+  "peak": 0.707211,
+  "onset": 0.0111,
+  "sha256": "3fec55581cd46e7602a0e4bdd504572b9b7305c09b4b8ddc83c9edd4d5d062b3",
+  "cents": 8.14,
+  "stereoPeak": 0.6401
+ },
+ "v16-84": {
+  "size": 71666,
+  "source": "velocity16/C6v16",
+  "rms": 0.135349,
+  "peak": 0.891251,
+  "onset": 0.0111,
+  "sha256": "ddc674df17f4ff81fa1338fc0ef29e14fe61a1357c6145cbc35cbf405c3c380c",
+  "cents": 8.08,
+  "stereoPeak": 0.8172
+ },
+ "h-84": {
+  "size": 9042,
+  "source": "harmonics/harmV3C6",
+  "rms": 0.000377,
+  "peak": 0.001696,
+  "onset": 0.005,
+  "sha256": "e678f8b3292658516717ed892f7f04c81c2f0bdfbfbebadce4281a0c942eb3c2"
+ },
+ "v1-87": {
+  "size": 76663,
+  "source": "velocity1/D#6v1",
+  "rms": 0.006497,
+  "peak": 0.03784,
+  "onset": 0.0017,
+  "sha256": "9eea33a57a9555e9c552869258f1970f0eecd5968c52487c7c0b950c8052c930",
+  "cents": 6.72,
+  "stereoPeak": 0.0452
+ },
+ "v2-87": {
+  "size": 74812,
+  "source": "velocity2/D#6v2",
+  "rms": 0.009328,
+  "peak": 0.057772,
+  "onset": 0.0034,
+  "sha256": "16c5178085d0491a965d28fa3bac2b060c864b776cdd65dbb11e6e126ec1f0e6",
+  "cents": 6.71,
+  "stereoPeak": 0.0658
+ },
+ "v3-87": {
+  "size": 74891,
+  "source": "velocity3/D#6v3",
+  "rms": 0.016298,
+  "peak": 0.082918,
+  "onset": 0.0063,
+  "sha256": "f4840d5ca5577db63e9f996d0994a34005205813a1fcb65e29dd42e8de4791c9",
+  "cents": 6.71,
+  "stereoPeak": 0.1034
+ },
+ "v4-87": {
+  "size": 74188,
+  "source": "velocity4/D#6v4",
+  "rms": 0.024059,
+  "peak": 0.120491,
+  "onset": 0.0062,
+  "sha256": "f44dee6dc9b4c222e0a54ef7da0c4260e380574720e1609ef63f875f8f64af0b",
+  "cents": 6.71,
+  "stereoPeak": 0.1514
+ },
+ "v5-87": {
+  "size": 76480,
+  "source": "velocity5/D#6v5",
+  "rms": 0.035029,
+  "peak": 0.167137,
+  "onset": 0.0057,
+  "sha256": "834a5be880add45e0ec8c5867f587efab23e83c08a1a679cababdb9770a1382b",
+  "cents": 9.44,
+  "stereoPeak": 0.2224
+ },
+ "v6-87": {
+  "size": 73976,
+  "source": "velocity6/D#6v6",
+  "rms": 0.042549,
+  "peak": 0.22116,
+  "onset": 0.006,
+  "sha256": "b6d199a283ffa560e04d5099268205c28bdd1532267b2ac01cd46d8483aeaab9",
+  "cents": 9.42,
+  "stereoPeak": 0.2608
+ },
+ "v7-87": {
+  "size": 76269,
+  "source": "velocity7/D#6v7",
+  "rms": 0.047716,
+  "peak": 0.256162,
+  "onset": 0.0066,
+  "sha256": "8bfd51fc8491a631c194422920d6597803f96ac4ebe318535736bf9bf92e97d5",
+  "cents": 9.39,
+  "stereoPeak": 0.3015
+ },
+ "v8-87": {
+  "size": 76193,
+  "source": "velocity8/D#6v8",
+  "rms": 0.054472,
+  "peak": 0.295765,
+  "onset": 0.0077,
+  "sha256": "c5f4514c97e718074ed8b8d09fa33d3bf0904f0a3d85f9e9c229e938fb48a77a",
+  "cents": 9.39,
+  "stereoPeak": 0.3416
+ },
+ "v9-87": {
+  "size": 75252,
+  "source": "velocity9/D#6v9",
+  "rms": 0.057277,
+  "peak": 0.28622,
+  "onset": 0.0067,
+  "sha256": "0a6d393a015325efad2d754c2dde6bae1b6ec2f72fe220a6dc8b450e37b9dbd7",
+  "cents": 9.38,
+  "stereoPeak": 0.3663
+ },
+ "v10-87": {
+  "size": 73956,
+  "source": "velocity10/D#6v10",
+  "rms": 0.065083,
+  "peak": 0.328516,
+  "onset": 0.0061,
+  "sha256": "eda92053096f566ee1aa291294543d008209175f784129812c488baef35cb61b",
+  "cents": 9.37,
+  "stereoPeak": 0.4001
+ },
+ "v11-87": {
+  "size": 77938,
+  "source": "velocity11/D#6v11",
+  "rms": 0.070358,
+  "peak": 0.37323,
+  "onset": 0.006,
+  "sha256": "cbcb21a98c999714cad7e16d80c66bb34d27529b0c89e5d1b87747003089abd6",
+  "cents": 9.36,
+  "stereoPeak": 0.4278
+ },
+ "v12-87": {
+  "size": 77832,
+  "source": "velocity12/D#6v12",
+  "rms": 0.074023,
+  "peak": 0.39597,
+  "onset": 0.0074,
+  "sha256": "1eb875dd5fc0768f99c04308dfe1a64c598ad663a2e85f5e20c49cd90edcc009",
+  "cents": 9.36,
+  "stereoPeak": 0.46
+ },
+ "v13-87": {
+  "size": 77782,
+  "source": "velocity13/D#6v13",
+  "rms": 0.088579,
+  "peak": 0.486563,
+  "onset": 0.0081,
+  "sha256": "f8cc5d834d828c6b9e25943d0e26e5209efd9eb356d7c3b00a134c067d1c9e61",
+  "cents": 9.35,
+  "stereoPeak": 0.5426
+ },
+ "v14-87": {
+  "size": 76631,
+  "source": "velocity14/D#6v14",
+  "rms": 0.105984,
+  "peak": 0.556345,
+  "onset": 0.0075,
+  "sha256": "6f3718fc934f107e5514fe1a2819937bd3927f65db69592086f0f8f846cb008d",
+  "cents": 9.35,
+  "stereoPeak": 0.6837
+ },
+ "v15-87": {
+  "size": 78719,
+  "source": "velocity15/D#6v15",
+  "rms": 0.124282,
+  "peak": 0.592816,
+  "onset": 0.009,
+  "sha256": "c3a47ea6027b46bbff3f8981a5eadf75f7013dc4da231cc459fc9b486c43a355",
+  "cents": 9.35,
+  "stereoPeak": 0.746
+ },
+ "v16-87": {
+  "size": 76190,
+  "source": "velocity16/D#6v16",
+  "rms": 0.134738,
+  "peak": 0.714645,
+  "onset": 0.0076,
+  "sha256": "92a557c43a9a1f28e98f1c48d9e8a9e4f309239bde4ad9da9f334d4c0cdc316b",
+  "cents": 9.36,
+  "stereoPeak": 0.8636
+ },
+ "h-87": {
+  "size": 10472,
+  "source": "harmonics/harmV3D#6",
+  "rms": 0.00045,
+  "peak": 0.002008,
+  "onset": 0.0048,
+  "sha256": "18cba64675686ccce56407752d703edf953467fec6678feb7ebcc150eba122e2"
+ },
+ "v1-90": {
+  "size": 40064,
+  "source": "velocity1/F#6v1",
+  "rms": 0.004436,
+  "peak": 0.029226,
+  "onset": 0.0044,
+  "sha256": "1dcc85883dc5bca5d1635ff9274d2938022dfb7c6825bdce3ba4ffe47177af47",
+  "cents": 15.78,
+  "stereoPeak": 0.0348
+ },
+ "v2-90": {
+  "size": 40795,
+  "source": "velocity2/F#6v2",
+  "rms": 0.011844,
+  "peak": 0.064687,
+  "onset": 0.0094,
+  "sha256": "1a79a36643a69c7a28b79a05222d2442054fc2bde1144ae60adfa64b94634c59",
+  "cents": 12.46,
+  "stereoPeak": 0.0824
+ },
+ "v3-90": {
+  "size": 51247,
+  "source": "velocity3/F#6v3",
+  "rms": 0.015864,
+  "peak": 0.083146,
+  "onset": 0.0056,
+  "sha256": "53442c65d3b997eaae7982433846d0d74a505d2a78d571a996dc13f05ce046e5",
+  "cents": 12.42,
+  "stereoPeak": 0.0975
+ },
+ "v4-90": {
+  "size": 52265,
+  "source": "velocity4/F#6v4",
+  "rms": 0.019004,
+  "peak": 0.101559,
+  "onset": 0.0057,
+  "sha256": "d6cf54a4604ffa5227cd60ddd8960b2b246bcf4336f6608e8885dd20811a3838",
+  "cents": 12.39,
+  "stereoPeak": 0.1188
+ },
+ "v5-90": {
+  "size": 52996,
+  "source": "velocity5/F#6v5",
+  "rms": 0.023657,
+  "peak": 0.133394,
+  "onset": 0.0079,
+  "sha256": "c33dc88fb8be0a2c8ab9b405002880ce59a02c6704252a6fd5d1460a37165ea6",
+  "cents": 12.32,
+  "stereoPeak": 0.1461
+ },
+ "v6-90": {
+  "size": 57078,
+  "source": "velocity6/F#6v6",
+  "rms": 0.027661,
+  "peak": 0.154096,
+  "onset": 0.006,
+  "sha256": "d86bbb5a489dde97af8246ff534949467e3357d6ba30ffbca7f5a6675f317698",
+  "cents": 12.27,
+  "stereoPeak": 0.1755
+ },
+ "v7-90": {
+  "size": 58127,
+  "source": "velocity7/F#6v7",
+  "rms": 0.031356,
+  "peak": 0.177893,
+  "onset": 0.007,
+  "sha256": "221659e0a5b423863c953532448c645a59ce43f3ee9acae73107c0317e56eb87",
+  "cents": 12.21,
+  "stereoPeak": 0.1997
+ },
+ "v8-90": {
+  "size": 56338,
+  "source": "velocity8/F#6v8",
+  "rms": 0.035452,
+  "peak": 0.194009,
+  "onset": 0.0081,
+  "sha256": "f08b077a980dac4dcf76b8552ef0da6979e09a0c57a12b20624c72f2f14cd035",
+  "cents": 12.2,
+  "stereoPeak": 0.2301
+ },
+ "v9-90": {
+  "size": 55274,
+  "source": "velocity9/F#6v9",
+  "rms": 0.039786,
+  "peak": 0.216696,
+  "onset": 0.0072,
+  "sha256": "b25777c826990fbc242929491d57c7f29f7eb31abbb7ddbe776d8b42caf4908e",
+  "cents": 12.17,
+  "stereoPeak": 0.2679
+ },
+ "v10-90": {
+  "size": 58542,
+  "source": "velocity10/F#6v10",
+  "rms": 0.045003,
+  "peak": 0.236844,
+  "onset": 0.0116,
+  "sha256": "bc99b5fa08df8daa335c44729c7bd66a9243aa6310f51ceda650cfac3ee8fbab",
+  "cents": 12.19,
+  "stereoPeak": 0.2593
+ },
+ "v11-90": {
+  "size": 58581,
+  "source": "velocity11/F#6v11",
+  "rms": 0.052443,
+  "peak": 0.286131,
+  "onset": 0.0084,
+  "sha256": "b4a435fb930f48a4b97a5c8643f6a87afcdb658216568039cf9810e75a270405",
+  "cents": 12.14,
+  "stereoPeak": 0.3449
+ },
+ "v12-90": {
+  "size": 60433,
+  "source": "velocity12/F#6v12",
+  "rms": 0.062468,
+  "peak": 0.327447,
+  "onset": 0.01,
+  "sha256": "1d5088dd1004c805ccbfc2a92469434c11cfad5cce1e511cd4a3926f5eae75c5",
+  "cents": 12.17,
+  "stereoPeak": 0.4587
+ },
+ "v13-90": {
+  "size": 56841,
+  "source": "velocity13/F#6v13",
+  "rms": 0.06722,
+  "peak": 0.376129,
+  "onset": 0.0094,
+  "sha256": "c6fb79a4f645408d8a7ebbc58ee6682014dce28331ee78f98da91fabe968ea31",
+  "cents": 13.57,
+  "stereoPeak": 0.4664
+ },
+ "v14-90": {
+  "size": 61246,
+  "source": "velocity14/F#6v14",
+  "rms": 0.081361,
+  "peak": 0.429325,
+  "onset": 0.0091,
+  "sha256": "bac60fb2a7ef3a104c083f4cff7845b5e73afe91d517a5b2aa65cd3c0e144476",
+  "cents": 13.49,
+  "stereoPeak": 0.5699
+ },
+ "v15-90": {
+  "size": 57078,
+  "source": "velocity15/F#6v15",
+  "rms": 0.092712,
+  "peak": 0.49091,
+  "onset": 0.0086,
+  "sha256": "392c2f19047b9a522231f3402085a3dc70878c24487410cb5e4cf6c320f52fe1",
+  "cents": 13.43,
+  "stereoPeak": 0.6357
+ },
+ "v16-90": {
+  "size": 61190,
+  "source": "velocity16/F#6v16",
+  "rms": 0.116991,
+  "peak": 0.616428,
+  "onset": 0.0095,
+  "sha256": "aee7cc749d933c8415f90c2c562f943c977c98bc43a01158cfb41d8647a72ebc",
+  "cents": 13.36,
+  "stereoPeak": 0.7785
+ },
+ "v1-93": {
+  "size": 34719,
+  "source": "velocity1/A6v1",
+  "rms": 0.006061,
+  "peak": 0.042032,
+  "onset": 0.0054,
+  "sha256": "57afe207f3791eb576a6fa17403d5b552b74ed66ba9ba2c213d2571c95f23afa",
+  "cents": 14.32,
+  "stereoPeak": 0.0516
+ },
+ "v2-93": {
+  "size": 37610,
+  "source": "velocity2/A6v2",
+  "rms": 0.009109,
+  "peak": 0.064444,
+  "onset": 0.0083,
+  "sha256": "823ee1dc2937cd5491fd391c6692cb4bc67377123f389d478a9d8c3d93fae499",
+  "cents": 15.35,
+  "stereoPeak": 0.0776
+ },
+ "v3-93": {
+  "size": 37847,
+  "source": "velocity3/A6v3",
+  "rms": 0.010938,
+  "peak": 0.079288,
+  "onset": 0.0079,
+  "sha256": "c9c676d48e8d6494127d93a88ea732e4ff781fd971484adfb75f707608e23286",
+  "cents": 15.28,
+  "stereoPeak": 0.0926
+ },
+ "v4-93": {
+  "size": 41724,
+  "source": "velocity4/A6v4",
+  "rms": 0.014301,
+  "peak": 0.100567,
+  "onset": 0.0085,
+  "sha256": "aca6b9ac8e94098754ee20cf2eff468d8b2b5d094e1066500786e402aa56225b",
+  "cents": 15.22,
+  "stereoPeak": 0.122
+ },
+ "v5-93": {
+  "size": 44378,
+  "source": "velocity5/A6v5",
+  "rms": 0.017587,
+  "peak": 0.126176,
+  "onset": 0.0087,
+  "sha256": "608cedd6f691a708f8e4e8d1f54fdb54863b3171a7622b6500696115a3003af1",
+  "cents": 15.16,
+  "stereoPeak": 0.1391
+ },
+ "v6-93": {
+  "size": 43756,
+  "source": "velocity6/A6v6",
+  "rms": 0.017091,
+  "peak": 0.122187,
+  "onset": 0.0105,
+  "sha256": "6ed3f87098ca4ad0c885e9eee246ba5cbcec89b25001486f05943e4e991d5050",
+  "cents": 15.15,
+  "stereoPeak": 0.1424
+ },
+ "v7-93": {
+  "size": 45266,
+  "source": "velocity7/A6v7",
+  "rms": 0.020853,
+  "peak": 0.140079,
+  "onset": 0.0119,
+  "sha256": "929ed5a4f82af887907cbecf92519bde6b40f5a1e14f632b13b056b3076c7200",
+  "cents": 15.11,
+  "stereoPeak": 0.168
+ },
+ "v8-93": {
+  "size": 46856,
+  "source": "velocity8/A6v8",
+  "rms": 0.023843,
+  "peak": 0.158479,
+  "onset": 0.0096,
+  "sha256": "af7a4c45eadc0984a0e21f064c6fb438456b2c0a486ec31524a858790bfd1d7d",
+  "cents": 15.07,
+  "stereoPeak": 0.1942
+ },
+ "v9-93": {
+  "size": 46261,
+  "source": "velocity9/A6v9",
+  "rms": 0.029323,
+  "peak": 0.193467,
+  "onset": 0.0094,
+  "sha256": "01be9e23041fe6ae98a1ce69b2b2d281510cfd0fad5bf7649fb72991ac4f5d34",
+  "cents": 11.26,
+  "stereoPeak": 0.2217
+ },
+ "v10-93": {
+  "size": 46964,
+  "source": "velocity10/A6v10",
+  "rms": 0.034286,
+  "peak": 0.224041,
+  "onset": 0.0097,
+  "sha256": "453a033334ff94e3ae3746337165bef2ae5788a3ddff02a53e11ce9a925f8dc7",
+  "cents": 11.25,
+  "stereoPeak": 0.2691
+ },
+ "v11-93": {
+  "size": 46658,
+  "source": "velocity11/A6v11",
+  "rms": 0.039511,
+  "peak": 0.254418,
+  "onset": 0.0115,
+  "sha256": "860e655788f409469341bfc2ce6883f047518940db3799f584ddfda123a83c3a",
+  "cents": 11.23,
+  "stereoPeak": 0.2997
+ },
+ "v12-93": {
+  "size": 48014,
+  "source": "velocity12/A6v12",
+  "rms": 0.048918,
+  "peak": 0.311545,
+  "onset": 0.0088,
+  "sha256": "6fa3c2e1edceef7026a86fa7cf99f86f62f18942369d262e1e52212bac92f1b8",
+  "cents": 14.89,
+  "stereoPeak": 0.3766
+ },
+ "v13-93": {
+  "size": 48408,
+  "source": "velocity13/A6v13",
+  "rms": 0.057647,
+  "peak": 0.384083,
+  "onset": 0.0098,
+  "sha256": "56627ed68dcaab89fef0ce048801793f0aedbb58ee6ac7a0d49b8e0f871bbb8c",
+  "cents": 14.84,
+  "stereoPeak": 0.4638
+ },
+ "v14-93": {
+  "size": 50129,
+  "source": "velocity14/A6v14",
+  "rms": 0.067793,
+  "peak": 0.446145,
+  "onset": 0.0119,
+  "sha256": "aee2a0890a9b108d24c902c54e59448c8b359a07aca15a8921f40f47a2fa4385",
+  "cents": 14.77,
+  "stereoPeak": 0.5366
+ },
+ "v15-93": {
+  "size": 51016,
+  "source": "velocity15/A6v15",
+  "rms": 0.079724,
+  "peak": 0.479754,
+  "onset": 0.0107,
+  "sha256": "dfa0618c7dd833f96a67340db976535a82f7eaf02c2daee0a9051a285df3ffc0",
+  "cents": 14.72,
+  "stereoPeak": 0.6422
+ },
+ "v16-93": {
+  "size": 58476,
+  "source": "velocity16/A6v16",
+  "rms": 0.106801,
+  "peak": 0.621338,
+  "onset": 0.0095,
+  "sha256": "2c8f91f1c353915134e4b016550af77a6730da25b99692925ab804a50376f7ff",
+  "cents": 14.72,
+  "stereoPeak": 0.8372
+ },
+ "v1-96": {
+  "size": 29864,
+  "source": "velocity1/C7v1",
+  "rms": 0.004214,
+  "peak": 0.031622,
+  "onset": 0.0056,
+  "sha256": "2cefb15203a4ff466a5b39b856d4bf2fc280d14fc8d69b22a5e1f7af744ec331",
+  "cents": 23.75,
+  "stereoPeak": 0.0335
+ },
+ "v2-96": {
+  "size": 29787,
+  "source": "velocity2/C7v2",
+  "rms": 0.004763,
+  "peak": 0.035975,
+  "onset": 0.0052,
+  "sha256": "ef90443b6a289ba231e164172406122f64b94afe261bd871fedae6f14afb1483",
+  "cents": 23.74,
+  "stereoPeak": 0.0386
+ },
+ "v3-96": {
+  "size": 32576,
+  "source": "velocity3/C7v3",
+  "rms": 0.008992,
+  "peak": 0.063624,
+  "onset": 0.0051,
+  "sha256": "52cb38e160b70e5f5b7daf71bf313b066fe677721e78f39c03ca35b172368605",
+  "cents": 23.68,
+  "stereoPeak": 0.0658
+ },
+ "v4-96": {
+  "size": 31019,
+  "source": "velocity4/C7v4",
+  "rms": 0.01291,
+  "peak": 0.095506,
+  "onset": 0.0088,
+  "sha256": "56262de8c2a2d96fe298459db570797369999286b3d626e3a0aabb661c90c399",
+  "cents": 23.64,
+  "stereoPeak": 0.0939
+ },
+ "v5-96": {
+  "size": 31434,
+  "source": "velocity5/C7v5",
+  "rms": 0.015228,
+  "peak": 0.107079,
+  "onset": 0.009,
+  "sha256": "5208fc67b5f81f90479f08ee4ff7d3959e0801fc37a9e53b65ed99f06d375cd7",
+  "cents": 23.62,
+  "stereoPeak": 0.1094
+ },
+ "v6-96": {
+  "size": 32741,
+  "source": "velocity6/C7v6",
+  "rms": 0.020128,
+  "peak": 0.138033,
+  "onset": 0.0103,
+  "sha256": "0416e972c7aa470c1d21483196592dfd7d9c84cd4a5a3c73a4da89731d93ff41",
+  "cents": 23.57,
+  "stereoPeak": 0.1386
+ },
+ "v7-96": {
+  "size": 34068,
+  "source": "velocity7/C7v7",
+  "rms": 0.022892,
+  "peak": 0.156085,
+  "onset": 0.007,
+  "sha256": "871009136d22b8a0824914a1b164ad09848f207b11149aa123c9665bf1dd118b",
+  "cents": 23.55,
+  "stereoPeak": 0.1563
+ },
+ "v8-96": {
+  "size": 32955,
+  "source": "velocity8/C7v8",
+  "rms": 0.02936,
+  "peak": 0.20685,
+  "onset": 0.0096,
+  "sha256": "fa148487540d2d0b97682b94c7fdb6545b2a71eba78124d5a73cbbc3f13e46b7",
+  "cents": 23.51,
+  "stereoPeak": 0.2041
+ },
+ "v9-96": {
+  "size": 33087,
+  "source": "velocity9/C7v9",
+  "rms": 0.030044,
+  "peak": 0.205205,
+  "onset": 0.0103,
+  "sha256": "af5248a4ecfd6e0a142fb66cbf6ee20e83e5bd0cb4a021b5cbb62356dc785f62",
+  "cents": 23.51,
+  "stereoPeak": 0.2093
+ },
+ "v10-96": {
+  "size": 36522,
+  "source": "velocity10/C7v10",
+  "rms": 0.035698,
+  "peak": 0.233084,
+  "onset": 0.0101,
+  "sha256": "9953a38d5e35d7cc89b44b781eb224fe851184f70a8ff3be94ea29f15e9b77a1",
+  "cents": 23.47,
+  "stereoPeak": 0.2522
+ },
+ "v11-96": {
+  "size": 35820,
+  "source": "velocity11/C7v11",
+  "rms": 0.04358,
+  "peak": 0.29258,
+  "onset": 0.0107,
+  "sha256": "26f46d2628b7b75c731cc53191b430a1623b362e9a01a603e234200d13164350",
+  "cents": 23.43,
+  "stereoPeak": 0.2967
+ },
+ "v12-96": {
+  "size": 37359,
+  "source": "velocity12/C7v12",
+  "rms": 0.049241,
+  "peak": 0.322081,
+  "onset": 0.0112,
+  "sha256": "3e0d975be3093baeef0869bcfc23493d338ff5d9626783df0a291aada4ebc638",
+  "cents": 23.4,
+  "stereoPeak": 0.3494
+ },
+ "v13-96": {
+  "size": 39137,
+  "source": "velocity13/C7v13",
+  "rms": 0.071544,
+  "peak": 0.468173,
+  "onset": 0.0118,
+  "sha256": "27c0027e00c93bfd366a0770d1053974cd2b0e2fd72e87611fdf312fe0b98cbb",
+  "cents": 23.3,
+  "stereoPeak": 0.4948
+ },
+ "v14-96": {
+  "size": 36773,
+  "source": "velocity14/C7v14",
+  "rms": 0.082119,
+  "peak": 0.553789,
+  "onset": 0.0103,
+  "sha256": "9b6cd03f09e19063049257f82e87d51e7131bbb6fe6d97509adb4058f68a9864",
+  "cents": 23.29,
+  "stereoPeak": 0.5748
+ },
+ "v15-96": {
+  "size": 38884,
+  "source": "velocity15/C7v15",
+  "rms": 0.097192,
+  "peak": 0.628486,
+  "onset": 0.0088,
+  "sha256": "eceb3de3cc60b1f06fe8ce06c642820731a044dc7afc4c835f367d03dfb5b12b",
+  "cents": 23.25,
+  "stereoPeak": 0.7273
+ },
+ "v16-96": {
+  "size": 40083,
+  "source": "velocity16/C7v16",
+  "rms": 0.111339,
+  "peak": 0.750435,
+  "onset": 0.0089,
+  "sha256": "2502436e4fcc157ca40268078774f4646977b51e5d46956fd47ceac3c9e462e5",
+  "cents": 23.2,
+  "stereoPeak": 0.8423
+ },
+ "v1-99": {
+  "size": 33971,
+  "source": "velocity1/D#7v1",
+  "rms": 0.001737,
+  "peak": 0.018295,
+  "onset": 0.0043,
+  "sha256": "bb6a326ac08c1992a281521f1f4d268f83c80f3b4cab971fb36187b8ef7927fc",
+  "cents": 20.07,
+  "stereoPeak": 0.0194
+ },
+ "v2-99": {
+  "size": 35928,
+  "source": "velocity2/D#7v2",
+  "rms": 0.004264,
+  "peak": 0.03598,
+  "onset": 0.0057,
+  "sha256": "ccb023931f83852f8ea8884451c35ef0a7480948355ca380c35f5c450ea50f1a",
+  "cents": 19.61,
+  "stereoPeak": 0.0438
+ },
+ "v3-99": {
+  "size": 35800,
+  "source": "velocity3/D#7v3",
+  "rms": 0.00442,
+  "peak": 0.038027,
+  "onset": 0.0043,
+  "sha256": "75981d46f74487f1e37a218cf7da154abc58e7971cbe4e6868dd637a87e731e5",
+  "cents": 20.07,
+  "stereoPeak": 0.0458
+ },
+ "v4-99": {
+  "size": 34786,
+  "source": "velocity4/D#7v4",
+  "rms": 0.005448,
+  "peak": 0.048269,
+  "onset": 0.0066,
+  "sha256": "e146c4c1739927c75844b0a6e34d4ba464b8dc49795626f87e8fca997691d83f",
+  "cents": 19.61,
+  "stereoPeak": 0.0593
+ },
+ "v5-99": {
+  "size": 34893,
+  "source": "velocity5/D#7v5",
+  "rms": 0.006532,
+  "peak": 0.06324,
+  "onset": 0.0056,
+  "sha256": "e80cabe66c91b3b388486c9003b728660c6d96c5fe5b5826555046495e5830db",
+  "cents": 19.61,
+  "stereoPeak": 0.0682
+ },
+ "v6-99": {
+  "size": 34269,
+  "source": "velocity6/D#7v6",
+  "rms": 0.007661,
+  "peak": 0.07353,
+  "onset": 0.0046,
+  "sha256": "135a485de70de5ca61a19be0af030fc8e196858c0622df9c3b85df934c260c99",
+  "cents": 20.07,
+  "stereoPeak": 0.0723
+ },
+ "v7-99": {
+  "size": 35834,
+  "source": "velocity7/D#7v7",
+  "rms": 0.010108,
+  "peak": 0.081192,
+  "onset": 0.0069,
+  "sha256": "d5f5b71db9e4afef2d45dbe49036cbe62b57b63d6b7b64ca4bc4e451a75b3340",
+  "cents": 19.61,
+  "stereoPeak": 0.112
+ },
+ "v8-99": {
+  "size": 37397,
+  "source": "velocity8/D#7v8",
+  "rms": 0.013225,
+  "peak": 0.103889,
+  "onset": 0.0117,
+  "sha256": "b7529d2a050a5d921d278b5f53e0c34f0c4cbf6ca18840a2a076dac9ea9da298",
+  "cents": 19.14,
+  "stereoPeak": 0.152
+ },
+ "v9-99": {
+  "size": 37270,
+  "source": "velocity9/D#7v9",
+  "rms": 0.01483,
+  "peak": 0.124636,
+  "onset": 0.0082,
+  "sha256": "52050ca61db0aa7da098f7912453beba558d8d2d9b1943348acd02a43110f160",
+  "cents": 19.61,
+  "stereoPeak": 0.1685
+ },
+ "v10-99": {
+  "size": 38703,
+  "source": "velocity10/D#7v10",
+  "rms": 0.019157,
+  "peak": 0.146952,
+  "onset": 0.0088,
+  "sha256": "65a935b787e5a69ccb71d34ee73ba9c8e8650c47963d6db8ef1cf56733da11d9",
+  "cents": 19.14,
+  "stereoPeak": 0.1959
+ },
+ "v11-99": {
+  "size": 40526,
+  "source": "velocity11/D#7v11",
+  "rms": 0.021258,
+  "peak": 0.169895,
+  "onset": 0.011,
+  "sha256": "78ea91519cf742d20b7462592433de17d91dfad50ad2adbbe6ad4f25ed241c93",
+  "cents": 19.14,
+  "stereoPeak": 0.2173
+ },
+ "v12-99": {
+  "size": 41702,
+  "source": "velocity12/D#7v12",
+  "rms": 0.026616,
+  "peak": 0.223087,
+  "onset": 0.0089,
+  "sha256": "740d8bfbea0e1451e2b0cb4677ada8ec42ae9b9388b44554e28210da1e6e201c",
+  "cents": 19.14,
+  "stereoPeak": 0.2858
+ },
+ "v13-99": {
+  "size": 39961,
+  "source": "velocity13/D#7v13",
+  "rms": 0.029955,
+  "peak": 0.249685,
+  "onset": 0.0088,
+  "sha256": "49ed59e923922132fa1ac25f8c63e26955cfa0d6981c4c770aab5bed16ed7b6b",
+  "cents": 19.14,
+  "stereoPeak": 0.3175
+ },
+ "v14-99": {
+  "size": 42026,
+  "source": "velocity14/D#7v14",
+  "rms": 0.037595,
+  "peak": 0.300864,
+  "onset": 0.0086,
+  "sha256": "78fa779503f1dca1aa293f28be7646b85fae0b473042ecbc9b57d94b311d9ba2",
+  "cents": 18.68,
+  "stereoPeak": 0.4553
+ },
+ "v15-99": {
+  "size": 45256,
+  "source": "velocity15/D#7v15",
+  "rms": 0.048269,
+  "peak": 0.42329,
+  "onset": 0.0085,
+  "sha256": "498d28c0e517285c6f0a5b78d057b324aa346d46f911f533c240aca7505394be",
+  "cents": 19.14,
+  "stereoPeak": 0.5815
+ },
+ "v16-99": {
+  "size": 51172,
+  "source": "velocity16/D#7v16",
+  "rms": 0.068135,
+  "peak": 0.518646,
+  "onset": 0.0087,
+  "sha256": "584b717a02a6d6a717b487c514f608144c79b86e8a0ff1a66c2c9135dcb2552b",
+  "cents": 19.14,
+  "stereoPeak": 0.7938
+ },
+ "v1-102": {
+  "size": 66686,
+  "source": "velocity1/F#7v1",
+  "rms": 0.004498,
+  "peak": 0.053384,
+  "onset": 0.0021,
+  "sha256": "88b71094eba8bc918a993dd25ea54ac05bb3f7de67e969f9db634c0222ea0824",
+  "cents": 28.22,
+  "stereoPeak": 0.0585
+ },
+ "v2-102": {
+  "size": 57931,
+  "source": "velocity2/F#7v2",
+  "rms": 0.006729,
+  "peak": 0.071608,
+  "onset": 0.0061,
+  "sha256": "24a8bcc426950746419f45b8b9a0bfa0d6dc98f122f0b349749732dd47bf3afb",
+  "cents": 28.6,
+  "stereoPeak": 0.0868
+ },
+ "v3-102": {
+  "size": 59105,
+  "source": "velocity3/F#7v3",
+  "rms": 0.009176,
+  "peak": 0.113019,
+  "onset": 0.004,
+  "sha256": "1449beef5eb7499b3a3efb65256d23d2e709ccb1918d93a65bb14a997d251091",
+  "cents": 28.6,
+  "stereoPeak": 0.1195
+ },
+ "v4-102": {
+  "size": 60463,
+  "source": "velocity4/F#7v4",
+  "rms": 0.010123,
+  "peak": 0.129853,
+  "onset": 0.0069,
+  "sha256": "8bed3137d508edb13caf5481fc5805bb196450858ffb50fed66773d82a8c3371",
+  "cents": 28.22,
+  "stereoPeak": 0.1219
+ },
+ "v5-102": {
+  "size": 57204,
+  "source": "velocity5/F#7v5",
+  "rms": 0.011309,
+  "peak": 0.132557,
+  "onset": 0.0079,
+  "sha256": "a139af9b06db9c8a0cd60a92336aeb02a57638da12d1f07d841fd1432af71122",
+  "cents": 28.6,
+  "stereoPeak": 0.1348
+ },
+ "v6-102": {
+  "size": 57230,
+  "source": "velocity6/F#7v6",
+  "rms": 0.013186,
+  "peak": 0.147655,
+  "onset": 0.0091,
+  "sha256": "40aacb51b73219e1090c5c38dad52daaa60076187bf277279c5c9c86c37b648e",
+  "cents": 28.6,
+  "stereoPeak": 0.1683
+ },
+ "v7-102": {
+  "size": 59366,
+  "source": "velocity7/F#7v7",
+  "rms": 0.014511,
+  "peak": 0.164899,
+  "onset": 0.0083,
+  "sha256": "6eaf602dbbbfa5f2f4af744bd6a74a9303f7e8241771b9960855d490e09964d8",
+  "cents": 28.22,
+  "stereoPeak": 0.183
+ },
+ "v8-102": {
+  "size": 62052,
+  "source": "velocity8/F#7v8",
+  "rms": 0.016059,
+  "peak": 0.202698,
+  "onset": 0.0103,
+  "sha256": "9d455c91c44d841c5a405a2ff09b644665c2dd68153f542a00d08e2dd87148e8",
+  "cents": 28.6,
+  "stereoPeak": 0.1868
+ },
+ "v9-102": {
+  "size": 57878,
+  "source": "velocity9/F#7v9",
+  "rms": 0.019286,
+  "peak": 0.245335,
+  "onset": 0.0073,
+  "sha256": "d5dec6943cdf4b93fdd6599a39b066e3797095eb7b31d7d60340715d42c86c64",
+  "cents": 28.22,
+  "stereoPeak": 0.2042
+ },
+ "v10-102": {
+  "size": 61347,
+  "source": "velocity10/F#7v10",
+  "rms": 0.022013,
+  "peak": 0.256512,
+  "onset": 0.0079,
+  "sha256": "2e26515f65576aff30e31482daf11359f646ad2d27ce4ccdcc830591f6728838",
+  "cents": 28.22,
+  "stereoPeak": 0.2705
+ },
+ "v11-102": {
+  "size": 64682,
+  "source": "velocity11/F#7v11",
+  "rms": 0.023826,
+  "peak": 0.274671,
+  "onset": 0.0125,
+  "sha256": "ea5f8a5edd9ba1a3960bedba62aca830e43431f95be42bc2d00ab3e182e45bd2",
+  "cents": 28.6,
+  "stereoPeak": 0.2849
+ },
+ "v12-102": {
+  "size": 63484,
+  "source": "velocity12/F#7v12",
+  "rms": 0.029927,
+  "peak": 0.356341,
+  "onset": 0.0107,
+  "sha256": "2e41b0bb3ab0a512961aa90b449dce2f8d61951ad77103726b2c95344f5a76f0",
+  "cents": 28.22,
+  "stereoPeak": 0.3273
+ },
+ "v13-102": {
+  "size": 59550,
+  "source": "velocity13/F#7v13",
+  "rms": 0.034746,
+  "peak": 0.438297,
+  "onset": 0.0074,
+  "sha256": "a50eb401d97c1e494dd5447cf6c93cc853d2ab5391a571145f07992da63f5da4",
+  "cents": 28.22,
+  "stereoPeak": 0.3833
+ },
+ "v14-102": {
+  "size": 57940,
+  "source": "velocity14/F#7v14",
+  "rms": 0.035368,
+  "peak": 0.409822,
+  "onset": 0.0101,
+  "sha256": "1d7a47ab5a414461941df46deb5e8981a0c0de8be6bbc6bc63ef9968b176d81f",
+  "cents": 28.22,
+  "stereoPeak": 0.4038
+ },
+ "v15-102": {
+  "size": 62806,
+  "source": "velocity15/F#7v15",
+  "rms": 0.051336,
+  "peak": 0.618212,
+  "onset": 0.0085,
+  "sha256": "e59fce36b0916a4d0f934e290b813f108c552a98e6a8cab355ca91e1d0424e78",
+  "cents": 28.22,
+  "stereoPeak": 0.5873
+ },
+ "v16-102": {
+  "size": 62125,
+  "source": "velocity16/F#7v16",
+  "rms": 0.069452,
+  "peak": 0.86986,
+  "onset": 0.0141,
+  "sha256": "7df1510ffe739e9efe376f62e46ecd38694ebb4c45d8f81cf53a6ca99c38ee30",
+  "cents": 27.83,
+  "stereoPeak": 0.8721
+ },
+ "v1-105": {
+  "size": 16903,
+  "source": "velocity1/A7v1",
+  "rms": 0.000982,
+  "peak": 0.007814,
+  "onset": 0.0067,
+  "sha256": "d30b3c2c61f19f7730fe40cec6add44f940dfb2e3de7cfa6af1865b36d60aae6",
+  "cents": 41.21,
+  "stereoPeak": 0.0086
+ },
+ "v2-105": {
+  "size": 23024,
+  "source": "velocity2/A7v2",
+  "rms": 0.002372,
+  "peak": 0.026281,
+  "onset": 0.0041,
+  "sha256": "67e3c4c0a0ce266319884f8e208c7639d4dfd5914b5f9f712e5834ca28dad1ec",
+  "cents": 40.24,
+  "stereoPeak": 0.0251
+ },
+ "v3-105": {
+  "size": 28290,
+  "source": "velocity3/A7v3",
+  "rms": 0.003387,
+  "peak": 0.035505,
+  "onset": 0.0024,
+  "sha256": "85b5bc720fa55100d59b52ba1d95d2075d0ba2d723eead1ac4ab5504cb9193e9",
+  "cents": 40.24,
+  "stereoPeak": 0.0309
+ },
+ "v4-105": {
+  "size": 26803,
+  "source": "velocity4/A7v4",
+  "rms": 0.006467,
+  "peak": 0.05477,
+  "onset": 0.0069,
+  "sha256": "ab2c6855b0d5cbb8e6be517206d0056a20db1bbe1a42ddae72883d09ee1258e7",
+  "cents": 39.92,
+  "stereoPeak": 0.054
+ },
+ "v5-105": {
+  "size": 27690,
+  "source": "velocity5/A7v5",
+  "rms": 0.008919,
+  "peak": 0.077812,
+  "onset": 0.0073,
+  "sha256": "5347d78cf044995a378a9206609bc7f91a9f3944912c440eb09d24d87c6ffc4d",
+  "cents": 39.92,
+  "stereoPeak": 0.0762
+ },
+ "v6-105": {
+  "size": 27195,
+  "source": "velocity6/A7v6",
+  "rms": 0.009881,
+  "peak": 0.086303,
+  "onset": 0.0073,
+  "sha256": "fccb870985f666da2956a66aea583160e1724e0abebdb9bc93b9a0b623b2c1cc",
+  "cents": 39.59,
+  "stereoPeak": 0.0858
+ },
+ "v7-105": {
+  "size": 27016,
+  "source": "velocity7/A7v7",
+  "rms": 0.011765,
+  "peak": 0.108488,
+  "onset": 0.0076,
+  "sha256": "bcda741da67f20f5c9a6c16d6a4b1edd5b04acc5eb26adf3622a09019a164374",
+  "cents": 39.59,
+  "stereoPeak": 0.0918
+ },
+ "v8-105": {
+  "size": 29774,
+  "source": "velocity8/A7v8",
+  "rms": 0.014208,
+  "peak": 0.119706,
+  "onset": 0.0099,
+  "sha256": "0f2a269409dac8268f168a6d4032af225072e1a242e52d74525b928c6c10c58c",
+  "cents": 39.59,
+  "stereoPeak": 0.116
+ },
+ "v9-105": {
+  "size": 28347,
+  "source": "velocity9/A7v9",
+  "rms": 0.018261,
+  "peak": 0.163788,
+  "onset": 0.009,
+  "sha256": "2da85fd521f137c0d2b6985bc625633e6ef4f751bfc168f81c87a488d2ee74b5",
+  "cents": 39.27,
+  "stereoPeak": 0.1371
+ },
+ "v10-105": {
+  "size": 29986,
+  "source": "velocity10/A7v10",
+  "rms": 0.021711,
+  "peak": 0.184031,
+  "onset": 0.0118,
+  "sha256": "1257d08c678f754b6fea2c30e6aceb60401d44e4e217dbeae0443f86515df84d",
+  "cents": 39.27,
+  "stereoPeak": 0.158
+ },
+ "v11-105": {
+  "size": 30299,
+  "source": "velocity11/A7v11",
+  "rms": 0.02735,
+  "peak": 0.21709,
+  "onset": 0.0113,
+  "sha256": "819a27ccb3d0ca08d1c95dee0820cb871947a445fa796e7f325b7cb2c0a735e6",
+  "cents": 38.95,
+  "stereoPeak": 0.2188
+ },
+ "v12-105": {
+  "size": 30798,
+  "source": "velocity12/A7v12",
+  "rms": 0.032318,
+  "peak": 0.270922,
+  "onset": 0.0119,
+  "sha256": "db57736ec585f49720d3b8d79be93e5db9b71c7fa4ce63efd6f31d329b63850c",
+  "cents": 38.95,
+  "stereoPeak": 0.25
+ },
+ "v13-105": {
+  "size": 31973,
+  "source": "velocity13/A7v13",
+  "rms": 0.042818,
+  "peak": 0.369824,
+  "onset": 0.0086,
+  "sha256": "3812319ae53a06a76f0322fbbb38fa8675c536b2eb2a97888a360b88b5e4918d",
+  "cents": 38.62,
+  "stereoPeak": 0.3591
+ },
+ "v14-105": {
+  "size": 31977,
+  "source": "velocity14/A7v14",
+  "rms": 0.051321,
+  "peak": 0.433777,
+  "onset": 0.0123,
+  "sha256": "bcc6eb76200c03238cde793feb12edf3de111ff5f750f5f62f9baf409235492d",
+  "cents": 38.62,
+  "stereoPeak": 0.3977
+ },
+ "v15-105": {
+  "size": 33576,
+  "source": "velocity15/A7v15",
+  "rms": 0.069036,
+  "peak": 0.588511,
+  "onset": 0.0096,
+  "sha256": "20eebd85c9aba8df99ee50f1bd581da0b785fa59ee2306a8977e1eb13de3da10",
+  "cents": 38.3,
+  "stereoPeak": 0.5876
+ },
+ "v16-105": {
+  "size": 35745,
+  "source": "velocity16/A7v16",
+  "rms": 0.099354,
+  "peak": 0.878707,
+  "onset": 0.0118,
+  "sha256": "0d946ca1ac6a1572c19597400bdf3dad8fd3eeed57cf674c252d60718af124ff",
+  "cents": 38.3,
+  "stereoPeak": 0.8107
+ },
+ "v1-108": {
+  "size": 31547,
+  "source": "velocity1/C8v1",
+  "rms": 0.004307,
+  "peak": 0.037182,
+  "onset": 0.0041,
+  "sha256": "f013c934271a53346100acb199cf3d4c1be03c5eca8ad7248f54cc76622ff305",
+  "cents": 88.76,
+  "stereoPeak": 0.0441
+ },
+ "v2-108": {
+  "size": 33136,
+  "source": "velocity2/C8v2",
+  "rms": 0.0057,
+  "peak": 0.050293,
+  "onset": 0.0073,
+  "sha256": "8d692a427775c060a0abc8cd52e661c82f2c4f8b45c8cf45d84665bba652c725",
+  "cents": 88.5,
+  "stereoPeak": 0.062
+ },
+ "v3-108": {
+  "size": 29536,
+  "source": "velocity3/C8v3",
+  "rms": 0.006972,
+  "peak": 0.05903,
+  "onset": 0.0039,
+  "sha256": "d0f8074047e313a9525e13e59186426b3ca3f34d52d6c9265e3c68cdc5faa8f6",
+  "cents": 88.5,
+  "stereoPeak": 0.0736
+ },
+ "v4-108": {
+  "size": 29979,
+  "source": "velocity4/C8v4",
+  "rms": 0.008816,
+  "peak": 0.07391,
+  "onset": 0.0038,
+  "sha256": "bf3ac3786acd251413ee4261555f22a6f1bea8b336a6bec3330a7cf98f2e28bd",
+  "cents": 88.5,
+  "stereoPeak": 0.0918
+ },
+ "v5-108": {
+  "size": 29641,
+  "source": "velocity5/C8v5",
+  "rms": 0.009567,
+  "peak": 0.075569,
+  "onset": 0.0056,
+  "sha256": "5a955cc689420f7e0ccac26e96a76723bcd653db4d465edaf36e1e445c22e32a",
+  "cents": 88.24,
+  "stereoPeak": 0.0924
+ },
+ "v6-108": {
+  "size": 39396,
+  "source": "velocity6/C8v6",
+  "rms": 0.011941,
+  "peak": 0.087338,
+  "onset": 0.0028,
+  "sha256": "8eda881a1946551bccb99f04250c60c532e0187791be0a2ca67439733b137477",
+  "cents": 88.24,
+  "stereoPeak": 0.1023
+ },
+ "v7-108": {
+  "size": 38721,
+  "source": "velocity7/C8v7",
+  "rms": 0.013142,
+  "peak": 0.100021,
+  "onset": 0.0082,
+  "sha256": "7bbd07211400ac50c324957a5f066415f75b7cf4cf44396b48a3371c6d8048ed",
+  "cents": 88.24,
+  "stereoPeak": 0.1139
+ },
+ "v8-108": {
+  "size": 42059,
+  "source": "velocity8/C8v8",
+  "rms": 0.014751,
+  "peak": 0.128324,
+  "onset": 0.0025,
+  "sha256": "9f893558577e38bd129995f7225063a40fafc0ac3e5a8aad9b24e4cf4cf2e917",
+  "cents": 87.97,
+  "stereoPeak": 0.127
+ },
+ "v9-108": {
+  "size": 42316,
+  "source": "velocity9/C8v9",
+  "rms": 0.015394,
+  "peak": 0.13594,
+  "onset": 0.0041,
+  "sha256": "cac936771a568eb9eaa3712e2b8e2875ca4fbc83492bae7925e04140f7337eae",
+  "cents": 87.97,
+  "stereoPeak": 0.1558
+ },
+ "v10-108": {
+  "size": 40077,
+  "source": "velocity10/C8v10",
+  "rms": 0.016486,
+  "peak": 0.146833,
+  "onset": 0.004,
+  "sha256": "adc070a7adb5c19a849a9f01ca9cadd570cab5c2ff635e6bbe00308e0d5167da",
+  "cents": 87.97,
+  "stereoPeak": 0.1734
+ },
+ "v11-108": {
+  "size": 41510,
+  "source": "velocity11/C8v11",
+  "rms": 0.018155,
+  "peak": 0.164986,
+  "onset": 0.0074,
+  "sha256": "57018b1e9b43e7a4416e3a4d0b291436c520f13916c1aa8dfc0a246eecb8a61a",
+  "cents": 87.71,
+  "stereoPeak": 0.1926
+ },
+ "v12-108": {
+  "size": 39839,
+  "source": "velocity12/C8v12",
+  "rms": 0.020804,
+  "peak": 0.175141,
+  "onset": 0.0088,
+  "sha256": "11bfed320a4a75e758ebac5eb1fda500d47cafb75db495aff1dd9509a7b339ef",
+  "cents": 87.44,
+  "stereoPeak": 0.2614
+ },
+ "v13-108": {
+  "size": 43385,
+  "source": "velocity13/C8v13",
+  "rms": 0.025637,
+  "peak": 0.211138,
+  "onset": 0.0056,
+  "sha256": "6924ed64d75f573fe23a001bc9e2829f5b70124ea00a6dc770b2283bc0469839",
+  "cents": 87.18,
+  "stereoPeak": 0.3071
+ },
+ "v14-108": {
+  "size": 45103,
+  "source": "velocity14/C8v14",
+  "rms": 0.032894,
+  "peak": 0.274154,
+  "onset": 0.0069,
+  "sha256": "1fb1c82a36d0fd73766cb9bd4523e91de1b279aea9bfd8807b7280eb2416dcd5",
+  "cents": 87.18,
+  "stereoPeak": 0.4116
+ },
+ "v15-108": {
+  "size": 46385,
+  "source": "velocity15/C8v15",
+  "rms": 0.042571,
+  "peak": 0.395433,
+  "onset": 0.0052,
+  "sha256": "c91b32a45fa538edc27f50cf9a18fd1494f00f20a17bd7d4c16f169d5eea7f26",
+  "cents": 86.91,
+  "stereoPeak": 0.6953
+ },
+ "v16-108": {
+  "size": 42576,
+  "source": "velocity16/C8v16",
+  "rms": 0.048528,
+  "peak": 0.483522,
+  "onset": 0.0079,
+  "sha256": "51f8334b22bc6664b077ea6d0a13beb7a52d099f18634eef1532928e5fc7cf71",
+  "cents": 86.65,
+  "stereoPeak": 0.7929
+ },
+ "r-21": {
+  "size": 8651,
+  "source": "release/rel1",
+  "rms": 0.064006,
+  "peak": 0.556167,
+  "onset": 0.027,
+  "sha256": "4baa473bda6e9cd2f9a57a88cb8a164d483c652442a4bc6ade011e8aa5d8db18"
+ },
+ "r-22": {
+  "size": 8727,
+  "source": "release/rel2",
+  "rms": 0.095767,
+  "peak": 0.728298,
+  "onset": 0.0094,
+  "sha256": "36d000a189050bd511af77eda465d5f288b77da0734c3b5579f98e2e0a15de1e"
+ },
+ "r-23": {
+  "size": 9042,
+  "source": "release/rel3",
+  "rms": 0.086219,
+  "peak": 0.470514,
+  "onset": 0.0233,
+  "sha256": "6742cd34f4f2d7188770333de7df9a5d2a13f919b9b24fde1bf0312159826cb1"
+ },
+ "r-24": {
+  "size": 8885,
+  "source": "release/rel4",
+  "rms": 0.085275,
+  "peak": 0.636098,
+  "onset": 0.0249,
+  "sha256": "6269c05b379fbc1f12b354c3cd2562d3b12da5354b2c555e7b6eeac96e3f1018"
+ },
+ "r-25": {
+  "size": 8650,
+  "source": "release/rel5",
+  "rms": 0.080277,
+  "peak": 0.44527,
+  "onset": 0.0152,
+  "sha256": "34e232d32a9248a247e594e9a24e17b9cc9ebabb158bfbbefaace75b8649242f"
+ },
+ "r-26": {
+  "size": 8441,
+  "source": "release/rel6",
+  "rms": 0.097824,
+  "peak": 0.655703,
+  "onset": 0.0323,
+  "sha256": "5366437477b04fa06aab6be75780ea7dc9193699277bdfda4a612d8399e03758"
+ },
+ "r-27": {
+  "size": 8781,
+  "source": "release/rel7",
+  "rms": 0.07996,
+  "peak": 0.476943,
+  "onset": 0.0226,
+  "sha256": "b18b538bfdb6e6d055460b3c6fbc14c14fa5587811f037a5ae5da4dc67d89a36"
+ },
+ "r-28": {
+  "size": 8494,
+  "source": "release/rel8",
+  "rms": 0.085035,
+  "peak": 0.444578,
+  "onset": 0.0149,
+  "sha256": "6c5a00035c7192955e6c7cf0456f30b7336c2b62198e147cdf2ffaf9a4a9e90d"
+ },
+ "r-29": {
+  "size": 8389,
+  "source": "release/rel9",
+  "rms": 0.108414,
+  "peak": 0.671974,
+  "onset": 0.0371,
+  "sha256": "f498d5882ace1ca6ec15b07ce28031d9690b1460f0fb3cdb0bc953a2c4161014"
+ },
+ "r-30": {
+  "size": 8650,
+  "source": "release/rel10",
+  "rms": 0.093814,
+  "peak": 0.503118,
+  "onset": 0.0333,
+  "sha256": "fc920354689318a8513025f18f1b56a61dda5ab8300d43502e67ce26877fb65a"
+ },
+ "r-31": {
+  "size": 8389,
+  "source": "release/rel11",
+  "rms": 0.091314,
+  "peak": 0.525595,
+  "onset": 0.031,
+  "sha256": "e72b817fe72318771bf8b83b91ed368eb8a49b440f43104101a059a5090a3732"
+ },
+ "r-32": {
+  "size": 9068,
+  "source": "release/rel12",
+  "rms": 0.090759,
+  "peak": 0.59035,
+  "onset": 0.0338,
+  "sha256": "a13165540baaa73ddf8ade3fb44c205f2e9c4b76e6ae289e5f5051604b22df42"
+ },
+ "r-33": {
+  "size": 8702,
+  "source": "release/rel13",
+  "rms": 0.085476,
+  "peak": 0.4184,
+  "onset": 0.0249,
+  "sha256": "7cb843e2fb34881b53cf557c35f3300f631845652f5f116fb498212be268d3f1"
+ },
+ "r-34": {
+  "size": 8806,
+  "source": "release/rel14",
+  "rms": 0.093761,
+  "peak": 0.563367,
+  "onset": 0.0405,
+  "sha256": "14081b0694c43d5fe1a6d1d3bcfbe8c74b8488e341b7549641709f16208ebc7c"
+ },
+ "r-35": {
+  "size": 8441,
+  "source": "release/rel15",
+  "rms": 0.090826,
+  "peak": 0.569654,
+  "onset": 0.02,
+  "sha256": "30b41211f00c8a3d614742772ddcc71eb10c0ddff188cfd5e57bc61228f019f3"
+ },
+ "r-36": {
+  "size": 9041,
+  "source": "release/rel16",
+  "rms": 0.098392,
+  "peak": 0.513923,
+  "onset": 0.0284,
+  "sha256": "f9ad9a0f168ccae484859034401e2fb5147f619d5719ece74d9cb3df17440177"
+ },
+ "r-37": {
+  "size": 8467,
+  "source": "release/rel17",
+  "rms": 0.069767,
+  "peak": 0.390101,
+  "onset": 0.0316,
+  "sha256": "5406f5ef691de6708293db5d1a2fdf345cdb38335ef17f07a91d06466e6e3808"
+ },
+ "r-38": {
+  "size": 8362,
+  "source": "release/rel18",
+  "rms": 0.125539,
+  "peak": 0.754542,
+  "onset": 0.0189,
+  "sha256": "27b69e5fd1335ae09791e7cfa4a257642c98a639a54f622a1476d517d8d03416"
+ },
+ "r-39": {
+  "size": 9224,
+  "source": "release/rel19",
+  "rms": 0.105132,
+  "peak": 0.561404,
+  "onset": 0.0359,
+  "sha256": "b674a616abada483c6eb529fdd76e75e2c881a686470f3dbd7d16d7ea7805abd"
+ },
+ "r-40": {
+  "size": 8807,
+  "source": "release/rel20",
+  "rms": 0.104472,
+  "peak": 0.726335,
+  "onset": 0.0581,
+  "sha256": "9fb0315d1358688555a83f92f9e70ba1f1744305fdbca97bf9583e6b71f2c120"
+ },
+ "r-41": {
+  "size": 8493,
+  "source": "release/rel21",
+  "rms": 0.097289,
+  "peak": 0.513606,
+  "onset": 0.0398,
+  "sha256": "57db2f2386c34069940e9bda04d44f9e0abc09cf118d9d42c3ec46c740219ecd"
+ },
+ "r-42": {
+  "size": 8753,
+  "source": "release/rel22",
+  "rms": 0.112992,
+  "peak": 0.595024,
+  "onset": 0.0419,
+  "sha256": "c00eb6678d04e1e38ef6adcadad537a10a1b70d75bf778daaaaa8f16452a08f4"
+ },
+ "r-43": {
+  "size": 8546,
+  "source": "release/rel23",
+  "rms": 0.075085,
+  "peak": 0.462222,
+  "onset": 0.0296,
+  "sha256": "6c77fc4e8f8e9b56c8cf35781a40537ee661ec8b8e6e4879e353f8368dc75971"
+ },
+ "r-44": {
+  "size": 8753,
+  "source": "release/rel24",
+  "rms": 0.079786,
+  "peak": 0.403481,
+  "onset": 0.0267,
+  "sha256": "5a0f488381be76473433aa80e430e88b90faaaf4236531409fd8782180b3b093"
+ },
+ "r-45": {
+  "size": 8649,
+  "source": "release/rel25",
+  "rms": 0.090619,
+  "peak": 0.454844,
+  "onset": 0.0378,
+  "sha256": "32c5455573c1d9a5227fe592deb849a786f2339a870ff4a5ce7cc584c3bccad7"
+ },
+ "r-46": {
+  "size": 8677,
+  "source": "release/rel26",
+  "rms": 0.124843,
+  "peak": 0.628523,
+  "onset": 0.0393,
+  "sha256": "9ade863c3fe4645e9a74b903b8d15f914384ad77506e681736ad20750788be23"
+ },
+ "r-47": {
+  "size": 8492,
+  "source": "release/rel27",
+  "rms": 0.112221,
+  "peak": 0.597438,
+  "onset": 0.0343,
+  "sha256": "13af94f568dcf8322b042b70a4c0023c0f5e7c445551dced6c0b6d4f13121d96"
+ },
+ "r-48": {
+  "size": 8414,
+  "source": "release/rel28",
+  "rms": 0.11164,
+  "peak": 0.666285,
+  "onset": 0.0277,
+  "sha256": "1e5f478294c95ea10f6680f542670aac7968664226c460caa24efdc7efb641a2"
+ },
+ "r-49": {
+  "size": 8597,
+  "source": "release/rel29",
+  "rms": 0.10662,
+  "peak": 0.829512,
+  "onset": 0.036,
+  "sha256": "e058d2972501be52a4bae9d937277232592a0b7ca0e4b744f14ee82e82d18385"
+ },
+ "r-50": {
+  "size": 8233,
+  "source": "release/rel30",
+  "rms": 0.083251,
+  "peak": 0.626228,
+  "onset": 0.0546,
+  "sha256": "69df03e85490ee1ab6ad5b2358fd31d5c2812ddb8b29333374480e039e2b10c2"
+ },
+ "r-51": {
+  "size": 8598,
+  "source": "release/rel31",
+  "rms": 0.106832,
+  "peak": 0.703842,
+  "onset": 0.0544,
+  "sha256": "1d63698f955d98e0daaae2f4d060b054738575889a0213f6889d417ab2a3da44"
+ },
+ "r-52": {
+  "size": 8467,
+  "source": "release/rel32",
+  "rms": 0.115795,
+  "peak": 0.766058,
+  "onset": 0.0416,
+  "sha256": "8a1f3a5ae10397b75f85e026871ac93d2b548e6e59a2d2bcd57b0cfe7290655e"
+ },
+ "r-53": {
+  "size": 8598,
+  "source": "release/rel33",
+  "rms": 0.110929,
+  "peak": 0.860738,
+  "onset": 0.0281,
+  "sha256": "caed435711fffc84312049ddeffb758f43e19839730ace0cd4b3aa79f4996ad7"
+ },
+ "r-54": {
+  "size": 8650,
+  "source": "release/rel34",
+  "rms": 0.129909,
+  "peak": 0.689068,
+  "onset": 0.0378,
+  "sha256": "22067f2ea9d708095683058ad2d0a9a3bfc9a7e3d8e8257e196d549296a2c181"
+ },
+ "r-55": {
+  "size": 8022,
+  "source": "release/rel35",
+  "rms": 0.100324,
+  "peak": 0.816342,
+  "onset": 0.0441,
+  "sha256": "c19f34e9c3a68372936bc635a947a1d16795defba25c83ab0dc596010c64352c"
+ },
+ "r-56": {
+  "size": 8572,
+  "source": "release/rel36",
+  "rms": 0.095014,
+  "peak": 0.573799,
+  "onset": 0.0427,
+  "sha256": "b2c4af383f458c68573153d6afd76f6fc682d88bad9eab42286dc9dc464b98e5"
+ },
+ "r-57": {
+  "size": 8990,
+  "source": "release/rel37",
+  "rms": 0.113295,
+  "peak": 0.869086,
+  "onset": 0.0264,
+  "sha256": "054f57e52e22da04e45166c4cdd929ee389157f7ab975c8ae64287d95700ea5e"
+ },
+ "r-58": {
+  "size": 8546,
+  "source": "release/rel38",
+  "rms": 0.126712,
+  "peak": 0.773855,
+  "onset": 0.0276,
+  "sha256": "85b7deb8065e8e14072c2fa02025e8fe5fd095d1949227c0e756a05d9373b814"
+ },
+ "r-59": {
+  "size": 8205,
+  "source": "release/rel39",
+  "rms": 0.115016,
+  "peak": 0.812996,
+  "onset": 0.0057,
+  "sha256": "36251fa6bed82bd6eb6c74cb86f4e0bb8d3cf8fcfb55ecba9963af734d5e8ecf"
+ },
+ "r-60": {
+  "size": 8413,
+  "source": "release/rel40",
+  "rms": 0.132168,
+  "peak": 0.747757,
+  "onset": 0.0396,
+  "sha256": "c868fc69dd79e002e336b3d3de97bccefd17782cbe66d7b4e951dd37bd0f12fc"
+ },
+ "r-61": {
+  "size": 8022,
+  "source": "release/rel41",
+  "rms": 0.134237,
+  "peak": 0.858667,
+  "onset": 0.0068,
+  "sha256": "ffc60dccfb1e0bf5114d0ea71001a3f9dc8b2d89cabceb5c5a2429774bb76275"
+ },
+ "r-62": {
+  "size": 8233,
+  "source": "release/rel42",
+  "rms": 0.119907,
+  "peak": 0.81286,
+  "onset": 0.034,
+  "sha256": "3f44a4cf9b4b38945bcf4755780d4830a5779c81e0e1accdc94425ec843068fd"
+ },
+ "r-63": {
+  "size": 8102,
+  "source": "release/rel43",
+  "rms": 0.104986,
+  "peak": 0.721271,
+  "onset": 0.0249,
+  "sha256": "23d6442c54bb88c03c50bbab1210bbc007f8907c7e3fbd1f2b95f1238f51ff6f"
+ },
+ "r-64": {
+  "size": 8494,
+  "source": "release/rel44",
+  "rms": 0.107685,
+  "peak": 0.668657,
+  "onset": 0.0362,
+  "sha256": "7b7312a91b7203cb3d5957a467fc7db684651c8c70b2c29ac76bcbec5bc1180e"
+ },
+ "r-65": {
+  "size": 8520,
+  "source": "release/rel45",
+  "rms": 0.118767,
+  "peak": 0.790203,
+  "onset": 0.0192,
+  "sha256": "3782fe69eb0d67a989dc225ada87c05315d74aa8172c9cb20ec01816e6e0f1f8"
+ },
+ "r-66": {
+  "size": 8860,
+  "source": "release/rel46",
+  "rms": 0.092024,
+  "peak": 0.57576,
+  "onset": 0.0823,
+  "sha256": "148cb603efd092e8b4f2b654912d759df8d09e4c0789b6c95275bb3c86a086c6"
+ },
+ "r-67": {
+  "size": 8598,
+  "source": "release/rel47",
+  "rms": 0.101018,
+  "peak": 0.738694,
+  "onset": 0.0467,
+  "sha256": "8e88d78a19608855a3e933ecb3afaee4cba16c09b47bc6284b8818bf8af3ff45"
+ },
+ "r-68": {
+  "size": 8598,
+  "source": "release/rel48",
+  "rms": 0.093595,
+  "peak": 0.661873,
+  "onset": 0.0447,
+  "sha256": "936bb48f6abb3dd21b411c2603ca3c11ae2bd29227efaf405b1ea037b2484e3a"
+ },
+ "r-69": {
+  "size": 8441,
+  "source": "release/rel49",
+  "rms": 0.126341,
+  "peak": 0.789529,
+  "onset": 0.0088,
+  "sha256": "274c26a29b5cac19e2ad78fec2ad3b1aea9f641b104c2fa915737eae3944beb1"
+ },
+ "r-70": {
+  "size": 8860,
+  "source": "release/rel50",
+  "rms": 0.114258,
+  "peak": 0.762956,
+  "onset": 0.0294,
+  "sha256": "ef7f260588f2df704857dd0818872c43234d3c4fda1ad08f0a6cbb5be6a8e8ff"
+ },
+ "r-71": {
+  "size": 8832,
+  "source": "release/rel51",
+  "rms": 0.113517,
+  "peak": 0.729375,
+  "onset": 0.0237,
+  "sha256": "09f2b3e3d13cb7cbb88271673a86fc7fd51d3046dfc465468d6ee7eea52add01"
+ },
+ "r-72": {
+  "size": 8127,
+  "source": "release/rel52",
+  "rms": 0.147309,
+  "peak": 0.994616,
+  "onset": 0.02,
+  "sha256": "196037a649473bf84a44d1e5876de447576f9e0fd599e8f724c3b6cc27aae9db"
+ },
+ "r-73": {
+  "size": 8728,
+  "source": "release/rel53",
+  "rms": 0.149863,
+  "peak": 0.748036,
+  "onset": 0.0035,
+  "sha256": "8cd7577be80fa315252efc525d648c1628d6c8669a9efc651eb338e3ca279cbb"
+ },
+ "r-74": {
+  "size": 8703,
+  "source": "release/rel54",
+  "rms": 0.145249,
+  "peak": 0.831363,
+  "onset": 0.0481,
+  "sha256": "f078a21ea66e9b0eaa0ced76383fd0379c1666f601cfacf095e6ba916c44913d"
+ },
+ "r-75": {
+  "size": 8206,
+  "source": "release/rel55",
+  "rms": 0.127605,
+  "peak": 0.873875,
+  "onset": 0.0621,
+  "sha256": "0a45c70fd70c0c6dde17dbb51d8143357ca4fa1ac27ddd61f3bef700aa86a847"
+ },
+ "r-76": {
+  "size": 8073,
+  "source": "release/rel56",
+  "rms": 0.153538,
+  "peak": 1.082175,
+  "onset": 0.0364,
+  "sha256": "0899529c0ccd68c5ef0db4e94bcb42613720a3f0b3611010736f679d90323a30"
+ },
+ "r-77": {
+  "size": 8128,
+  "source": "release/rel57",
+  "rms": 0.170962,
+  "peak": 1.244103,
+  "onset": 0.0144,
+  "sha256": "0d2ca588c8c30dd29c9527fa21ad82a29e70ef2c8d9d6caf2a01f83bef5d98d4"
+ },
+ "r-78": {
+  "size": 8754,
+  "source": "release/rel58",
+  "rms": 0.11008,
+  "peak": 0.738788,
+  "onset": 0.0566,
+  "sha256": "4ad86d5effa66418c00ca56a0c1447e7b1184661ca5f785fd36517ba74267924"
+ },
+ "r-79": {
+  "size": 8833,
+  "source": "release/rel59",
+  "rms": 0.116869,
+  "peak": 0.738989,
+  "onset": 0.0416,
+  "sha256": "aceb964c5130126484e7af49f5586997b80fb25fe4662e1a69ab07d4f3f5cb98"
+ },
+ "r-80": {
+  "size": 8206,
+  "source": "release/rel60",
+  "rms": 0.149774,
+  "peak": 0.867867,
+  "onset": 0.0072,
+  "sha256": "7dbe6d4eb38794cd581e084bc565c03144c993e7b0535eb439baed3908308db3"
+ },
+ "r-81": {
+  "size": 8519,
+  "source": "release/rel61",
+  "rms": 0.13041,
+  "peak": 0.919336,
+  "onset": 0.0596,
+  "sha256": "7d9c15ceb562cea21472e041b475e547a2fddda0bc0d410f36287b432451384e"
+ },
+ "r-82": {
+  "size": 9460,
+  "source": "release/rel62",
+  "rms": 0.127661,
+  "peak": 0.839412,
+  "onset": 0.0309,
+  "sha256": "5146112227398c15402421be32e28b4bff066112c7ffc8899b292eb1fda2e9f9"
+ },
+ "r-83": {
+  "size": 8468,
+  "source": "release/rel63",
+  "rms": 0.141995,
+  "peak": 0.912174,
+  "onset": 0.0292,
+  "sha256": "b94dd57eca6ecdaa5ad5262510f52ac7f04df4d54be7ff2a05e11d30d9d4e9c6"
+ },
+ "r-84": {
+  "size": 8258,
+  "source": "release/rel64",
+  "rms": 0.108645,
+  "peak": 0.773063,
+  "onset": 0.0585,
+  "sha256": "65120181c50417922d21faabd82cedbbe7de31975c382493e18f87bfebfae99f"
+ },
+ "r-85": {
+  "size": 8597,
+  "source": "release/rel65",
+  "rms": 0.136225,
+  "peak": 0.93107,
+  "onset": 0.0604,
+  "sha256": "46e0eafa6719cf4f612bb4108bf1d9d64ce143d6d0d436c76c4e7a0d3edba5ce"
+ },
+ "r-86": {
+  "size": 8703,
+  "source": "release/rel66",
+  "rms": 0.117934,
+  "peak": 0.739922,
+  "onset": 0.0166,
+  "sha256": "3efb324e63a4014a01c2963539699c6f73a4dcb1c6fc92a8088170932060d55e"
+ },
+ "r-87": {
+  "size": 8780,
+  "source": "release/rel67",
+  "rms": 0.14317,
+  "peak": 0.885341,
+  "onset": 0.0373,
+  "sha256": "f00594c731c561b57d0c18f66fa1213f17653b3c71cc8d5bcce45fbe2f1244fb"
+ },
+ "r-88": {
+  "size": 8232,
+  "source": "release/rel68",
+  "rms": 0.110365,
+  "peak": 0.685472,
+  "onset": 0.0076,
+  "sha256": "4c344d37e51ae74de5efd710582ed01b8014c183b3589de710f6e441dffe8be7"
+ },
+ "r-89": {
+  "size": 8362,
+  "source": "release/rel69",
+  "rms": 0.12419,
+  "peak": 0.824706,
+  "onset": 0.0086,
+  "sha256": "402e35c67d93ca401c21eaeab6bef37f123cc6fb23a5f11cc6126d82283019b2"
+ },
+ "r-90": {
+  "size": 8545,
+  "source": "release/rel70",
+  "rms": 0.082857,
+  "peak": 0.562795,
+  "onset": 0.0279,
+  "sha256": "27bb9697df685f1fe20099fbf321c027278e7f3ea07ce76affc8b79c33c89ff4"
+ },
+ "r-91": {
+  "size": 8754,
+  "source": "release/rel71",
+  "rms": 0.105584,
+  "peak": 0.684777,
+  "onset": 0.0454,
+  "sha256": "2fb67fe3f2a759f97b942519bfa4ef286127aead1e80d2d9625c80d829f9b7d7"
+ },
+ "r-92": {
+  "size": 8652,
+  "source": "release/rel72",
+  "rms": 0.103196,
+  "peak": 0.676666,
+  "onset": 0.0441,
+  "sha256": "a0f886867a6792718d6a9e1764c99e3f7e64e7521f4a334363bf12a064832909"
+ },
+ "r-93": {
+  "size": 8703,
+  "source": "release/rel73",
+  "rms": 0.100947,
+  "peak": 0.58754,
+  "onset": 0.0254,
+  "sha256": "bff1c8eb0fb6aca5740d13112894c0be1b0f06209fcc77099fae369981b80be1"
+ },
+ "r-94": {
+  "size": 8206,
+  "source": "release/rel74",
+  "rms": 0.103202,
+  "peak": 0.776786,
+  "onset": 0.0075,
+  "sha256": "410f503597de513a4a2de517f6d4e2fd19285289a389bf73a369429c554d9388"
+ },
+ "r-95": {
+  "size": 8598,
+  "source": "release/rel75",
+  "rms": 0.081852,
+  "peak": 0.522313,
+  "onset": 0.0462,
+  "sha256": "ebe32a6aa8a39f5877cb2326df5fb2c857c57141d0f3217351bc41fea809a16a"
+ },
+ "r-96": {
+  "size": 7711,
+  "source": "release/rel76",
+  "rms": 0.085241,
+  "peak": 0.480598,
+  "onset": 0.023,
+  "sha256": "83969799d536c73e5a40dde6f6a5c9d026afed799715bcaa66e85702dca3d5f1"
+ },
+ "r-97": {
+  "size": 8310,
+  "source": "release/rel77",
+  "rms": 0.097151,
+  "peak": 0.562199,
+  "onset": 0.0039,
+  "sha256": "db190317fea994f6b0692e7fe74ad1e65ef552616a86df7aa388da3c7a54cd0b"
+ },
+ "r-98": {
+  "size": 8154,
+  "source": "release/rel78",
+  "rms": 0.098007,
+  "peak": 0.722101,
+  "onset": 0.0073,
+  "sha256": "9491d21fb8f9c68384696ffa36af5ea68e36b1041ef1e31ce017e3f1ff20d4d1"
+ },
+ "r-99": {
+  "size": 8728,
+  "source": "release/rel79",
+  "rms": 0.11361,
+  "peak": 0.752292,
+  "onset": 0.0321,
+  "sha256": "61c130c7fad8c0dd10065263de05b77621df2eb98df626ff22dbc97c21f6c7ee"
+ },
+ "r-100": {
+  "size": 8494,
+  "source": "release/rel80",
+  "rms": 0.121542,
+  "peak": 0.89353,
+  "onset": 0.0081,
+  "sha256": "6b9c0749bc2e6ee9e3296721e240977cf47bccf5f807bbed3901ad0c3dde30b1"
+ },
+ "r-101": {
+  "size": 8181,
+  "source": "release/rel81",
+  "rms": 0.086922,
+  "peak": 0.397101,
+  "onset": 0.0219,
+  "sha256": "45aeaba970e2d75b0f7cc089c15aa9478fe0153b2162041b31d232d8ef2ad4e1"
+ },
+ "r-102": {
+  "size": 8912,
+  "source": "release/rel82",
+  "rms": 0.1115,
+  "peak": 0.488472,
+  "onset": 0.029,
+  "sha256": "da86a09df0e658fb31c3b5627c076606b3088ade7fe1f65e76ee69120fc4f8bb"
+ },
+ "r-103": {
+  "size": 8858,
+  "source": "release/rel83",
+  "rms": 0.109507,
+  "peak": 0.515886,
+  "onset": 0.0211,
+  "sha256": "bcefffae4a6cc24ed8bb6e597bae13d625321538e30260e2c0f25048c1e97120"
+ },
+ "r-104": {
+  "size": 8545,
+  "source": "release/rel84",
+  "rms": 0.12002,
+  "peak": 0.659901,
+  "onset": 0.0024,
+  "sha256": "a506bdd1acdf675b0a0ed8ed821494bb166ebff28b1c81a0ceae8b1905cba3ae"
+ },
+ "r-105": {
+  "size": 8859,
+  "source": "release/rel85",
+  "rms": 0.128763,
+  "peak": 0.577055,
+  "onset": 0.0262,
+  "sha256": "0a3f66665b6f2fe7aff480c9a0f95ecd020abc21592062b237f44e9a633bda22"
+ },
+ "r-106": {
+  "size": 8363,
+  "source": "release/rel86",
+  "rms": 0.158889,
+  "peak": 0.775973,
+  "onset": 0.0064,
+  "sha256": "5b0b1ed3eedaaf78993814c9ae1844c82f0b8c9b7e5197ba1619d996d2b72ae6"
+ },
+ "r-107": {
+  "size": 8754,
+  "source": "release/rel87",
+  "rms": 0.158173,
+  "peak": 0.73775,
+  "onset": 0.0163,
+  "sha256": "babfeb7db9f72407b9e96bcb276531899573fd12c277c7a0e151d4ef7e363fe3"
+ },
+ "r-108": {
+  "size": 8285,
+  "source": "release/rel88",
+  "rms": 0.057131,
+  "peak": 0.330385,
+  "onset": 0.0203,
+  "sha256": "268075c67ad5ef808cf342c8d277ac790d07278656ace14ce8f91891723a034a"
+ },
+ "pedalD1": {
+  "size": 18111,
+  "source": "pedals/pedalD1",
+  "rms": 0.02916,
+  "peak": 0.103309,
+  "onset": 0.0086,
+  "sha256": "bed60a6db0522bf1e6fa08d82dfcceb5f51ecd3cccb908f827827136ace7f4db"
+ },
+ "pedalD2": {
+  "size": 18136,
+  "source": "pedals/pedalD2",
+  "rms": 0.017096,
+  "peak": 0.05687,
+  "onset": 0.0037,
+  "sha256": "1961fb518f794bbd1cf1d8636f1b12fb9c5852b0dec43506fa1742b992e4dc79"
+ },
+ "pedalU1": {
+  "size": 8097,
+  "source": "pedals/pedalU1",
+  "rms": 0.008193,
+  "peak": 0.042968,
+  "onset": 0.0015,
+  "sha256": "945e4c111d2e008494a7a4d6c989f928b43a97ba02c177b6a2f718962139053b"
+ },
+ "pedalU2": {
+  "size": 7759,
+  "source": "pedals/pedalU2",
+  "rms": 0.00547,
+  "peak": 0.020635,
+  "onset": 0.0007,
+  "sha256": "13a16d7af0ca82f8ef38b7a6b2cae6e034f04174153e0a4e053488a75924c092"
+ }
+}

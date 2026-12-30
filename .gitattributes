@@ -1,0 +1,6 @@
+* text=auto
+*.mid binary
+*.pdf binary
+*.mp3 binary
+*.csv -text
+credits/SAMPLES-LICENSE.txt -text

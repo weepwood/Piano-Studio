@@ -1,0 +1,14 @@
+node_modules/
+dist/
+*.log
+.DS_Store
+release/
+public/vendor/
+public/NOTICE.txt
+.ruff_cache/
+__pycache__/
+*.py[cod]
+.env
+.env.*
+*.local
+*.tsbuildinfo

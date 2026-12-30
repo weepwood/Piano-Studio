@@ -1,0 +1,2324 @@
+[
+  {
+    "id": "846",
+    "duration": 110.52631578947368,
+    "count": 549,
+    "measures": 35
+  },
+  {
+    "id": "931",
+    "duration": 130.4166145,
+    "count": 905,
+    "measures": 105
+  },
+  {
+    "id": "moon",
+    "duration": 307.9678400000001,
+    "count": 1159,
+    "measures": 69
+  },
+  {
+    "id": "b14-2",
+    "duration": 156.71767200000002,
+    "count": 898,
+    "measures": 141
+  },
+  {
+    "id": "b14-3",
+    "duration": 421.56409750000006,
+    "count": 6464,
+    "measures": 264
+  },
+  {
+    "id": "halfbeat",
+    "duration": 135.86939019166664,
+    "count": 362,
+    "measures": 48
+  },
+  {
+    "id": "headwind",
+    "duration": 110.60331993333324,
+    "count": 596,
+    "measures": 64
+  },
+  {
+    "id": "snowfall",
+    "duration": 142.51107724999997,
+    "count": 386,
+    "measures": 64
+  },
+  {
+    "id": "osmanthus",
+    "duration": 83.85399097499996,
+    "count": 305,
+    "measures": 48
+  },
+  {
+    "id": "catwalk",
+    "duration": 100.46615338750051,
+    "count": 419,
+    "measures": 48
+  },
+  {
+    "id": "unread",
+    "duration": 155.35359653333333,
+    "count": 344,
+    "measures": 48
+  },
+  {
+    "id": "whale",
+    "duration": 107.83288369166667,
+    "count": 424,
+    "measures": 64
+  },
+  {
+    "id": "windows",
+    "duration": 162.2836461333333,
+    "count": 352,
+    "measures": 48
+  },
+  {
+    "id": "letters",
+    "duration": 153.7470000416666,
+    "count": 382,
+    "measures": 48
+  },
+  {
+    "id": "soda",
+    "duration": 138.96287879166707,
+    "count": 589,
+    "measures": 64
+  },
+  {
+    "id": "tidal",
+    "duration": 106.9692618333333,
+    "count": 301,
+    "measures": 48
+  },
+  {
+    "id": "zizhu",
+    "duration": 58.145149612500035,
+    "count": 257,
+    "measures": 40
+  },
+  {
+    "id": "amazing",
+    "duration": 32.151257512499996,
+    "count": 101,
+    "measures": 15
+  },
+  {
+    "id": "tom",
+    "duration": 43.79779175000001,
+    "count": 512,
+    "measures": 48
+  },
+  {
+    "id": "gymno",
+    "duration": 207.12833039166668,
+    "count": 454,
+    "measures": 78
+  },
+  {
+    "id": "goinghome",
+    "duration": 47.90160792499999,
+    "count": 137,
+    "measures": 12
+  },
+  {
+    "id": "can",
+    "duration": 54.859807324999984,
+    "count": 386,
+    "measures": 62
+  },
+  {
+    "id": "daisy",
+    "duration": 45.57326540000001,
+    "count": 215,
+    "measures": 32
+  },
+  {
+    "id": "sugar",
+    "duration": 38.15941080416666,
+    "count": 152,
+    "measures": 24
+  },
+  {
+    "id": "wuxi",
+    "duration": 48.9075295,
+    "count": 227,
+    "measures": 30
+  },
+  {
+    "id": "ode",
+    "duration": 67.16523946249998,
+    "count": 347,
+    "measures": 32
+  },
+  {
+    "id": "air",
+    "duration": 55.134440025,
+    "count": 175,
+    "measures": 12
+  },
+  {
+    "id": "greens",
+    "duration": 55.7121436,
+    "count": 313,
+    "measures": 33
+  },
+  {
+    "id": "meng",
+    "duration": 47.60265701249999,
+    "count": 225,
+    "measures": 30
+  },
+  {
+    "id": "sakura",
+    "duration": 37.448506525,
+    "count": 130,
+    "measures": 14
+  },
+  {
+    "id": "hungary",
+    "duration": 28.18568915,
+    "count": 156,
+    "measures": 24
+  },
+  {
+    "id": "trepak",
+    "duration": 29.004764779166663,
+    "count": 252,
+    "measures": 32
+  },
+  {
+    "id": "derry",
+    "duration": 52.9674578,
+    "count": 190,
+    "measures": 17
+  },
+  {
+    "id": "feng",
+    "duration": 43.886367475,
+    "count": 227,
+    "measures": 32
+  },
+  {
+    "id": "habanera",
+    "duration": 43.779061558333325,
+    "count": 286,
+    "measures": 33
+  },
+  {
+    "id": "dream",
+    "duration": 53.690978925,
+    "count": 164,
+    "measures": 18
+  },
+  {
+    "id": "annie",
+    "duration": 43.5498106125,
+    "count": 153,
+    "measures": 17
+  },
+  {
+    "id": "rose",
+    "duration": 40.3363274,
+    "count": 144,
+    "measures": 17
+  },
+  {
+    "id": "laoliu",
+    "duration": 48.25294365000002,
+    "count": 281,
+    "measures": 40
+  },
+  {
+    "id": "sanliu",
+    "duration": 48.87656095416666,
+    "count": 251,
+    "measures": 32
+  },
+  {
+    "id": "jiu",
+    "duration": 40.21505005,
+    "count": 235,
+    "measures": 32
+  },
+  {
+    "id": "lantern",
+    "duration": 38.01481346666666,
+    "count": 255,
+    "measures": 34
+  },
+  {
+    "id": "tower",
+    "duration": 44.15434556875001,
+    "count": 241,
+    "measures": 34
+  },
+  {
+    "id": "flowers",
+    "duration": 39.800473162500005,
+    "count": 249,
+    "measures": 32
+  },
+  {
+    "id": "cucumber",
+    "duration": 37.156844525,
+    "count": 207,
+    "measures": 28
+  },
+  {
+    "id": "shanghai",
+    "duration": 46.229086612500005,
+    "count": 275,
+    "measures": 36
+  },
+  {
+    "id": "haru",
+    "duration": 40.73822522500001,
+    "count": 187,
+    "measures": 28
+  },
+  {
+    "id": "swanee",
+    "duration": 63.020848799999996,
+    "count": 230,
+    "measures": 24
+  },
+  {
+    "id": "danube",
+    "duration": 37.583142,
+    "count": 228,
+    "measures": 32
+  },
+  {
+    "id": "susan",
+    "duration": 30.512350474999998,
+    "count": 156,
+    "measures": 25
+  },
+  {
+    "id": "tree",
+    "duration": 35.160123899999995,
+    "count": 174,
+    "measures": 21
+  },
+  {
+    "id": "race",
+    "duration": 59.056200725000025,
+    "count": 304,
+    "measures": 50
+  },
+  {
+    "id": "farewell",
+    "duration": 78.6559529625,
+    "count": 243,
+    "measures": 24
+  },
+  {
+    "id": "cn0",
+    "duration": 43.80843937083333,
+    "count": 146,
+    "measures": 14
+  },
+  {
+    "id": "canon",
+    "duration": 71.67534255000001,
+    "count": 449,
+    "measures": 21
+  },
+  {
+    "id": "friends",
+    "duration": 48.680590037500004,
+    "count": 149,
+    "measures": 17
+  },
+  {
+    "id": "silent",
+    "duration": 67.19478368333331,
+    "count": 231,
+    "measures": 24
+  },
+  {
+    "id": "brahms",
+    "duration": 35.5857626375,
+    "count": 123,
+    "measures": 17
+  },
+  {
+    "id": "birthday",
+    "duration": 30.082813472916662,
+    "count": 122,
+    "measures": 17
+  },
+  {
+    "id": "jingle",
+    "duration": 37.18319490000001,
+    "count": 199,
+    "measures": 17
+  },
+  {
+    "id": "little-star",
+    "duration": 63.12862657083332,
+    "count": 275,
+    "measures": 48
+  },
+  {
+    "id": "tigers",
+    "duration": 35.42835955833333,
+    "count": 171,
+    "measures": 16
+  },
+  {
+    "id": "wang",
+    "duration": 86.12665742916668,
+    "count": 375,
+    "measures": 62
+  },
+  {
+    "id": "hua",
+    "duration": 108.50333100000007,
+    "count": 567,
+    "measures": 88
+  },
+  {
+    "id": "ma",
+    "duration": 53.25896319583333,
+    "count": 307,
+    "measures": 44
+  },
+  {
+    "id": "longago",
+    "duration": 45.762332199999996,
+    "count": 167,
+    "measures": 16
+  },
+  {
+    "id": "row",
+    "duration": 46.69548264583334,
+    "count": 225,
+    "measures": 32
+  },
+  {
+    "id": "bonnie",
+    "duration": 48.21115045624999,
+    "count": 197,
+    "measures": 31
+  },
+  {
+    "id": "joe",
+    "duration": 34.81464825,
+    "count": 123,
+    "measures": 12
+  },
+  {
+    "id": "noel",
+    "duration": 44.551992500000004,
+    "count": 182,
+    "measures": 25
+  },
+  {
+    "id": "santa",
+    "duration": 55.602256191666676,
+    "count": 202,
+    "measures": 33
+  },
+  {
+    "id": "sweet-home",
+    "duration": 63.32449671249999,
+    "count": 215,
+    "measures": 24
+  },
+  {
+    "id": "joy",
+    "duration": 26.093821500000004,
+    "count": 122,
+    "measures": 11
+  },
+  {
+    "id": "clair",
+    "duration": 38.163707,
+    "count": 141,
+    "measures": 16
+  },
+  {
+    "id": "cn1",
+    "duration": 79.14137199166667,
+    "count": 307,
+    "measures": 31
+  },
+  {
+    "id": "cn2",
+    "duration": 80.01591705833334,
+    "count": 289,
+    "measures": 30
+  },
+  {
+    "id": "cn3",
+    "duration": 64.9869541875,
+    "count": 280,
+    "measures": 30
+  },
+  {
+    "id": "cn5",
+    "duration": 63.478088250000006,
+    "count": 259,
+    "measures": 22
+  },
+  {
+    "id": "cn6",
+    "duration": 64.51817899999999,
+    "count": 333,
+    "measures": 26
+  },
+  {
+    "id": "cn7",
+    "duration": 63.26676317083333,
+    "count": 317,
+    "measures": 24
+  },
+  {
+    "id": "cn8",
+    "duration": 48.918901735416675,
+    "count": 285,
+    "measures": 22
+  },
+  {
+    "id": "cn9",
+    "duration": 66.02639675833335,
+    "count": 383,
+    "measures": 30
+  },
+  {
+    "id": "turkish",
+    "duration": 223.18388785833332,
+    "count": 2755,
+    "measures": 225
+  },
+  {
+    "id": "k331-1",
+    "duration": 804.364258,
+    "count": 6116,
+    "measures": 260
+  },
+  {
+    "id": "613",
+    "duration": 332.7155741067709,
+    "count": 2660,
+    "measures": 248
+  },
+  {
+    "id": "b17-3",
+    "duration": 382.4997195,
+    "count": 4351,
+    "measures": 494
+  },
+  {
+    "id": "b23-1",
+    "duration": 657.627537,
+    "count": 6062,
+    "measures": 263
+  },
+  {
+    "id": "b23-2",
+    "duration": 290,
+    "count": 1980,
+    "measures": 145
+  },
+  {
+    "id": "937",
+    "duration": 496.50678500000004,
+    "count": 7250,
+    "measures": 569
+  },
+  {
+    "id": "b21-1",
+    "duration": 645.000516,
+    "count": 8447,
+    "measures": 387
+  },
+  {
+    "id": "422",
+    "duration": 717,
+    "count": 6050,
+    "measures": 239
+  },
+  {
+    "id": "794",
+    "duration": 67.758571,
+    "count": 720,
+    "measures": 44
+  },
+  {
+    "id": "246",
+    "duration": 216,
+    "count": 746,
+    "measures": 45
+  },
+  {
+    "id": "1693",
+    "duration": 253.523384,
+    "count": 3014,
+    "measures": 138
+  },
+  {
+    "id": "926",
+    "duration": 90.16591162500002,
+    "count": 1628,
+    "measures": 85
+  },
+  {
+    "id": "75",
+    "duration": 41.142816,
+    "count": 204,
+    "measures": 32
+  },
+  {
+    "id": "504",
+    "duration": 110.6833265,
+    "count": 339,
+    "measures": 25
+  },
+  {
+    "id": "1778",
+    "duration": 322.5,
+    "count": 1468,
+    "measures": 72
+  },
+  {
+    "id": "468",
+    "duration": 108.214228,
+    "count": 600,
+    "measures": 26
+  },
+  {
+    "id": "295",
+    "duration": 243.333236,
+    "count": 1629,
+    "measures": 73
+  },
+  {
+    "id": "263",
+    "duration": 252.9165655,
+    "count": 2621,
+    "measures": 152
+  },
+  {
+    "id": "23",
+    "duration": 144,
+    "count": 2566,
+    "measures": 144
+  },
+  {
+    "id": "1777",
+    "duration": 176.249718,
+    "count": 1448,
+    "measures": 107
+  },
+  {
+    "id": "1193",
+    "duration": 354.3540366666667,
+    "count": 2730,
+    "measures": 87
+  },
+  {
+    "id": "1741",
+    "duration": 165.5,
+    "count": 578,
+    "measures": 56
+  },
+  {
+    "id": "1603",
+    "duration": 316,
+    "count": 1855,
+    "measures": 79
+  },
+  {
+    "id": "610",
+    "duration": 193,
+    "count": 2454,
+    "measures": 193
+  },
+  {
+    "id": "203",
+    "duration": 26.052576,
+    "count": 283,
+    "measures": 34
+  },
+  {
+    "id": "61",
+    "duration": 66.6666,
+    "count": 598,
+    "measures": 34
+  },
+  {
+    "id": "1510",
+    "duration": 469.875,
+    "count": 1626,
+    "measures": 105
+  },
+  {
+    "id": "59",
+    "duration": 60,
+    "count": 564,
+    "measures": 25
+  },
+  {
+    "id": "1779",
+    "duration": 42.1707167578125,
+    "count": 472,
+    "measures": 25
+  },
+  {
+    "id": "76",
+    "duration": 41.142816,
+    "count": 199,
+    "measures": 32
+  },
+  {
+    "id": "98",
+    "duration": 38,
+    "count": 231,
+    "measures": 19
+  },
+  {
+    "id": "1727",
+    "duration": 82.499956,
+    "count": 1808,
+    "measures": 77
+  },
+  {
+    "id": "414",
+    "duration": 180,
+    "count": 660,
+    "measures": 80
+  },
+  {
+    "id": "1604",
+    "duration": 289.8,
+    "count": 2580,
+    "measures": 161
+  },
+  {
+    "id": "487",
+    "duration": 186,
+    "count": 561,
+    "measures": 62
+  },
+  {
+    "id": "2155",
+    "duration": 96,
+    "count": 166,
+    "measures": 32
+  },
+  {
+    "id": "67",
+    "duration": 51.999948,
+    "count": 443,
+    "measures": 52
+  },
+  {
+    "id": "202",
+    "duration": 36.315712,
+    "count": 241,
+    "measures": 23
+  },
+  {
+    "id": "1770",
+    "duration": 72,
+    "count": 130,
+    "measures": 24
+  },
+  {
+    "id": "219",
+    "duration": 46.973583999999995,
+    "count": 395,
+    "measures": 31
+  },
+  {
+    "id": "55",
+    "duration": 73.142784,
+    "count": 734,
+    "measures": 32
+  },
+  {
+    "id": "79",
+    "duration": 20,
+    "count": 171,
+    "measures": 20
+  },
+  {
+    "id": "2080",
+    "duration": 55.285659,
+    "count": 188,
+    "measures": 33
+  },
+  {
+    "id": "550",
+    "duration": 79,
+    "count": 1090,
+    "measures": 38
+  },
+  {
+    "id": "743",
+    "duration": 125.25,
+    "count": 2082,
+    "measures": 84
+  },
+  {
+    "id": "354",
+    "duration": 36.666652,
+    "count": 222,
+    "measures": 22
+  },
+  {
+    "id": "1023",
+    "duration": 117,
+    "count": 1059,
+    "measures": 78
+  },
+  {
+    "id": "535",
+    "duration": 279,
+    "count": 1677,
+    "measures": 125
+  },
+  {
+    "id": "1888",
+    "duration": 145.22938731250002,
+    "count": 1453,
+    "measures": 88
+  },
+  {
+    "id": "781",
+    "duration": 365.833224,
+    "count": 3828,
+    "measures": 213
+  },
+  {
+    "id": "299",
+    "duration": 375.28364099999993,
+    "count": 4285,
+    "measures": 312
+  },
+  {
+    "id": "296",
+    "duration": 232.91601450000002,
+    "count": 2385,
+    "measures": 210
+  },
+  {
+    "id": "1509",
+    "duration": 372.910595,
+    "count": 2864,
+    "measures": 234
+  },
+  {
+    "id": "1379",
+    "duration": 255.76998525,
+    "count": 2378,
+    "measures": 156
+  },
+  {
+    "id": "356",
+    "duration": 263.570796,
+    "count": 2160,
+    "measures": 185
+  },
+  {
+    "id": "357",
+    "duration": 406.32332625000004,
+    "count": 1860,
+    "measures": 58
+  },
+  {
+    "id": "358",
+    "duration": 434.54502,
+    "count": 2168,
+    "measures": 319
+  },
+  {
+    "id": "239",
+    "duration": 48.857094000000004,
+    "count": 457,
+    "measures": 38
+  },
+  {
+    "id": "1192",
+    "duration": 568.194566,
+    "count": 4995,
+    "measures": 205
+  },
+  {
+    "id": "1551",
+    "duration": 319.23034199999995,
+    "count": 3145,
+    "measures": 288
+  },
+  {
+    "id": "1552",
+    "duration": 455.4226259999999,
+    "count": 5843,
+    "measures": 328
+  },
+  {
+    "id": "1194",
+    "duration": 546.687344,
+    "count": 6267,
+    "measures": 250
+  },
+  {
+    "id": "1195",
+    "duration": 432.54901600000005,
+    "count": 2734,
+    "measures": 239
+  },
+  {
+    "id": "1721",
+    "duration": 664.2,
+    "count": 6380,
+    "measures": 216
+  },
+  {
+    "id": "1689",
+    "duration": 481.468423421875,
+    "count": 4478,
+    "measures": 525
+  },
+  {
+    "id": "2164",
+    "duration": 35.625,
+    "count": 452,
+    "measures": 32
+  },
+  {
+    "id": "508",
+    "duration": 81.666536,
+    "count": 1458,
+    "measures": 49
+  },
+  {
+    "id": "484",
+    "duration": 82.70820099999999,
+    "count": 1227,
+    "measures": 67
+  },
+  {
+    "id": "914",
+    "duration": 107.727244,
+    "count": 1337,
+    "measures": 79
+  },
+  {
+    "id": "489",
+    "duration": 113.65383100000001,
+    "count": 2213,
+    "measures": 50
+  },
+  {
+    "id": "511",
+    "duration": 171.71015999999997,
+    "count": 1603,
+    "measures": 145
+  },
+  {
+    "id": "1628",
+    "duration": 150,
+    "count": 527,
+    "measures": 75
+  },
+  {
+    "id": "1899",
+    "duration": 177.2625,
+    "count": 2483,
+    "measures": 148
+  },
+  {
+    "id": "335",
+    "duration": 133.125,
+    "count": 1425,
+    "measures": 89
+  },
+  {
+    "id": "275",
+    "duration": 268.636095,
+    "count": 2602,
+    "measures": 148
+  },
+  {
+    "id": "482",
+    "duration": 246.2499015,
+    "count": 2164,
+    "measures": 148
+  },
+  {
+    "id": "372",
+    "duration": 34.6428225,
+    "count": 402,
+    "measures": 25
+  },
+  {
+    "id": "776",
+    "duration": 204.92947500000002,
+    "count": 1626,
+    "measures": 122
+  },
+  {
+    "id": "777",
+    "duration": 160.74619900000002,
+    "count": 1280,
+    "measures": 120
+  },
+  {
+    "id": "2032",
+    "duration": 69.677352,
+    "count": 246,
+    "measures": 24
+  },
+  {
+    "id": "1806",
+    "duration": 40.4999595,
+    "count": 318,
+    "measures": 48
+  },
+  {
+    "id": "2014",
+    "duration": 193.25,
+    "count": 2184,
+    "measures": 194
+  },
+  {
+    "id": "2162",
+    "duration": 12.8,
+    "count": 106,
+    "measures": 16
+  },
+  {
+    "id": "2060",
+    "duration": 16.636347,
+    "count": 152,
+    "measures": 8
+  },
+  {
+    "id": "2061",
+    "duration": 12.272715,
+    "count": 112,
+    "measures": 8
+  },
+  {
+    "id": "2062",
+    "duration": 16.636347,
+    "count": 209,
+    "measures": 8
+  },
+  {
+    "id": "2063",
+    "duration": 12.545442,
+    "count": 141,
+    "measures": 8
+  },
+  {
+    "id": "2066",
+    "duration": 23.5,
+    "count": 145,
+    "measures": 8
+  },
+  {
+    "id": "2067",
+    "duration": 23.5,
+    "count": 180,
+    "measures": 8
+  },
+  {
+    "id": "2068",
+    "duration": 30.5,
+    "count": 114,
+    "measures": 8
+  },
+  {
+    "id": "2069",
+    "duration": 16.636347,
+    "count": 143,
+    "measures": 8
+  },
+  {
+    "id": "2072",
+    "duration": 23,
+    "count": 128,
+    "measures": 8
+  },
+  {
+    "id": "2073",
+    "duration": 8.454537,
+    "count": 167,
+    "measures": 8
+  },
+  {
+    "id": "2076",
+    "duration": 30.5,
+    "count": 287,
+    "measures": 8
+  },
+  {
+    "id": "2077",
+    "duration": 30.5,
+    "count": 161,
+    "measures": 8
+  },
+  {
+    "id": "2078",
+    "duration": 16.697426484375,
+    "count": 162,
+    "measures": 8
+  },
+  {
+    "id": "2146",
+    "duration": 54.6428025,
+    "count": 450,
+    "measures": 32
+  },
+  {
+    "id": "2147",
+    "duration": 48.559267,
+    "count": 498,
+    "measures": 32
+  },
+  {
+    "id": "2148",
+    "duration": 55.38455999999999,
+    "count": 410,
+    "measures": 48
+  },
+  {
+    "id": "2149",
+    "duration": 68.21412199999999,
+    "count": 567,
+    "measures": 64
+  },
+  {
+    "id": "2150",
+    "duration": 56.117619,
+    "count": 579,
+    "measures": 40
+  },
+  {
+    "id": "2151",
+    "duration": 42.49417046875,
+    "count": 463,
+    "measures": 32
+  },
+  {
+    "id": "2152",
+    "duration": 47.999952,
+    "count": 496,
+    "measures": 56
+  },
+  {
+    "id": "2153",
+    "duration": 31.487554499999998,
+    "count": 387,
+    "measures": 32
+  },
+  {
+    "id": "2154",
+    "duration": 47.3824162265625,
+    "count": 496,
+    "measures": 48
+  },
+  {
+    "id": "2177",
+    "duration": 62.975108999999996,
+    "count": 600,
+    "measures": 32
+  },
+  {
+    "id": "2012",
+    "duration": 177.5,
+    "count": 1229,
+    "measures": 89
+  },
+  {
+    "id": "177",
+    "duration": 450.454095,
+    "count": 1722,
+    "measures": 248
+  },
+  {
+    "id": "139",
+    "duration": 138,
+    "count": 798,
+    "measures": 46
+  },
+  {
+    "id": "141",
+    "duration": 57.5,
+    "count": 551,
+    "measures": 29
+  },
+  {
+    "id": "185",
+    "duration": 142.75,
+    "count": 1475,
+    "measures": 143
+  },
+  {
+    "id": "186",
+    "duration": 129.130254,
+    "count": 648,
+    "measures": 66
+  },
+  {
+    "id": "187",
+    "duration": 151.75,
+    "count": 1211,
+    "measures": 152
+  },
+  {
+    "id": "210",
+    "duration": 234.44421,
+    "count": 1690,
+    "measures": 141
+  },
+  {
+    "id": "211",
+    "duration": 144,
+    "count": 427,
+    "measures": 48
+  },
+  {
+    "id": "212",
+    "duration": 147.21413850000002,
+    "count": 1118,
+    "measures": 172
+  },
+  {
+    "id": "232",
+    "duration": 158.5,
+    "count": 1069,
+    "measures": 80
+  },
+  {
+    "id": "233",
+    "duration": 39.999984,
+    "count": 270,
+    "measures": 16
+  },
+  {
+    "id": "234",
+    "duration": 156.75,
+    "count": 1747,
+    "measures": 157
+  },
+  {
+    "id": "989",
+    "duration": 512,
+    "count": 1580,
+    "measures": 86
+  },
+  {
+    "id": "1744",
+    "duration": 100,
+    "count": 737,
+    "measures": 50
+  },
+  {
+    "id": "218",
+    "duration": 51,
+    "count": 355,
+    "measures": 29
+  },
+  {
+    "id": "214",
+    "duration": 26.7857,
+    "count": 215,
+    "measures": 17
+  },
+  {
+    "id": "215",
+    "duration": 29.090880000000002,
+    "count": 213,
+    "measures": 16
+  },
+  {
+    "id": "216",
+    "duration": 21.818175999999998,
+    "count": 219,
+    "measures": 16
+  },
+  {
+    "id": "217",
+    "duration": 28.8,
+    "count": 318,
+    "measures": 16
+  },
+  {
+    "id": "220",
+    "duration": 50.55,
+    "count": 525,
+    "measures": 57
+  },
+  {
+    "id": "221",
+    "duration": 37.499919999999996,
+    "count": 269,
+    "measures": 24
+  },
+  {
+    "id": "222",
+    "duration": 22.405014,
+    "count": 246,
+    "measures": 30
+  },
+  {
+    "id": "223",
+    "duration": 53.315061,
+    "count": 601,
+    "measures": 41
+  },
+  {
+    "id": "224",
+    "duration": 41.44728,
+    "count": 280,
+    "measures": 27
+  },
+  {
+    "id": "225",
+    "duration": 37.026801205729164,
+    "count": 331,
+    "measures": 37
+  },
+  {
+    "id": "227",
+    "duration": 82.78845050000001,
+    "count": 756,
+    "measures": 96
+  },
+  {
+    "id": "228",
+    "duration": 33.571395,
+    "count": 261,
+    "measures": 18
+  },
+  {
+    "id": "229",
+    "duration": 28.88886,
+    "count": 287,
+    "measures": 35
+  },
+  {
+    "id": "230",
+    "duration": 26.304311000000002,
+    "count": 322,
+    "measures": 31
+  },
+  {
+    "id": "407",
+    "duration": 160,
+    "count": 786,
+    "measures": 80
+  },
+  {
+    "id": "690",
+    "duration": 369,
+    "count": 2310,
+    "measures": 185
+  },
+  {
+    "id": "746",
+    "duration": 267.999732,
+    "count": 2304,
+    "measures": 179
+  },
+  {
+    "id": "748",
+    "duration": 232,
+    "count": 1897,
+    "measures": 145
+  },
+  {
+    "id": "749",
+    "duration": 268.363368,
+    "count": 1396,
+    "measures": 82
+  },
+  {
+    "id": "750",
+    "duration": 261.6,
+    "count": 1374,
+    "measures": 109
+  },
+  {
+    "id": "58",
+    "duration": 101.25,
+    "count": 634,
+    "measures": 27
+  },
+  {
+    "id": "70",
+    "duration": 66.75,
+    "count": 495,
+    "measures": 60
+  },
+  {
+    "id": "73",
+    "duration": 61.333272,
+    "count": 473,
+    "measures": 23
+  },
+  {
+    "id": "62",
+    "duration": 50.232528,
+    "count": 439,
+    "measures": 32
+  },
+  {
+    "id": "71",
+    "duration": 64.941144,
+    "count": 568,
+    "measures": 23
+  },
+  {
+    "id": "72",
+    "duration": 73.84607999999999,
+    "count": 592,
+    "measures": 20
+  },
+  {
+    "id": "68",
+    "duration": 50.285664000000004,
+    "count": 477,
+    "measures": 22
+  },
+  {
+    "id": "1597",
+    "duration": 232,
+    "count": 1364,
+    "measures": 39
+  },
+  {
+    "id": "1598",
+    "duration": 216,
+    "count": 1076,
+    "measures": 108
+  },
+  {
+    "id": "561",
+    "duration": 64.99989599999999,
+    "count": 810,
+    "measures": 104
+  },
+  {
+    "id": "569",
+    "duration": 137.5,
+    "count": 1387,
+    "measures": 55
+  },
+  {
+    "id": "562",
+    "duration": 129.99987,
+    "count": 660,
+    "measures": 39
+  },
+  {
+    "id": "596",
+    "duration": 246.42844,
+    "count": 1290,
+    "measures": 115
+  },
+  {
+    "id": "1496",
+    "duration": 140,
+    "count": 718,
+    "measures": 35
+  },
+  {
+    "id": "538",
+    "duration": 94.54536,
+    "count": 784,
+    "measures": 26
+  },
+  {
+    "id": "988",
+    "duration": 96.585324,
+    "count": 714,
+    "measures": 44
+  },
+  {
+    "id": "563",
+    "duration": 180,
+    "count": 680,
+    "measures": 40
+  },
+  {
+    "id": "597",
+    "duration": 282.16188,
+    "count": 1378,
+    "measures": 87
+  },
+  {
+    "id": "545",
+    "duration": 117.99992,
+    "count": 1143,
+    "measures": 41
+  },
+  {
+    "id": "546",
+    "duration": 61.75,
+    "count": 811,
+    "measures": 42
+  },
+  {
+    "id": "604",
+    "duration": 69.09084,
+    "count": 608,
+    "measures": 19
+  },
+  {
+    "id": "605",
+    "duration": 227.646816,
+    "count": 1691,
+    "measures": 86
+  },
+  {
+    "id": "806",
+    "duration": 168.888872,
+    "count": 534,
+    "measures": 19
+  },
+  {
+    "id": "805",
+    "duration": 119.999872,
+    "count": 747,
+    "measures": 34
+  },
+  {
+    "id": "1045",
+    "duration": 73.33326,
+    "count": 660,
+    "measures": 44
+  },
+  {
+    "id": "1375",
+    "duration": 140,
+    "count": 884,
+    "measures": 35
+  },
+  {
+    "id": "670",
+    "duration": 70.4716065,
+    "count": 608,
+    "measures": 28
+  },
+  {
+    "id": "807",
+    "duration": 274.736604,
+    "count": 2376,
+    "measures": 87
+  },
+  {
+    "id": "974",
+    "duration": 91.5,
+    "count": 1079,
+    "measures": 61
+  },
+  {
+    "id": "74",
+    "duration": 48,
+    "count": 259,
+    "measures": 32
+  },
+  {
+    "id": "77",
+    "duration": 57.6,
+    "count": 310,
+    "measures": 40
+  },
+  {
+    "id": "1013",
+    "duration": 48,
+    "count": 235,
+    "measures": 16
+  },
+  {
+    "id": "1014",
+    "duration": 78,
+    "count": 225,
+    "measures": 26
+  },
+  {
+    "id": "1016",
+    "duration": 48,
+    "count": 148,
+    "measures": 16
+  },
+  {
+    "id": "1612",
+    "duration": 63.75,
+    "count": 165,
+    "measures": 29
+  },
+  {
+    "id": "1613",
+    "duration": 39.99996,
+    "count": 149,
+    "measures": 24
+  },
+  {
+    "id": "1614",
+    "duration": 70.625,
+    "count": 357,
+    "measures": 29
+  },
+  {
+    "id": "1615",
+    "duration": 44.999982,
+    "count": 165,
+    "measures": 18
+  },
+  {
+    "id": "778",
+    "duration": 309.877491,
+    "count": 2054,
+    "measures": 283
+  },
+  {
+    "id": "779",
+    "duration": 177.65021750000002,
+    "count": 1974,
+    "measures": 123
+  },
+  {
+    "id": "992",
+    "duration": 254.6875,
+    "count": 2552,
+    "measures": 204
+  },
+  {
+    "id": "993",
+    "duration": 170.56146800000002,
+    "count": 1233,
+    "measures": 169
+  },
+  {
+    "id": "994",
+    "duration": 120.60798750000001,
+    "count": 1915,
+    "measures": 149
+  },
+  {
+    "id": "1022",
+    "duration": 437.30768224999997,
+    "count": 5335,
+    "measures": 210
+  },
+  {
+    "id": "1211",
+    "duration": 191.368134,
+    "count": 1675,
+    "measures": 153
+  },
+  {
+    "id": "1276",
+    "duration": 78.21409799999999,
+    "count": 623,
+    "measures": 73
+  },
+  {
+    "id": "1277",
+    "duration": 262.999737,
+    "count": 3126,
+    "measures": 198
+  },
+  {
+    "id": "912",
+    "duration": 134.38755799999998,
+    "count": 1273,
+    "measures": 111
+  },
+  {
+    "id": "913",
+    "duration": 238.06404,
+    "count": 2004,
+    "measures": 164
+  },
+  {
+    "id": "934",
+    "duration": 308.86355399999997,
+    "count": 3177,
+    "measures": 189
+  },
+  {
+    "id": "1137",
+    "duration": 198.68163,
+    "count": 2136,
+    "measures": 108
+  },
+  {
+    "id": "1161",
+    "duration": 172.96875,
+    "count": 1812,
+    "measures": 185
+  },
+  {
+    "id": "955",
+    "duration": 149.03196,
+    "count": 2075,
+    "measures": 206
+  },
+  {
+    "id": "956",
+    "duration": 125.833283,
+    "count": 800,
+    "measures": 34
+  },
+  {
+    "id": "957",
+    "duration": 101.956379,
+    "count": 1268,
+    "measures": 118
+  },
+  {
+    "id": "906",
+    "duration": 282.30340359375,
+    "count": 2629,
+    "measures": 245
+  },
+  {
+    "id": "909",
+    "duration": 483.33314,
+    "count": 4014,
+    "measures": 290
+  },
+  {
+    "id": "939",
+    "duration": 176.326272,
+    "count": 882,
+    "measures": 48
+  },
+  {
+    "id": "1024",
+    "duration": 376.70444499999996,
+    "count": 3215,
+    "measures": 172
+  },
+  {
+    "id": "904",
+    "duration": 195.53561,
+    "count": 1156,
+    "measures": 122
+  },
+  {
+    "id": "465",
+    "duration": 252.9165655,
+    "count": 2691,
+    "measures": 152
+  },
+  {
+    "id": "467",
+    "duration": 172.8,
+    "count": 2614,
+    "measures": 144
+  },
+  {
+    "id": "485",
+    "duration": 251.70720799999998,
+    "count": 2946,
+    "measures": 172
+  },
+  {
+    "id": "757",
+    "duration": 79.0810792187501,
+    "count": 1203,
+    "measures": 70
+  },
+  {
+    "id": "1895",
+    "duration": 160.8,
+    "count": 829,
+    "measures": 67
+  },
+  {
+    "id": "942",
+    "duration": 258,
+    "count": 1310,
+    "measures": 74
+  },
+  {
+    "id": "693",
+    "duration": 156,
+    "count": 898,
+    "measures": 78
+  },
+  {
+    "id": "702",
+    "duration": 412,
+    "count": 2693,
+    "measures": 206
+  },
+  {
+    "id": "352",
+    "duration": 303.5,
+    "count": 2524,
+    "measures": 152
+  },
+  {
+    "id": "463",
+    "duration": 262.8,
+    "count": 2739,
+    "measures": 219
+  },
+  {
+    "id": "1540",
+    "duration": 295.5,
+    "count": 2238,
+    "measures": 148
+  },
+  {
+    "id": "1541",
+    "duration": 174,
+    "count": 1324,
+    "measures": 87
+  },
+  {
+    "id": "1542",
+    "duration": 183.5,
+    "count": 1464,
+    "measures": 92
+  },
+  {
+    "id": "1543",
+    "duration": 143.5,
+    "count": 1346,
+    "measures": 72
+  },
+  {
+    "id": "1015",
+    "duration": 48,
+    "count": 241,
+    "measures": 16
+  },
+  {
+    "id": "1563",
+    "duration": 304,
+    "count": 1809,
+    "measures": 76
+  },
+  {
+    "id": "1616",
+    "duration": 33.5,
+    "count": 182,
+    "measures": 9
+  },
+  {
+    "id": "1814",
+    "duration": 786.5,
+    "count": 4147,
+    "measures": 200
+  },
+  {
+    "id": "2156",
+    "duration": 72,
+    "count": 403,
+    "measures": 80
+  },
+  {
+    "id": "2223",
+    "duration": 116.571312,
+    "count": 833,
+    "measures": 34
+  },
+  {
+    "id": "424",
+    "duration": 144.1362195,
+    "count": 1021,
+    "measures": 67
+  },
+  {
+    "id": "425",
+    "duration": 117.818064,
+    "count": 614,
+    "measures": 54
+  },
+  {
+    "id": "449",
+    "duration": 366.5,
+    "count": 3660,
+    "measures": 123
+  },
+  {
+    "id": "606",
+    "duration": 169.5,
+    "count": 1398,
+    "measures": 43
+  },
+  {
+    "id": "611",
+    "duration": 229.5,
+    "count": 1038,
+    "measures": 65
+  },
+  {
+    "id": "2079",
+    "duration": 12.545442,
+    "count": 179,
+    "measures": 16
+  },
+  {
+    "id": "2081",
+    "duration": 7.909083,
+    "count": 148,
+    "measures": 8
+  },
+  {
+    "id": "2082",
+    "duration": 15.5,
+    "count": 149,
+    "measures": 8
+  },
+  {
+    "id": "2083",
+    "duration": 30.5,
+    "count": 142,
+    "measures": 8
+  },
+  {
+    "id": "2084",
+    "duration": 18,
+    "count": 136,
+    "measures": 8
+  },
+  {
+    "id": "2085",
+    "duration": 12.818169000000001,
+    "count": 165,
+    "measures": 8
+  },
+  {
+    "id": "b01-2",
+    "duration": 274.5,
+    "count": 1281,
+    "measures": 62
+  },
+  {
+    "id": "b02-1",
+    "duration": 668,
+    "count": 6028,
+    "measures": 669
+  },
+  {
+    "id": "b02-2",
+    "duration": 276.92304,
+    "count": 1339,
+    "measures": 80
+  },
+  {
+    "id": "b02-3",
+    "duration": 225.00017999999997,
+    "count": 1569,
+    "measures": 181
+  },
+  {
+    "id": "b02-4",
+    "duration": 394,
+    "count": 3691,
+    "measures": 197
+  },
+  {
+    "id": "b03-1",
+    "duration": 646.8175349999999,
+    "count": 5699,
+    "measures": 346
+  },
+  {
+    "id": "b03-2",
+    "duration": 196.8,
+    "count": 1447,
+    "measures": 82
+  },
+  {
+    "id": "b03-3",
+    "duration": 194.75438400000002,
+    "count": 2382,
+    "measures": 265
+  },
+  {
+    "id": "b03-4",
+    "duration": 312.1663545,
+    "count": 3820,
+    "measures": 313
+  },
+  {
+    "id": "b04-1",
+    "duration": 582.07734,
+    "count": 5564,
+    "measures": 498
+  },
+  {
+    "id": "b04-2",
+    "duration": 368.18172,
+    "count": 1471,
+    "measures": 90
+  },
+  {
+    "id": "b04-3",
+    "duration": 484.5449699999999,
+    "count": 2972,
+    "measures": 357
+  },
+  {
+    "id": "b04-4",
+    "duration": 416,
+    "count": 4038,
+    "measures": 209
+  },
+  {
+    "id": "b05-2",
+    "duration": 258.461504,
+    "count": 1539,
+    "measures": 112
+  },
+  {
+    "id": "b07-1",
+    "duration": 468,
+    "count": 4716,
+    "measures": 469
+  },
+  {
+    "id": "b07-2",
+    "duration": 391.5,
+    "count": 2054,
+    "measures": 87
+  },
+  {
+    "id": "b07-3",
+    "duration": 264.54519000000005,
+    "count": 1379,
+    "measures": 195
+  },
+  {
+    "id": "b07-4",
+    "duration": 226,
+    "count": 2136,
+    "measures": 114
+  },
+  {
+    "id": "b09-1",
+    "duration": 403.63595999999995,
+    "count": 3418,
+    "measures": 222
+  },
+  {
+    "id": "b09-2",
+    "duration": 291,
+    "count": 1276,
+    "measures": 194
+  },
+  {
+    "id": "b09-3",
+    "duration": 239.09067000000002,
+    "count": 1747,
+    "measures": 132
+  },
+  {
+    "id": "b10-1",
+    "duration": 303.461498,
+    "count": 3386,
+    "measures": 264
+  },
+  {
+    "id": "b10-2",
+    "duration": 269.99985599999997,
+    "count": 2048,
+    "measures": 127
+  },
+  {
+    "id": "b10-3",
+    "duration": 190.75,
+    "count": 1991,
+    "measures": 255
+  },
+  {
+    "id": "b11-1",
+    "duration": 485.45406,
+    "count": 5180,
+    "measures": 268
+  },
+  {
+    "id": "b11-2",
+    "duration": 346.5,
+    "count": 2127,
+    "measures": 77
+  },
+  {
+    "id": "b11-3",
+    "duration": 199.63653000000005,
+    "count": 1921,
+    "measures": 123
+  },
+  {
+    "id": "b11-4",
+    "duration": 284.28582800000004,
+    "count": 3468,
+    "measures": 200
+  },
+  {
+    "id": "b12-1",
+    "duration": 273.7498905,
+    "count": 3308,
+    "measures": 220
+  },
+  {
+    "id": "b12-2",
+    "duration": 193.90889700000002,
+    "count": 1853,
+    "measures": 238
+  },
+  {
+    "id": "b12-3",
+    "duration": 384.230718,
+    "count": 1985,
+    "measures": 84
+  },
+  {
+    "id": "b12-4",
+    "duration": 177,
+    "count": 2337,
+    "measures": 178
+  },
+  {
+    "id": "b13-1",
+    "duration": 224.04999999999998,
+    "count": 2078,
+    "measures": 108
+  },
+  {
+    "id": "b13-2",
+    "duration": 119.25,
+    "count": 1423,
+    "measures": 212
+  },
+  {
+    "id": "b13-3",
+    "duration": 81.875,
+    "count": 789,
+    "measures": 26
+  },
+  {
+    "id": "b13-4",
+    "duration": 259.2469835,
+    "count": 3998,
+    "measures": 286
+  },
+  {
+    "id": "b15-1",
+    "duration": 467.25,
+    "count": 5397,
+    "measures": 623
+  },
+  {
+    "id": "b15-2",
+    "duration": 274,
+    "count": 2387,
+    "measures": 137
+  },
+  {
+    "id": "b15-3",
+    "duration": 171.81801,
+    "count": 1212,
+    "measures": 210
+  },
+  {
+    "id": "b15-4",
+    "duration": 304.83873,
+    "count": 2609,
+    "measures": 211
+  },
+  {
+    "id": "b16-1",
+    "duration": 396.36324,
+    "count": 4587,
+    "measures": 437
+  },
+  {
+    "id": "b16-2",
+    "duration": 534.166693375,
+    "count": 3965,
+    "measures": 119
+  },
+  {
+    "id": "b16-3",
+    "duration": 413.25,
+    "count": 4033,
+    "measures": 276
+  },
+  {
+    "id": "b18-1",
+    "duration": 511.5,
+    "count": 4134,
+    "measures": 341
+  },
+  {
+    "id": "b18-2",
+    "duration": 278.4,
+    "count": 3006,
+    "measures": 232
+  },
+  {
+    "id": "b18-3",
+    "duration": 173.5,
+    "count": 1440,
+    "measures": 119
+  },
+  {
+    "id": "b18-4",
+    "duration": 309.25,
+    "count": 3402,
+    "measures": 413
+  },
+  {
+    "id": "b21-2",
+    "duration": 126,
+    "count": 494,
+    "measures": 28
+  },
+  {
+    "id": "b21-3",
+    "duration": 673.090236,
+    "count": 8078,
+    "measures": 683
+  },
+  {
+    "id": "b22-1",
+    "duration": 235.9324,
+    "count": 2931,
+    "measures": 155
+  },
+  {
+    "id": "b22-2",
+    "duration": 380.72758999999996,
+    "count": 4586,
+    "measures": 349
+  },
+  {
+    "id": "b26-1",
+    "duration": 350.54513599999996,
+    "count": 3298,
+    "measures": 308
+  },
+  {
+    "id": "b26-2",
+    "duration": 93.333324,
+    "count": 865,
+    "measures": 42
+  },
+  {
+    "id": "b26-3",
+    "duration": 333.750267,
+    "count": 5256,
+    "measures": 267
+  },
+  {
+    "id": "b28-1",
+    "duration": 158.275746,
+    "count": 1269,
+    "measures": 102
+  },
+  {
+    "id": "b28-2",
+    "duration": 298.40625,
+    "count": 3241,
+    "measures": 200
+  },
+  {
+    "id": "b28-3",
+    "duration": 149.570722,
+    "count": 536,
+    "measures": 28
+  },
+  {
+    "id": "b28-4",
+    "duration": 376.13598749999994,
+    "count": 4757,
+    "measures": 414
+  },
+  {
+    "id": "b29-1",
+    "duration": 921.9573515000001,
+    "count": 7931,
+    "measures": 531
+  },
+  {
+    "id": "b29-2",
+    "duration": 123.52858,
+    "count": 1889,
+    "measures": 183
+  },
+  {
+    "id": "b29-3",
+    "duration": 731.7392279999999,
+    "count": 5150,
+    "measures": 187
+  },
+  {
+    "id": "b29-4",
+    "duration": 741.49485,
+    "count": 6422,
+    "measures": 404
+  },
+  {
+    "id": "b30-1",
+    "duration": 124.470219,
+    "count": 1481,
+    "measures": 100
+  },
+  {
+    "id": "b30-2",
+    "duration": 132.75,
+    "count": 1439,
+    "measures": 177
+  },
+  {
+    "id": "b30-3",
+    "duration": 581.7859470000002,
+    "count": 4955,
+    "measures": 252
+  },
+  {
+    "id": "b31-1",
+    "duration": 289.999884,
+    "count": 2702,
+    "measures": 116
+  },
+  {
+    "id": "b31-2",
+    "duration": 115,
+    "count": 1347,
+    "measures": 230
+  },
+  {
+    "id": "b31-3",
+    "duration": 494.18196,
+    "count": 3800,
+    "measures": 214
+  },
+  {
+    "id": "b32-2",
+    "duration": 766.5,
+    "count": 7094,
+    "measures": 242
+  },
+  {
+    "id": "804",
+    "duration": 187.705974,
+    "count": 1138,
+    "measures": 134
+  },
+  {
+    "id": "441",
+    "duration": 422.22256,
+    "count": 3020,
+    "measures": 190
+  }
+]
