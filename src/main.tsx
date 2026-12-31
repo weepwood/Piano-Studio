@@ -9,6 +9,7 @@ import {
   FileMusic,
   AudioLines,
   Music2,
+  ListMusic,
   Repeat,
   SkipBack,
   ChevronLeft,
@@ -46,6 +47,7 @@ import { portable } from './assets'
 import { SceneControls } from './ui/SceneControls'
 import { scenes, type Scene } from './ui/sky'
 import { Score } from './ui/Score'
+import { HarmonyLens } from './ui/HarmonyLens'
 import { Keyboard } from './ui/Keyboard'
 import { About, Library, Mixer, Modal, Practice, Settings } from './ui/Dialogs'
 import { Reader, type DocumentData } from './ui/Reader'
@@ -101,6 +103,7 @@ function App() {
   const [view, setView] = useState<'sheet' | 'roll'>(pref?.view === 'sheet' ? 'sheet' : 'roll'),
     [scene, changeScene] = useState<Scene>(pref && Object.hasOwn(scenes, pref.scene) ? pref.scene : 'polar'),
     [immersive, expand] = useState(false),
+    [harmony, setHarmony] = useState(false),
     [remember, save] = useState(!!pref),
     [follow, setFollow] = useState<boolean>(pref?.follow ?? true)
   const [hotkeys, enableKeys] = useState<boolean>(pref?.hotkeys ?? true),
@@ -647,6 +650,16 @@ function App() {
                 原谱
               </button>
             )}
+            <button
+              className="harmonyToggle"
+              title="和声透镜 · 按完整谱面分析当前小节"
+              aria-pressed={harmony}
+              disabled={!!song.readOnly}
+              onClick={() => setHarmony(!harmony)}
+            >
+              <ListMusic />
+              和声
+            </button>
             <div className="switch">
               <button
                 aria-pressed={!roll}
@@ -764,6 +777,7 @@ function App() {
                 <SceneControls scene={scene} change={changeScene} immersive={immersive} expand={expand} />
               )}
             </div>
+            {harmony && !song.readOnly && <HarmonyLens song={song} bar={bar} />}
             {song.readOnly ? <p className="readOnly">{song.warnings.join(' ')}</p> : roll ? null : notation}
           </div>
           <div className="transport">
