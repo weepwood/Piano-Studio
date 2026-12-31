@@ -174,7 +174,7 @@ async function run(engine, url) {
     await wait('.libraryList .pick')
     assert.equal(await page.locator('.pick').count(), editions.length)
     await click('经典名曲')
-    assert.equal(await page.locator('.pick').count(), 38)
+    assert.equal(await page.locator('.pick').count(), 51)
     await click('贝多芬奏鸣曲')
     assert.equal(await page.locator('.pick').count(), 102)
     await page.getByRole('combobox', { name: '选择奏鸣曲' }).click()

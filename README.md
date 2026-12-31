@@ -1,6 +1,6 @@
 # 弦间 · 网页钢琴
 
-[在线演奏](https://weepwood.github.io/Piano-Studio/) · [388 首曲谱及乐章](曲目清单.csv) · [原创乐谱下载](originals/) · [本地运行](#构建与运行) · [音源和版权说明](#音源谱本和第三方声明)
+[在线演奏](https://weepwood.github.io/Piano-Studio/) · [400 首曲谱及乐章](曲目清单.csv) · [原创乐谱下载](originals/) · [本地运行](#构建与运行) · [音源和版权说明](#音源谱本和第三方声明)
 
 **v1.9.0**　中文、免登录的网页钢琴。内置曲库、钢琴音源和谱本均随包提供。自动演奏使用实时调度的独立钢琴单音，可随时变速、分手和跟弹。单文件版直接用浏览器打开即可。
 
@@ -124,9 +124,32 @@
 
 ## 曲谱与导入
 
-内置 388 个可演奏条目，按作品、乐章或练习曲计数，合计约 19 小时 17 分。共 12 首原创，其中两辑 11 首、钢琴手记 1 首。1.4 版相比 1.3 新增 36 份钢琴编配。按主分类统计，华语古调或传唱曲 14 首、流行及传统歌曲 11 首、动画关联曲 7 首、短视频配乐选曲 4 首。部分曲目取早期旋律或选段。历史版的旋律、和声、段落可能与常听版本不同。查看 [新增曲目](新增曲目.csv)、[完整目录](曲目清单.csv)、[逐项核对范围及修订](谱面核对.csv) 与 [版本台账](src/library/editions.json)。另有 50 条外部古典索引，部分与内置曲目重合。
+内置 400 个可演奏条目，按作品、乐章或练习曲计数，合计约 20 小时 8 分。共 12 首原创，其中两辑 11 首、钢琴手记 1 首。1.4 版相比 1.3 新增 36 份钢琴编配。按主分类统计，华语古调或传唱曲 14 首、流行及传统歌曲 11 首、动画关联曲 7 首、短视频配乐选曲 4 首。部分曲目取早期旋律或选段。历史版的旋律、和声、段落可能与常听版本不同。查看 [新增曲目](新增曲目.csv)、[完整目录](曲目清单.csv)、[逐项核对范围及修订](谱面核对.csv) 与 [版本台账](src/library/editions.json)。另有 50 条外部古典索引，部分与内置曲目重合。
 
 「找谱」提供华语经典、流行钢琴、网络热门、动漫音乐各 100 条[曲名索引](找谱索引.csv)。22 条通向具体曲集，其余通向出版目录或书店检索。书目可能更新或绝版，外部入口不保证能获得谱本。索引不含音符或音频，单独计数。
+
+### 经典名曲 · Mutopia 新增 12 首
+
+打开「曲谱库 → 经典名曲」，搜索中文名、原文标题或作品号。试搜「肖邦 夜曲」「门德尔松 Op.19」「四季 一月」或「格诺西恩」。选曲后点「原谱」看 A4 版，点「帮助与来源」看该版的转录者、来源和许可。全库现有 400 个版本、42,482 个演奏小节、590,893 次起音。
+
+| 作曲家 | 本批新增谱本与 Mutopia 来源 | 数字谱许可 |
+| --- | --- | --- |
+| 肖邦 | [降E大调夜曲 · Op. 9, No. 2](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1590) | CC BY-SA 3.0 |
+| 肖邦 | [雨滴前奏曲 · Op. 28, No. 15](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=471) | Public Domain |
+| 肖邦 | [升F小调玛祖卡 · Op. 6, No. 1](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1687) | CC BY 3.0 |
+| 肖邦 | [G小调第一叙事曲 · Op. 23](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1959) | CC BY-SA 4.0 |
+| 李斯特 | [降D大调安慰曲 · S.172 No. 3](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1647) | CC BY 3.0 |
+| 德彪西 | [第二阿拉伯风格曲 · L.66 No. 2](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1994) | CC BY-SA 4.0 |
+| 萨蒂 | [吉姆诺佩蒂第二号 · Gymnopédie No. 2](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=38) | Public Domain |
+| 萨蒂 | [吉姆诺佩蒂第三号 · Gymnopédie No. 3](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=39) | Public Domain |
+| 萨蒂 | [格诺西恩第一号 · Gnossienne No. 1](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=2035) | CC BY-SA 4.0 |
+| 门德尔松 | [无词歌 · 威尼斯船歌 · Op. 19, No. 6](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1679) | CC BY 3.0 |
+| 柴可夫斯基 | [四季 · 一月炉边 · Op. 37a, No. 1](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1171) | Public Domain |
+| 阿尔贝尼斯 | [海滨的呢喃 · Op. 71, No. 6](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=898) | Public Domain |
+
+本批提供 16 组原件，其中《古老的法国歌曲》（2080）、《在山魔王的宫殿里》（1888）、《陌生的国度和人们》（354）、《音乐瞬间 · 第 3 首》（1023）与已有 MIDI 和 PDF 逐字节相同，沿用原条目。也可用「古法兰西歌曲」「童年情景·异国与异国人」「F小调音乐瞬间」查找。
+
+演奏保留所附 MIDI 的速度、反复和装饰音。肖邦 Op. 6 第 1 首为升 F 小调，数字演奏的速度比印刷谱标示慢。《格诺西恩第一号》的原谱没有常规小节线，播放器按 MIDI 的 4/4 拍分段，演奏小节数仅供定位。手别按谱表音轨划分，跨手处请对照原谱。
 
 ### 保存自己的曲谱
 
@@ -227,5 +250,5 @@ npm run test:moonlight
 - 1.3 版的 30 首编配也保留原有谱页。《送别》采用 [1868 年奥德韦原歌](https://levysheetmusic.mse.jhu.edu/collection/100/068)的歌唱旋律，略去钢琴前奏和尾奏。《茉莉花》及八首中国小调据 [1804 年 Barrow 版](https://www.gutenberg.org/files/28729/28729-h/28729-h.htm#Page_316)。另三首中国民歌据 [1884 年 van Aalst 版](https://commons.wikimedia.org/wiki/File:Chinese_music_(IA_cu31924067290001).pdf)。十六首传唱曲调据 [1923 年歌集](https://openlibrary.org/books/OL14790649M/The_Golden_book_of_favorite_songs)。《卡农》据[柏林馆藏十九世纪抄本](https://imslp.org/wiki/Canon_and_Gigue_in_D_major,_P.37_(Pachelbel,_Johann)#IMSLP346264)开头缩编。使用 Python 3.13 和 mido 1.3.3 时，可在项目根目录执行 `python3 scripts/transcriptions/airs/render.py`，重新生成 30 份 MIDI 并逐字节比较。网页构建不依赖 Python。
 - 巴赫 BWV 846 前奏曲按 [Kroll 1866 年版 #02206](https://imslp.org/wiki/Prelude_and_Fugue_in_C_major,_BWV_846_(Bach,_Johann_Sebastian)#IMSLP02206) 第 3–4 页录入。莫扎特《土耳其进行曲》按 [1878 年版 #56321](https://imslp.org/wiki/Piano_Sonata_No.11_in_A_major,_K.331/300i_(Mozart,_Wolfgang_Amadeus)#IMSLP56321) 印刷页 126–129 录入。本版修订了若干和声、临时记号与节奏。
 - 《月光》三个乐章与另外 73 个贝多芬乐章取自 Paul Dukas 编订的 Durand 1915 年版，谱版号 D.&F. 9327/9328。使用 [Craig Stuart Sapp 整理的扫描页与 Humdrum 转录](https://github.com/craigsapp/beethoven-piano-sonatas)，按谱表提取音高和节奏，另做反复、力度、速度、踏板与装饰音处理。第 30 号前两乐章从合刊截取，交界页保留在两个文件中。转录复验见 [说明](scripts/transcriptions/durand/README.md)。旧版 moon.py 仅供比较，输出为独立的历史文件。日常构建直接使用包内 MIDI，无需 Python。
-- 其他 232 个条目来自 [Mutopia](https://www.mutopiaproject.org/legal.html) 标记为 Public Domain 的历史版转录，包括另 26 个贝多芬奏鸣曲乐章。不同乐章可能使用不同历史版本。底本、来源和转录标识逐项记录在版本台账中。公开发行前应按目标地区复核各版及使用条件。
+- 来自 [Mutopia](https://www.mutopiaproject.org/legal.html) 的 244 个条目中，237 个标记为 Public Domain，另有 3 个采用 [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)、1 个采用 [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)、3 个采用 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)。作品与数字转录的权利分开记录。本批新增 MIDI 和 PDF 均保持原样，版本年份取自 Mutopia 转录标识。逐项署名和链接见[曲目清单](曲目清单.csv)与发布包 NOTICE.txt。再分发请保留署名、出处、许可及修改说明，改编采用相同方式共享条款的材料时遵守对应许可。
 - 构建时从本地依赖生成 [NOTICE.txt](https://weepwood.github.io/Piano-Studio/NOTICE.txt)，网页内点「帮助与来源 → 第三方许可」也可查看。分发时保留声明、授权文本和出处。
