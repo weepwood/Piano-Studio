@@ -66,6 +66,30 @@ for (const engine of [chromium, webkit]) {
     await page.goto(url)
     await page.waitForSelector('.rain')
     assert.equal(await page.locator('select').count(), 0)
+    const lens = page.locator('aside[aria-label="和声透镜"]')
+    assert.equal(await lens.count(), 0)
+    await click('和声')
+    assert.match(await lens.textContent(), /第 1 小节.*C 大调.*主功能/)
+    await fit(1280, 720)
+    assert.ok(
+      await lens.evaluate(
+        (el) =>
+          el.getBoundingClientRect().bottom <=
+          document.querySelector('.rain').getBoundingClientRect().top + 1,
+      ),
+    )
+    await click('练习谱')
+    await click('下一小节')
+    assert.equal(await lens.locator('strong').textContent(), 'Dm7/C')
+    await click('瀑布流')
+    await click('自动演奏')
+    await lens.locator('strong').filter({ hasText: 'G7/B' }).waitFor({ timeout: 12000 })
+    await click('暂停')
+    assert.equal(await lens.locator('strong').textContent(), 'G7/B')
+    await click('和声')
+    assert.equal(await lens.count(), 0)
+    await click('回到开头')
+    await fit(1440, 900)
     await click('曲谱库')
     await pick('按风格筛选').click()
     await closeMenu()

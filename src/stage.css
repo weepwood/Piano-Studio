@@ -627,3 +627,117 @@ dialog .songItem:not(.selected) .quickPlay {
   border-radius: 7px;
   cursor: pointer;
 }
+
+/* Keep the analysis in the score header, outside the waterfall and key hit areas. */
+.views .harmonyToggle[aria-pressed='true'],
+.views .harmonyToggle[aria-pressed='true']:hover {
+  background: #ffda9917;
+  color: var(--amber);
+  box-shadow: inset 0 0 0 1px #ffda9955;
+}
+.harmonyLens {
+  --lens-accent: #106452;
+  --lens-label: #596962;
+  --lens-divider: #1a523321;
+  display: grid;
+  grid-template-columns: 145px 145px minmax(175px, 0.55fr) 1.5fr;
+  gap: 16px;
+  align-items: center;
+  padding: 9px 20px;
+  color: #173e34;
+  background: #e8efe6;
+  font-size: 13px;
+  line-height: 1.7;
+  font-variant-numeric: tabular-nums;
+}
+.app:not(.rolling) .harmonyLens {
+  margin-top: 10px;
+}
+.rolling .harmonyLens {
+  --lens-accent: var(--amber);
+  --lens-label: #b6c6da;
+  --lens-divider: var(--rim);
+  color: var(--chrome);
+  background: linear-gradient(100deg, #233449, #142235);
+  border-bottom: 1px solid var(--rim);
+}
+.harmonyLens span {
+  color: var(--lens-label);
+}
+.lensChord,
+.lensPitches,
+.lensTones {
+  display: grid;
+  border-right: 1px solid var(--lens-divider);
+}
+.lensChord strong {
+  font: 700 22px/1.15 var(--num);
+  color: var(--lens-accent);
+}
+.lensPitches {
+  gap: 2px;
+}
+.lensPitches span {
+  display: flex;
+  justify-content: space-between;
+  padding-right: 16px;
+}
+.lensPitches b,
+.lensTones b {
+  font: 600 14px/1.6 var(--num);
+}
+.lensDetail > div {
+  display: flex;
+  gap: 0 16px;
+  flex-wrap: wrap;
+}
+.lensDetail b {
+  color: var(--lens-accent);
+}
+.lensDetail p {
+  font-size: 14px;
+}
+@media (max-width: 1050px) {
+  .harmonyLens {
+    grid-template-columns: 125px 120px minmax(145px, 0.65fr) 1.55fr;
+    gap: 10px;
+    padding-inline: 12px;
+  }
+  .lensPitches span {
+    padding-right: 10px;
+  }
+}
+@media (max-width: 850px) {
+  .harmonyLens {
+    grid-template-columns: 1fr 1fr 1.4fr;
+    gap: 5px 10px;
+  }
+  .lensTones {
+    border: none;
+  }
+  .lensDetail {
+    grid-column: 1 / -1;
+  }
+}
+@media (max-width: 530px) {
+  .views > button svg,
+  .views .switch svg {
+    display: none;
+  }
+  .views button {
+    padding-inline: 6px;
+  }
+  .harmonyLens {
+    grid-template-columns: 1fr 1fr;
+    font-size: 12px;
+  }
+  .lensTones {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    grid-column: 1 / -1;
+  }
+  .lensPitches {
+    border: none;
+  }
+}
