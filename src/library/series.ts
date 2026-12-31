@@ -105,8 +105,37 @@ export const popular = (e: Edition) =>
     '295',
     '926',
   ].includes(e.id)
+// Keep the same normalization for built-in, local and external search.
+export const normalizeSearch = (s: string) =>
+  s
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f\s.,·]/g, '')
+
+export function matchesEdition(e: Edition, terms: string[]) {
+  const text = normalizeSearch(
+    [e.title, e.composer, e.name, e.writer, e.opus, e.style, keywords(e)].join(' '),
+  )
+  return terms.every((term) => text.includes(term))
+}
+
 export function keywords(e: Edition) {
   const alt: Record<string, string> = {
+    '1590': '降E大调夜曲 第二夜曲 Nocturne in E-flat major',
+    '471': '降D大调前奏曲 Raindrop',
+    '1687': '升F小调玛祖卡 Mazurka',
+    '1959': '第一号叙事曲 Ballade No. 1',
+    '1647': '安慰曲 第三首 安慰曲第3首 Consolation',
+    '1994': '阿拉伯风格曲第二首 Arabesque No. 2',
+    '38': '第二号吉姆诺佩蒂 裸体舞曲第二号',
+    '39': '第三号吉姆诺佩蒂 裸体舞曲第三号',
+    '2035': '第一首玄秘曲 诺西安舞曲第一号',
+    '1679': '威尼斯船歌 作品19之6',
+    '1171': '柴科夫斯基 炉边 一月壁炉旁',
+    '2080': '柴科夫斯基 古法兰西歌曲 古老的法兰西歌曲',
+    '354': '童年情景 异国与异国人 异国和异国的人们',
+    '1023': 'F小调音乐瞬间 音乐瞬间第三首',
+    '898': '海湾的传说 旅行回忆',
     'sixth-raindrop': '钢琴手记 雨滴 开窗 叙事 故事 第四版',
     halfbeat: '甜歌 华语流行 轻快',
     headwind: '动漫音乐 动画 冒险 热血',
@@ -126,6 +155,7 @@ export function keywords(e: Edition) {
   }
   return [
     classical(e),
+    e.source.includes('mutopiaproject.org') ? 'Mutopia ' + e.id : '',
     originalTune(e) ? '原创 流行曲 原创钢琴曲' : '',
     sectionsFor(e.id)?.some((s) => s.name.startsWith('副歌')) ? '副歌' : '',
     alt[e.id],

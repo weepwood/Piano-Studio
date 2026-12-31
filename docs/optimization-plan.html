@@ -141,7 +141,7 @@ pre{
 <tr><td>scripts/sw.template.js 已改为先保存候选缓存，校验成功后切换</td><td>首存、重复保存、第二批失败、失败后重试和跨版激活均有自动化测试。</td></tr>
 </table>
 <h2><span class="eyebrow">03</span> 保留的基线与证据边界</h2>
-<p>当前曲库 388 个版本，包含 12 首原创，共 41,323 个演奏小节、574,327 次起音。清单为 388 行 × 19 列，保留原有 387 行顺序。独立版随构建提供。</p>
+<p>当前曲库 400 个版本，包含 12 首原创，共 42,482 个演奏小节、590,893 次起音。清单为 400 行 × 19 列，保留原有 388 行顺序。独立版随构建提供。</p>
 <p>旧版重复保存失败时会删除完整缓存。模拟 12 项资源时，第二批失败后可用条目从 12 降为 0。修复后原有条目保持完整。真实 Chrome 的声音、存储配额与断网刷新仍需实机复核。</p>
 <h2><span class="eyebrow">04</span> 桌面 Chrome 声音标准</h2>
 <p>所有者采纳首轮建议。内放或有线热键 P95 ≤ 50 ms 作为试验线，蓝牙单列。建议先听 BWV 846 的开头，再听《第六滴雨》第 49–64 小节（约 2:04.5–2:41.4），覆盖蓄势、呼吸、原段和高潮后的退场。优先检查漏音、挂音，再比较延迟与音色变化。</p>
@@ -186,7 +186,7 @@ pre{
 <h3>A 学习透镜</h3>
 <table class="roadmap">
 <tr><th>功能与优先级</th><th>用户价值</th><th>实现要点</th><th>验收方式</th></tr>
-<tr><td>P0 和声透镜 · 已完成</td><td>把 388 首曲目变成随听随看的乐理材料</td><td>按演奏小节汇集双手音符，以时长、低音、和弦模板判断根音和转位。结合邻近小节与调号，有把握才标级数和功能</td><td>开窗第 55–62 小节依次显示 Dadd9、A/C#、Bm7、F#m7/A、Gmaj7、D/F#、Em9、A7。暂停、定位、换曲与关闭时面板同步</td></tr>
+<tr><td>P0 和声透镜 · 已完成</td><td>把 400 首曲目变成随听随看的乐理材料</td><td>按演奏小节汇集双手音符，以时长、低音、和弦模板判断根音和转位。结合邻近小节与调号，有把握才标级数和功能</td><td>开窗第 55–62 小节依次显示 Dadd9、A/C#、Bm7、F#m7/A、Gmaj7、D/F#、Em9、A7。暂停、定位、换曲与关闭时面板同步</td></tr>
 <tr><td>P1 小节讲解</td><td>点一下就能讲清这里为何有变化</td><td>给小节标出动机、和声、手法和一个听觉问题。先写原创曲讲解，引用对应小节并可循环对听</td><td>点第 55 和 60 小节，分别听加九与转位。点第 45–46 小节能分手听到动机交接。无批注时只显示可验证的音符信息</td></tr>
 <tr><td>P2 作曲家与风格地图</td><td>从喜欢的写法找到下一首值得听的曲子</td><td>按作曲家、时期、手法关联曲库条目，保留选段与出处，允许跨曲跳转</td><td>从巴赫的分解和弦跳到另一位作曲家的同类片段，返回仍停在出发小节</td></tr>
 </table>
@@ -217,9 +217,10 @@ pre{
 <table class="roadmap">
 <tr><th>功能与优先级</th><th>用户价值</th><th>实现要点</th><th>验收方式</th></tr>
 <tr><td>P0 桌面 Chrome 延迟测量与校准</td><td>分清设备延迟与自己抢拍，给评分和叠录可信基准</td><td>按第 04 节区分冷启动、热键与蓝牙，记录设备、误差和可清除的本机补偿值</td><td>同机冷开 5 次、热键 30 次，内放或有线按 P95 ≤ 50 ms 试验线报告。核对校准前后偏移，缺测项明确留空</td></tr>
-<tr><td>P0 曲库数据与发布自动检查</td><td>演示前发现缺谱、错链或旧缓存</td><td>在现有 catalog 与构建测试上串联第 09 节的清单比对、入口和离线资源检查，输出曲目与文件路径</td><td>388 行 × 19 列逐项一致。在临时副本模拟少一个 PDF 或错一列时检查失败，恢复后通过。实机断网和上线复核另记</td></tr>
+<tr><td>P0 曲库数据与发布自动检查</td><td>演示前发现缺谱、错链或旧缓存</td><td>在现有 catalog 与构建测试上串联第 09 节的清单比对、入口和离线资源检查，输出曲目与文件路径</td><td>400 行 × 19 列逐项一致。在临时副本模拟少一个 PDF 或错一列时检查失败，恢复后通过。实机断网和上线复核另记</td></tr>
 </table>
 <h3>F 内容生长</h3>
+<p>本批已完成 Mutopia 经典名曲入库。16 组 MIDI 与 A4 PDF 中新增 12 首，另 4 组与现有原件完全相同，保留 ID 2080、1888、354、1023。新增 1,159 个演奏小节、16,566 次起音，约 51 分钟。新增谱本中 5 份为 Public Domain，3 份为 CC BY 3.0，1 份为 CC BY-SA 3.0，3 份为 CC BY-SA 4.0。可在「经典名曲」搜索曲名，在「帮助与来源」查看署名与许可。《钢琴手记》续作和每日一曲仍待开发。</p>
 <table class="roadmap">
 <tr><th>功能与优先级</th><th>用户价值</th><th>实现要点</th><th>验收方式</th></tr>
 <tr><td>P2 《钢琴手记》续作新曲入库</td><td>每首新曲示范一个可模仿的写法</td><td>下一首可用「同一旋律，三种低音」做对照，沿用分手 MIDI、双手 PDF、段落定位与小节讲解</td><td>曲库可搜可播，三段能直接跳转，左右手、翻页、清单和离线资源一致</td></tr>
@@ -253,7 +254,7 @@ ed=read(&quot;editions&quot;)
 st={x[&quot;id&quot;]:x for x in read(&quot;stats&quot;)}
 with open(&quot;曲目清单.csv&quot;,encoding=&quot;utf-8-sig&quot;,newline=&quot;&quot;) as f:
     rows=list(csv.reader(f))[1:]
-assert len(rows)==len(ed)==len(st)==len(set(e[&quot;id&quot;] for e in ed))==388
+assert len(rows)==len(ed)==len(st)==len(set(e[&quot;id&quot;] for e in ed))==400
 for i,(e,row) in enumerate(zip(ed,rows),1):
     k=e[&quot;id&quot;]
     x=st[k]
@@ -264,7 +265,7 @@ for i,(e,row) in enumerate(zip(ed,rows),1):
             e[&quot;transcription&quot;],e[&quot;rights&quot;],e[&quot;source&quot;],e[&quot;name&quot;],path+&quot;.pdf&quot;,e[&quot;pdfHash&quot;],
             &quot;src/music/prelude.ts&quot; if k==&quot;846&quot; else path+&quot;.mid&quot;,e.get(&quot;midHash&quot;,&quot;&quot;)]
     assert row==list(map(str,fields)),(i,k)
-print(&quot;PASS 388 x 19&quot;)
+print(&quot;PASS 400 x 19&quot;)
 CHECK
 git status --short --untracked-files=all
 npm run preview -- --port 4173 --strictPort</code></pre>

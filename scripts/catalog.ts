@@ -20,6 +20,11 @@ assert.equal(
 )
 assert.equal(Object.keys(attacks).length, 30)
 for (const [file, hash] of Object.entries(attacks)) verify('attacks/' + file, hash)
+const licenses = new Map([
+  ['CC BY 3.0', 'https://creativecommons.org/licenses/by/3.0/'],
+  ['CC BY-SA 3.0', 'https://creativecommons.org/licenses/by-sa/3.0/'],
+  ['CC BY-SA 4.0', 'https://creativecommons.org/licenses/by-sa/4.0/'],
+])
 const ids = new Set()
 const stats = editions.map((e) => {
   const sections = originals[e.id as keyof typeof originals]
@@ -27,6 +32,18 @@ const stats = editions.map((e) => {
     assert.equal(e.rights, 'Original')
     assert.equal(e.source, '')
     assert.equal(e.composer, '弦间原创')
+  } else if (e.edition.startsWith('Mutopia Project · LilyPond A4 数字谱')) {
+    // This date identifies the digital typesetting, not a historical print.
+    assert.match(e.id, /^\d+$/)
+    assert.equal(e.source, 'https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=' + e.id)
+    assert.match(e.transcription, /^Mutopia-\d{4}\/\d{2}\/\d{2}-\d+ · .+ · /)
+    assert(e.transcription.split(' · ')[0].endsWith('-' + e.id))
+    assert(e.transcription.endsWith(' · ' + e.rights))
+    if (e.rights !== 'Public Domain') {
+      assert(licenses.has(e.rights), e.id)
+      assert.equal(e.reference, licenses.get(e.rights))
+      assert.match(e.transcription, / · © \d{4} .+ · CC BY/)
+    }
   } else {
     assert.equal(e.rights, 'Public Domain')
     assert(/\b1(8\d\d|9[012]\d)|19th [Cc]entury/.test(e.edition), e.id)

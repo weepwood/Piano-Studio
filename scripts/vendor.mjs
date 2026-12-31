@@ -48,7 +48,9 @@ Changes: a selection of samples was trimmed, faded and transcoded to MP3. Short 
 
 Original piano suites — 沿途有光 and 晴雨之间, eleven original compositions created with AI for this studio, including piano notation and performance data. See entries marked Original.
 
-Historical scores — Public Domain
+Historical scores and digital editions — see the rights of each entry below.
+Mutopia Project: original MIDI and A4 PDF files in the new collection are redistributed unchanged. The listed CC BY and CC BY-SA terms apply to the individual digital editions. Retain the typesetter credits, copyright notices, source links and license links. Adaptations of ShareAlike material must follow the applicable license.
+
 BWV 846, Prelude: entered from Kroll 1866, with playback dynamics and tempo. Mozart K.331 III entered from the 1878 Breitkopf edition with performance adjustments.
 76 Beethoven movements: Paul Dukas, Durand 1915, plates 9327/9328. Printed facsimiles and pitch data transcribed by Craig Stuart Sapp via https://github.com/craigsapp/beethoven-piano-sonatas . New performance data with adjusted repeats, dynamics, tempi and articulation.
 Mozart K.331 I and Clementi Op.36 no.1 combine successive parts, Joplin Magnetic Rag has an adjusted tempo. Other classical digital transcriptions via The Mutopia Project.

@@ -10,7 +10,7 @@ import { keywords, originalTune, pageFor, sectionsFor } from '../src/library/ser
 test('曲谱库收录第十二首原创，第四版七个段落与翻页起点一致', async () => {
   const id = 'sixth-raindrop'
   const originals = library.filter(originalTune)
-  assert.equal(library.length, 388)
+  assert.equal(library.length, 400)
   assert.equal(originals.length, 12)
   const entry = originals.find((e) => e.title === '第六滴雨')
   assert.ok(entry)

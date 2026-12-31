@@ -7,7 +7,8 @@ import type { LocalEntry } from '../library/local'
 import { catalogue } from '../library/catalogues'
 import {
   beethoven,
-  keywords,
+  matchesEdition,
+  normalizeSearch as norm,
   animeFor,
   popular,
   originalTune,
@@ -65,11 +66,6 @@ export function Modal({
     </dialog>
   )
 }
-const norm = (s: string) =>
-  s
-    .toLowerCase()
-    .normalize('NFD')
-    .replace(/[\u0300-\u036f\s.,·]/g, '')
 export const levels = ['全部难度', '入门', '进阶', '挑战']
 type LibraryProps = {
   current: Song
@@ -86,7 +82,7 @@ type LibraryProps = {
   onExport: (e?: LocalEntry) => Promise<void>
 }
 const featured = new Set(
-  'b14-2 b14-3 b21-1 b23-1 b23-2 b17-3 k331-1 613 422 794 246 757 804 846 931 moon turkish 1693 926 75 504 1778 468 295 263 23 1777 1193 1741 937 610 203 1510 743 354 1023 1888 1379'.split(
+  'b14-2 b14-3 b21-1 b23-1 b23-2 b17-3 k331-1 613 422 794 246 757 804 846 931 moon turkish 1693 926 75 504 1778 468 295 263 23 1777 1193 1741 937 610 203 1510 743 354 1023 1888 1379 1590 471 1687 1959 1647 1994 38 39 2035 1679 1171 898 2080'.split(
     ' ',
   ),
 )
@@ -141,7 +137,7 @@ export function Library(props: LibraryProps) {
   const selection = list === 2 ? (cycle ? beethoven[Number(cycle) - 1] : beethoven.flat()) : library
   const hits = selection.filter(
     (e) =>
-      match([e.title, e.composer, e.name, e.writer, e.opus, e.style, keywords(e)].join(' ')) &&
+      matchesEdition(e, terms) &&
       (!style || e.style === style) &&
       (!composer || e.composer === composer) &&
       collections[list][1](e) &&
@@ -913,10 +909,15 @@ export function About({ song }: { song: Song }) {
             ) : (
               <>
                 {' '}
-                底本为 {item.edition}。{item.transcription}
+                版本为 {item.edition}。{item.transcription}　
                 <a href={item.source} target="_blank" rel="noreferrer">
-                  查看公版来源
+                  查看谱本来源
                 </a>
+                {item.rights.startsWith('CC BY') && (
+                  <a href={item.reference} target="_blank" rel="noreferrer">
+                    　{item.rights} 许可
+                  </a>
+                )}
               </>
             )}
           </p>
@@ -955,7 +956,7 @@ export function About({ song }: { song: Song }) {
         China》、1884 年《中国音乐》、1868 年奥德韦原歌、1923 年歌集与 19 世纪卡农抄本。另据 1920
         年《曲调工尺大观》及 1824 至 1925
         年的民歌集和古典乐谱编配，保留扫描谱页供对照。工尺谱的节拍、伴奏与反复经过整理，动漫关联曲采用历史曲调。其余内置曲目选用
-        Mutopia 标明公版的历史版数字转录。外部目录仅提供检索和来源链接。难度按练习特点估计。
+        Mutopia 标明为公有领域或采用 CC BY、CC BY-SA 许可的数字转录。各版本的署名和许可见当前曲目来源及第三方许可。外部目录仅提供检索和来源链接。难度按练习特点估计。
       </p>
       <button
         className="outline"

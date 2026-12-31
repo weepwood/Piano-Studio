@@ -2326,5 +2326,77 @@
     "duration": 184.46907299999998,
     "count": 650,
     "measures": 72
+  },
+  {
+    "id": "1590",
+    "duration": 202.272525,
+    "count": 1242,
+    "measures": 38
+  },
+  {
+    "id": "471",
+    "duration": 267,
+    "count": 1518,
+    "measures": 89
+  },
+  {
+    "id": "1687",
+    "duration": 220,
+    "count": 889,
+    "measures": 74
+  },
+  {
+    "id": "1959",
+    "duration": 694.795171,
+    "count": 5013,
+    "measures": 264
+  },
+  {
+    "id": "1647",
+    "duration": 243,
+    "count": 1029,
+    "measures": 61
+  },
+  {
+    "id": "1994",
+    "duration": 218.25,
+    "count": 1803,
+    "measures": 110
+  },
+  {
+    "id": "38",
+    "duration": 195,
+    "count": 371,
+    "measures": 65
+  },
+  {
+    "id": "39",
+    "duration": 180,
+    "count": 326,
+    "measures": 60
+  },
+  {
+    "id": "2035",
+    "duration": 196.725,
+    "count": 832,
+    "measures": 82
+  },
+  {
+    "id": "1679",
+    "duration": 138,
+    "count": 589,
+    "measures": 46
+  },
+  {
+    "id": "1171",
+    "duration": 257.499897,
+    "count": 1526,
+    "measures": 103
+  },
+  {
+    "id": "898",
+    "duration": 261.9921875,
+    "count": 1428,
+    "measures": 167
   }
 ]
