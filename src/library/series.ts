@@ -108,6 +108,7 @@ export const popular = (e: Edition) =>
 // Keep the same normalization for built-in, local and external search.
 export const normalizeSearch = (s: string) =>
   s
+    .replace(/柴科夫斯基/g, '柴可夫斯基')
     .toLowerCase()
     .normalize('NFD')
     .replace(/[\u0300-\u036f\s.,·]/g, '')
@@ -155,6 +156,8 @@ export function keywords(e: Edition) {
   }
   return [
     classical(e),
+    // Some source catalogues abbreviate Opus and number as “O 15 N 7”.
+    e.opus.startsWith('O ') ? e.opus.replace(/^O /, 'Op. ').replace(/ N (\d+)/, ' No. $1') : '',
     e.source.includes('mutopiaproject.org') ? 'Mutopia ' + e.id : '',
     originalTune(e) ? '原创 流行曲 原创钢琴曲' : '',
     sectionsFor(e.id)?.some((s) => s.name.startsWith('副歌')) ? '副歌' : '',

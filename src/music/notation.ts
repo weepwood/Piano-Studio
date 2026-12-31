@@ -1,4 +1,4 @@
-import type { Note } from './model'
+import { lower, type Bar, type Note, type Song } from './model'
 // Staff rows are diatonic: C4 = 28. Each step represents half a line gap.
 const names = 'CDEFGAB'
 const natural = [0, 2, 4, 5, 7, 9, 11]
@@ -39,4 +39,30 @@ export function placement(n: Pick<Note, 'pitch' | 'hand' | 'spelling'>, fifths =
     }
   }
   return { upper, row, acc, steps: (upper ? 34 : 22) - row }
+}
+
+// The practice staff has one signature at its left edge. Split a row at
+// a change of meter or key so the symbols apply to every visible bar.
+export function staffWindow(bars: readonly Bar[], measure: number, width: number) {
+  const capacity = width < 560 ? 1 : width < 850 ? 2 : 3
+  const base = measure - (measure % capacity)
+  const current = bars[measure]
+  const same = (bar: Bar) =>
+    bar.top === current.top && bar.bottom === current.bottom && (bar.fifths ?? 0) === (current.fifths ?? 0)
+  let start = measure
+  let end = measure + 1
+  while (start > base && same(bars[start - 1])) start--
+  while (end < Math.min(base + capacity, bars.length) && same(bars[end])) end++
+  return { start, end }
+}
+
+// A silent staff can still contain a key held since the preceding measure.
+// Ignore short legato overlaps and pedal-only resonance.
+export function staffContinues(song: Song, bar: Bar, upper: boolean) {
+  for (let i = lower(song.notes, bar.start, (n) => n.at) - 1; i >= 0; i--) {
+    const n = song.notes[i]
+    if (n.at < bar.start - song.tail) break
+    if (n.off > bar.start + 0.035 && placement(n).upper === upper) return true
+  }
+  return false
 }

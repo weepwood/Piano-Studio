@@ -2,7 +2,7 @@ import { useLayoutEffect, useMemo, useRef, useState, Fragment } from 'react'
 import { barAt, lower, type Note, type Song } from '../music/model'
 import { ChevronLeft, ChevronRight } from 'lucide-react'
 import '@vexflow-fonts/bravura/index.css'
-import { keyAlteration, placement, signatureRows } from '../music/notation'
+import { keyAlteration, placement, signatureRows, staffContinues, staffWindow } from '../music/notation'
 const step = 11
 function bracketRows(s: Song, index: number) {
   const i = lower(s.notes, index, (n) => n.bar),
@@ -23,13 +23,11 @@ const meter = (num: number) =>
     .split('')
     .map((n) => String.fromCharCode(0xe080 + Number(n)))
     .join('')
-function layout(s: Song, measure: number, width: number) {
-  const capacity = width < 560 ? 1 : width < 850 ? 2 : 3
-  const start = measure - (measure % capacity),
-    bs = s.bars.slice(start, start + capacity)
+function layout(s: Song, start: number, end: number, width: number) {
+  const bs = s.bars.slice(start, end)
   const items = bs.map((b, i) => ({ groups: bracketRows(s, start + i), b, index: start + i }))
   const sections = items.reduce((v, g) => v + Math.max(g.groups.length, 4), 0)
-  const fifths = bs.every((b) => b.fifths === bs[0].fifths) ? (bs[0].fifths ?? 0) : 0
+  const fifths = bs[0].fifths ?? 0
   const signSpace = Math.abs(fifths) * 11
   const maxW = Math.max(405, width, 110 + signSpace + sections * (width < 550 ? 19 : 22))
   let left = 100 + signSpace,
@@ -90,10 +88,9 @@ export function Score({
     observer.observe(box.current!)
     return () => observer.disconnect()
   }, [])
-  const measure = barAt(song, time),
-    cap = width < 560 ? 1 : width < 850 ? 2 : 3
-  const row = Math.floor(measure / cap)
-  const view = useMemo(() => layout(song, row * cap, width), [song, row, cap, width])
+  const measure = barAt(song, time)
+  const { start, end } = staffWindow(song.bars, measure, width)
+  const view = useMemo(() => layout(song, start, end, width), [song, start, end, width])
   const { w, height, top, bot, bars, fifths, signSpace } = view,
     now = bars[measure - view.start]
   const cols = bars.flatMap((b) => b.notes)
@@ -187,6 +184,18 @@ export function Score({
                 const group = notes
                   .map((g) => ({ ...g, dots: g.dots.filter((n) => n.upper === upper) }))
                   .filter((g) => g.dots.length)
+                if (!group.length && staffContinues(song, b, upper))
+                  return (
+                    <text
+                      key={center}
+                      x={first + span / 2}
+                      y={center - 26}
+                      textAnchor="middle"
+                      style={{ font: '12px sans-serif' }}
+                    >
+                      上小节延音
+                    </text>
+                  )
                 if (!group.length)
                   return (
                     <text key={center} x={first + span / 2 - 6} y={center - 11}>
