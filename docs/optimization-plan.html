@@ -1,0 +1,217 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>弦间 · 个人演示与创作</title><style>
+*{box-sizing:border-box}
+:root{
+  --ink:#173343;--sea:#18615b;--sun:#ffd598;
+  --line:#d7dfd9;--paper:#f7f5ee
+}
+body{
+  margin:0 auto;max-width:1130px;padding:40px 28px 60px;
+  background:var(--paper);color:var(--ink);
+  font:16px/1.8 system-ui,"Microsoft YaHei",sans-serif;
+  font-variant-numeric:tabular-nums
+}
+h1,h2,h3,p{margin:0 0 .75em}
+h1,h2{font-family:"Songti SC",STSong,serif;line-height:1.35}
+h1{font-size:clamp(38px,6vw,66px);margin:.2em 0}
+h2{font-size:27px;margin-top:1.45em}
+h3{font-size:18px;margin:1.1em 0 .4em}
+a{color:var(--sea);text-underline-offset:4px}
+small,.eyebrow{
+  font:600 13px/1.6 ui-monospace,monospace;
+  letter-spacing:.09em;color:var(--sea)
+}
+header{
+  position:relative;overflow:hidden;padding:33px 38px;
+  border-radius:22px 22px 0 0;
+  background:radial-gradient(ellipse at 90% 0,#29626b,transparent 65%),#102637;
+  color:white
+}
+header p{max-width:72%;line-height:1.9;color:#e1efee}
+header small,.panel strong{color:var(--sun)}
+.art{
+  position:absolute;width:23%;right:3%;top:0;height:100%;
+  display:flex;gap:12px;align-items:flex-start;transform:skew(-12deg)
+}
+.art i{
+  flex:1;background:linear-gradient(#9ddfcd00,#9ddfcd);
+  border-radius:0 0 40px 40px
+}
+.art i:nth-child(3n){background:linear-gradient(#ffcb8100,#ffcb81)}
+.panel{
+  background:#102637;color:#f2f4ef;
+  border-radius:0 0 22px 22px;padding:0 32px 24px
+}
+.line{display:flex;align-items:center;flex-wrap:wrap;gap:12px}
+canvas{
+  display:block;width:100%;height:auto;cursor:crosshair;
+  border-block:1px solid #345062;margin:12px 0
+}
+button,select{
+  font:inherit;border:1px solid #c9d8d3;color:var(--ink);
+  background:#fffefb;padding:7px 14px;cursor:pointer;border-radius:9px
+}
+button:hover,select:hover{border-color:var(--sea);background:#ecf4ed}
+button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{
+  outline:3px solid #d87e45;outline-offset:3px
+}
+.panel button,.panel select{border:0;font-weight:600}
+#play{background:var(--sun);min-width:90px}
+#progress{flex:1;min-width:165px;accent-color:#f3b56c}
+#time{font:15px ui-monospace,monospace}
+#harmony{font:700 22px ui-monospace,monospace;color:var(--sun)}
+#beats{display:flex;gap:5px}
+#beats i{width:9px;height:9px;border-radius:50%;background:#647987}
+#beats i:nth-child(4){margin-left:6px}
+#beats i.on{background:var(--sun);box-shadow:0 0 9px #efb968}
+.legend{margin-left:auto;font-size:13px;color:#cee0e0}
+.flow{display:flex;gap:6px;flex-wrap:wrap}
+.section{flex-grow:var(--bars);flex-basis:70px;padding:12px 5px;font-size:17px}
+.section span{display:block;font:12px/1.8 monospace}
+button.on{background:var(--sea);border-color:var(--sea);color:white}
+.tip{
+  background:#e4eee8;padding:18px 22px;border-radius:12px;
+  margin-top:14px;display:flex;align-items:baseline;gap:18px
+}
+#name{white-space:nowrap;color:var(--sea);font-size:20px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:15px}
+article{
+  border-radius:14px;border:1px solid var(--line);
+  background:#fffefb;padding:20px 22px
+}
+article button{font-size:14px;color:var(--sea);padding:4px 10px}
+article p{margin:0}
+.chords{display:grid;grid-template-columns:repeat(8,1fr);gap:6px}
+.chord{font-size:15px;padding:8px 3px;overflow-wrap:anywhere}
+.chord span{display:block;font:12px/1.4 monospace;opacity:.78}
+footer{
+  margin-top:30px;border-top:1px solid var(--line);
+  padding-top:18px;color:#46616c
+}
+table{
+  border-collapse:collapse;width:100%;background:#fffefb;font-size:15px
+}
+td,th{
+  padding:12px;border:1px solid var(--line);text-align:left;
+  vertical-align:top;overflow-wrap:anywhere
+}
+th{background:#e4eee8}
+code,pre{font-family:ui-monospace,monospace;overflow-wrap:anywhere}
+pre{
+  background:#102637;color:white;white-space:pre-wrap;
+  padding:18px;border-radius:10px
+}
+@media(max-width:760px){
+  body{padding:14px}
+  header,.panel{padding:18px}
+  header p{max-width:none}
+  .art{opacity:.1}
+  .chords{grid-template-columns:repeat(4,1fr)}
+  .grid{grid-template-columns:1fr}
+  .section{min-width:25%}
+  .legend{margin-left:0}
+  td,th{padding:6px;font-size:13px}
+  .tip{display:block}
+}
+@media print{
+  body{padding:0;background:white}
+  header,.panel,pre{background:white;color:black}
+  header p,header small{color:black}
+  canvas,.art,.panel{display:none}
+  h2{break-after:avoid}
+  tr,article{break-inside:avoid}
+}
+</style></head><body><main><h1>弦间 · 一首曲子的演示课</h1>
+<p>Piano-Studio v1.9.0　/　第 2 轮　/　个人音乐学习</p>
+<p>先听<a href="creative/sixth-raindrop.html">《第六滴雨》</a>，再看<a href="creative/sixth-raindrop.md">作品说明</a>。这次演示只回答一个乐理问题，同一枚黑键为什么能带来两种不同的走向？</p>
+<h2><span class="eyebrow">01</span> 目标与验收</h2>
+<p>用桌面 Chrome 打开在线钢琴，点下第一键，选曲试听。再用原创页对照第 17–19 和 27–29 小节。能听出 B♭ 向 A、A♯ 向 B 的区别，能够从指定小节复听且全程无挂音，即完成这次演示的核心任务。</p>
+<h2><span class="eyebrow">02</span> 只保留影响演示的发现</h2>
+<table>
+<tr><th>已证实的依据</th><th>对本轮的意义</th></tr>
+<tr><td>src/main.tsx 的 choose / activate 接入 src/library/index.ts，Transport 共享时钟驱动谱面和演奏</td><td>沿用现有选曲与音色，新增独立学习页，产品代码不变。</td></tr>
+<tr><td>src/audio/transport.ts:147,209–213 每 25 ms 调度，网页预排 320 ms，启动预留 45 ms</td><td>45 ms 仅用于自动起奏。手弹接触到出声需单独测量。</td></tr>
+<tr><td>src/audio/piano.ts:293–325,523–556 预热 8 个根音，冷键可等待加载</td><td>先测首次解锁、冷键和热键，再决定是否换预取顺序。</td></tr>
+<tr><td>src/library/series.ts:149–158 有 11 首原创与 3 个乐章的跟页规则</td><td>练习谱按事件重排，新作的详细分析按小节定位，不承诺 PDF 自动翻页。</td></tr>
+<tr><td>scripts/sw.template.js:42–52 在重存失败时删除本版缓存</td><td>在线版可主动保存离线。已有完整缓存的演示机遇到网络中断时值得保护。</td></tr>
+</table>
+<h2><span class="eyebrow">03</span> 保留的基线与证据边界</h2>
+<p>首轮实测 387 个版本、41,251 个演奏小节、573,677 次起音，清单 387 行 × 19 列一致。公共资源 168.11 MiB，PDF 占 67.30%。完整站点约 173.24 MiB，首次访问按需加载。独立版 230.55 MiB，仅随构建附带。</p>
+<p>首轮 24 个 Node 用例通过。沙箱内 npm test 与 npm run build 的 tsx CLI 曾遇 listen EPERM。分步隔离构建两次内容版本一致。首轮模拟确认同版重存第二批失败后旧缓存被删。真实 Chrome 声音、配额与断网刷新仍待验证。</p>
+<h2><span class="eyebrow">04</span> 桌面 Chrome 声音标准</h2>
+<p>所有者采纳首轮建议。内放或有线热键 P95 ≤ 50 ms 作为试验线，蓝牙单列。默认片段选 BWV 846 的开头与《第六滴雨》第 37–52 小节，默认最不能接受漏音或挂音，其次是延迟与音色变化。曲目与次序是本轮建议。</p>
+<p>冷开 5 次，分别记可按键时间与首次手势到有效声波时间。热键 30 次用同一外录时间轴量接触和声音起点，升序第 29 个值取 P95。记录 Chrome 版本、输出设备、录制误差。无测量条件标为缺测。合成试听与项目采样分开记录。</p>
+<h2><span class="eyebrow">05</span> 在线版离线保护</h2>
+<p>只处理同版本重存失败。先保存 A，断网确认能播放，再模拟重复保存第二批失败。完整版本优先跳过重复下载。确需刷新时先写临时缓存，核对清单并写完成标志，成功再切换，失败只丢弃临时缓存。改动限 scripts/sw.template.js 与 src/ui/Dialogs.tsx 的状态提示。跨版激活后提示重新保存，避免混用 A、B 资源。</p>
+<h2><span class="eyebrow">06</span> 创意主线与接入条件</h2>
+<p><a href="creative/sixth-raindrop.html">打开原创试听与乐理页</a> · <a href="creative/sixth-raindrop.md">阅读创作手记</a></p>
+<p>第 5 小节记住四音主题，第 21 小节听小调变奏，第 37 小节听三对二，第 45 小节听高八度重现。按左手、右手、合听的顺序比较。创作资料独立保存在 docs/creative，本轮内置总数维持 387。</p>
+<p>.github/workflows/pages.yml 仅上传 dist。docs 路径不会因推送 main 就自动出现在 Pages。当前用本地 HTML 试听。以后若需在线分享，先在构建后将该自包含页面单独复制至 dist/creative 并验证 URL。这样它只在线可用，不在已经生成的 SW 离线清单中。</p>
+<p>正式入库前需校对双谱表 PDF，在 public/scores 放入同 ID 的 MIDI/PDF，更新 src/library/editions.json 的手别 lr、弱起、版本和摘要，补段落及页码。先处理 scripts/catalog.ts 强制两次副歌与 series.ts 每页 16 小节的假设。禁止为通过检查伪造副歌。再生成 stats、同步 CSV、参照和数量检查，复验新增曲 64 小节与 551 次起音。</p>
+<h2><span class="eyebrow">07</span> 接下来只做五件事</h2>
+<p>1. 先听原创页，确认第六格落点和两种半音解决都听得清。</p>
+<p>2. 在桌面 Chrome 上测在线钢琴首音、热键和两段参考音乐。</p>
+<p>3. 保护在线版已存好的同版本资源，验证断网再开。</p>
+<p>4. 固化曲库清单与生成统计对照，确保独立作品没有改变内置数据。</p>
+<p>5. 运行第 09 节清单，完成手工试听和范围复核后，由管家直接向 main 交付。</p>
+<h2><span class="eyebrow">08</span> 最小实施路线</h2>
+<table>
+<tr><th>优先级与规模</th><th>依据和改动</th><th>依赖、风险与验收</th></tr>
+<tr><td>P0 · 创作 S</td><td>scripts/creative 与 docs/creative 单曲演示</td><td>先复听。最怕文字和音乐错位。生成器反读 551 音，逐段定位，曲尾无挂音。</td></tr>
+<tr><td>P0 · 声音 S</td><td>按第 04 节检测 piano.ts 与 transport.ts</td><td>沿用当前参数，只有同机复现超标才试调。避免扩大预取拖慢首音。</td></tr>
+<tr><td>P0 · 数据与交付 S</td><td>scripts/catalog.ts、曲目清单.csv 与第 09 节</td><td>前两项通过后执行。防止统计漂移或误发布未检查文件。任一失败都暂停推送。</td></tr>
+<tr><td>P1 · 同版缓存 M</td><td>第 05 节的 SW 与设置状态</td><td>先在 Chrome 复现。额外缓存占空间。重存失败后仍能断网刷新并播放是验收条件。</td></tr>
+</table>
+<p>S 预计 1–2 人日，M 预计 3–5 人日。创作已出本轮样稿。产品改动留到后续，暂不扩展其他阶段。</p>
+<h2><span class="eyebrow">09</span> 直接推送 main 前的完整检查</h2>
+<p>在项目根目录、依赖已就绪且可写的环境运行。下列命令不会提交或推送。最后一条开启本站预览，人工验证后用 Ctrl+C 停止。</p>
+<pre><code>set -eu
+git status --short --branch
+git diff --check
+git diff --cached --check
+./node_modules/.bin/tsc --noEmit
+node --import tsx --test tests/*.test.ts
+python3 scripts/creative/sixth-raindrop.py --check
+npm test
+npm run build
+git diff --exit-code HEAD -- src/library/stats.json
+for p in index.html NOTICE.txt sw.js vendor/pdf.worker.min.mjs keys/v8-60.mp3 scores/846.pdf scores/halfbeat.mid
+do
+  test -s &quot;dist/$p&quot;
+done
+python3 - &lt;&lt;&#x27;CHECK&#x27;
+import csv, json
+from pathlib import Path
+def read(name):
+    return json.loads(Path(&quot;src/library/&quot;+name+&quot;.json&quot;).read_text(encoding=&quot;utf-8&quot;))
+ed=read(&quot;editions&quot;)
+st={x[&quot;id&quot;]:x for x in read(&quot;stats&quot;)}
+with open(&quot;曲目清单.csv&quot;,encoding=&quot;utf-8-sig&quot;,newline=&quot;&quot;) as f:
+    rows=list(csv.reader(f))[1:]
+assert len(rows)==len(ed)==len(st)==len(set(e[&quot;id&quot;] for e in ed))==387
+for i,(e,row) in enumerate(zip(ed,rows),1):
+    k=e[&quot;id&quot;]
+    x=st[k]
+    path=&quot;public/scores/&quot;+k
+    t=int(x[&quot;duration&quot;])
+    fields=[i,e[&quot;composer&quot;],e[&quot;title&quot;],e[&quot;opus&quot;],e[&quot;style&quot;],[&quot;&quot;,&quot;入门&quot;,&quot;进阶&quot;,&quot;挑战&quot;][e[&quot;level&quot;]],
+            &quot;%d:%02d&quot;%divmod(t,60),x[&quot;measures&quot;],x[&quot;count&quot;],len(e[&quot;hands&quot;]),e[&quot;edition&quot;],
+            e[&quot;transcription&quot;],e[&quot;rights&quot;],e[&quot;source&quot;],e[&quot;name&quot;],path+&quot;.pdf&quot;,e[&quot;pdfHash&quot;],
+            &quot;src/music/prelude.ts&quot; if k==&quot;846&quot; else path+&quot;.mid&quot;,e.get(&quot;midHash&quot;,&quot;&quot;)]
+    assert row==list(map(str,fields)),(i,k)
+print(&quot;PASS 387 x 19&quot;)
+CHECK
+git status --short --untracked-files=all
+npm run preview -- --port 4173 --strictPort</code></pre>
+<p>桌面 Chrome 打开预览地址，冷开、手弹、变速、切歌、分手、暂停，再打开原谱与瀑布。保存离线后断网刷新，切回在线，确认无控制台异常。另开作品页，逐段跳转、暂停续播、左右手切换并听到结束。按第 04 节记录结果。检查 git status 仅有预期文件，提交前复核暂存差异。如合并 main 后内容变化，须在最终待推送版本重跑。只推送已检查的提交，推送后由管家核实 Pages 部署结果。</p>
+<h2><span class="eyebrow">10</span> 所有者已决定</h2>
+<p>1. 定位是个人简单演示，平时用来了解音乐。</p>
+<p>2. 只保证桌面 Chrome，将原话 crown 理解为 Chrome。</p>
+<p>3. 采用第 04 节推荐的声音试验标准。</p>
+<p>4. 个人使用范围内暂不投入版权专项审查。</p>
+<p>5. 在线版优先，独立版作为附带产物。</p>
+<p>6. 个人曲库相关需求搁置。</p>
+<p>7. 不新增无障碍项目。</p>
+<p>8. 允许完整检查后直接推送 main，不采用 PR 流程。本轮只做交付，提交与推送留给管家。</p>
+<p>补充决定采用自由创作方向。每首作品都应让听者从具体小节听懂一种音乐技巧。</p>
+<h3>明确不做</h3>
+<p>按个人演示范围，搁置版权专项审查、个人曲库扩展、无障碍专项、多浏览器与移动端矩阵、独立版专项优化、PR 流程、账号与遥测。个人使用的取舍不构成对所有版本权属的确认。</p></main></body></html>

@@ -1,0 +1,508 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>第六滴雨 · 听见乐理</title><style>
+*{box-sizing:border-box}
+:root{
+  --ink:#173343;--sea:#18615b;--sun:#ffd598;
+  --line:#d7dfd9;--paper:#f7f5ee
+}
+body{
+  margin:0 auto;max-width:1130px;padding:40px 28px 60px;
+  background:var(--paper);color:var(--ink);
+  font:16px/1.8 system-ui,"Microsoft YaHei",sans-serif;
+  font-variant-numeric:tabular-nums
+}
+h1,h2,h3,p{margin:0 0 .75em}
+h1,h2{font-family:"Songti SC",STSong,serif;line-height:1.35}
+h1{font-size:clamp(38px,6vw,66px);margin:.2em 0}
+h2{font-size:27px;margin-top:1.45em}
+h3{font-size:18px;margin:1.1em 0 .4em}
+a{color:var(--sea);text-underline-offset:4px}
+small,.eyebrow{
+  font:600 13px/1.6 ui-monospace,monospace;
+  letter-spacing:.09em;color:var(--sea)
+}
+header{
+  position:relative;overflow:hidden;padding:33px 38px;
+  border-radius:22px 22px 0 0;
+  background:radial-gradient(ellipse at 90% 0,#29626b,transparent 65%),#102637;
+  color:white
+}
+header p{max-width:72%;line-height:1.9;color:#e1efee}
+header small,.panel strong{color:var(--sun)}
+.art{
+  position:absolute;width:23%;right:3%;top:0;height:100%;
+  display:flex;gap:12px;align-items:flex-start;transform:skew(-12deg)
+}
+.art i{
+  flex:1;background:linear-gradient(#9ddfcd00,#9ddfcd);
+  border-radius:0 0 40px 40px
+}
+.art i:nth-child(3n){background:linear-gradient(#ffcb8100,#ffcb81)}
+.panel{
+  background:#102637;color:#f2f4ef;
+  border-radius:0 0 22px 22px;padding:0 32px 24px
+}
+.line{display:flex;align-items:center;flex-wrap:wrap;gap:12px}
+canvas{
+  display:block;width:100%;height:auto;cursor:crosshair;
+  border-block:1px solid #345062;margin:12px 0
+}
+button,select{
+  font:inherit;border:1px solid #c9d8d3;color:var(--ink);
+  background:#fffefb;padding:7px 14px;cursor:pointer;border-radius:9px
+}
+button:hover,select:hover{border-color:var(--sea);background:#ecf4ed}
+button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{
+  outline:3px solid #d87e45;outline-offset:3px
+}
+.panel button,.panel select{border:0;font-weight:600}
+#play{background:var(--sun);min-width:90px}
+#progress{flex:1;min-width:165px;accent-color:#f3b56c}
+#time{font:15px ui-monospace,monospace}
+#harmony{font:700 22px ui-monospace,monospace;color:var(--sun)}
+#beats{display:flex;gap:5px}
+#beats i{width:9px;height:9px;border-radius:50%;background:#647987}
+#beats i:nth-child(4){margin-left:6px}
+#beats i.on{background:var(--sun);box-shadow:0 0 9px #efb968}
+.legend{margin-left:auto;font-size:13px;color:#cee0e0}
+.flow{display:flex;gap:6px;flex-wrap:wrap}
+.section{flex-grow:var(--bars);flex-basis:70px;padding:12px 5px;font-size:17px}
+.section span{display:block;font:12px/1.8 monospace}
+button.on{background:var(--sea);border-color:var(--sea);color:white}
+.tip{
+  background:#e4eee8;padding:18px 22px;border-radius:12px;
+  margin-top:14px;display:flex;align-items:baseline;gap:18px
+}
+#name{white-space:nowrap;color:var(--sea);font-size:20px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:15px}
+article{
+  border-radius:14px;border:1px solid var(--line);
+  background:#fffefb;padding:20px 22px
+}
+article button{font-size:14px;color:var(--sea);padding:4px 10px}
+article p{margin:0}
+.chords{display:grid;grid-template-columns:repeat(8,1fr);gap:6px}
+.chord{font-size:15px;padding:8px 3px;overflow-wrap:anywhere}
+.chord span{display:block;font:12px/1.4 monospace;opacity:.78}
+footer{
+  margin-top:30px;border-top:1px solid var(--line);
+  padding-top:18px;color:#46616c
+}
+table{
+  border-collapse:collapse;width:100%;background:#fffefb;font-size:15px
+}
+td,th{
+  padding:12px;border:1px solid var(--line);text-align:left;
+  vertical-align:top;overflow-wrap:anywhere
+}
+th{background:#e4eee8}
+code,pre{font-family:ui-monospace,monospace;overflow-wrap:anywhere}
+pre{
+  background:#102637;color:white;white-space:pre-wrap;
+  padding:18px;border-radius:10px
+}
+@media(max-width:760px){
+  body{padding:14px}
+  header,.panel{padding:18px}
+  header p{max-width:none}
+  .art{opacity:.1}
+  .chords{grid-template-columns:repeat(4,1fr)}
+  .grid{grid-template-columns:1fr}
+  .section{min-width:25%}
+  .legend{margin-left:0}
+  td,th{padding:6px;font-size:13px}
+  .tip{display:block}
+}
+@media print{
+  body{padding:0;background:white}
+  header,.panel,pre{background:white;color:black}
+  header p,header small{color:black}
+  canvas,.art,.panel{display:none}
+  h2{break-after:avoid}
+  tr,article{break-inside:avoid}
+}
+</style></head><body>
+<header>
+  <div aria-hidden="true" class="art"><i style="height:28%"></i><i style="height:59%"></i><i style="height:39%"></i><i style="height:72%"></i><i style="height:47%"></i><i style="height:88%"></i><i style="height:62%"></i><i style="height:77%"></i><i style="height:38%"></i><i style="height:68%"></i><i style="height:49%"></i><i style="height:84%"></i></div>
+  <small>弦间　/　原创钢琴手记　01</small>
+  <h1>第六滴雨</h1>
+  <p>想象雨快停的那一分钟。屋檐每次攒够六滴才肯放晴。右手先唱两个平常的音，忽然向上跳五度，等到第六格才落下来。中段的雨密了，开窗时，原先很小的声音高了整整一个八度。最后只留下一束长音。</p>
+  <small>D 大调　·　6/8　·　64 小节　·　02:35　·　551 次起音</small>
+</header>
+
+<main>
+<div class="panel">
+  <div class="line">
+    <b id="bar"></b>
+    <strong id="harmony"></strong>
+    <span id="speed"></span>
+    <div id="beats"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <span id="pedal"></span>
+    <span class="legend">
+      <span style="color:#78daca">● 左手</span>　
+      <span style="color:#ffbe74">● 右手</span>　
+      浅色尾部为延音
+    </span>
+  </div>
+
+  <canvas id="roll" width="1160" height="260"
+          aria-label="钢琴卷帘，横向为时间，纵向为音高"></canvas>
+
+  <div class="line">
+    <button id="play">播放</button>
+    <button id="again">回到开头</button>
+    <select id="part" aria-label="声部">
+      <option value="both">双手合听</option>
+      <option value="left">只听左手</option>
+      <option value="right">只听右手</option>
+    </select>
+    <input type="range" id="progress" min="0" max="156"
+           step="0.001" value="0" aria-label="进度">
+    <span id="time"></span>
+  </div>
+</div>
+
+<h2>六段，六次改变光线</h2>
+<p>先点播放。点下方段落、小节或卷帘可定位，暂停时定位会停在所选位置。
+竖线标记现在，每小节六格，速度以附点四分音符计。</p>
+
+<div class="flow"><button class="section" data-bar="1" style="--bars:4"><span>0:00</span>窗沿<span>1–4</span></button><button class="section" data-bar="5" style="--bars:16"><span>0:10</span>雨点<span>5–20</span></button><button class="section" data-bar="21" style="--bars:16"><span>0:48</span>倒影<span>21–36</span></button><button class="section" data-bar="37" style="--bars:8"><span>1:26</span>逆流<span>37–44</span></button><button class="section" data-bar="45" style="--bars:12"><span>1:44</span>开窗<span>45–56</span></button><button class="section" data-bar="57" style="--bars:8"><span>2:12</span>余光<span>57–64</span></button></div>
+<div class="tip"><b id="name"></b><div id="tip"></div></div>
+
+<h2>六个耳朵练习</h2>
+<div class="grid"><article><button data-bar="5">定位第 5 小节</button><h3>动机的骨架</h3><p>对照第 5、13、21、45、57 小节。保留跳进与回落，可以改音区、调性或节奏。先哼第 5 小节，再试着在第 13 小节唱出多出来的那个音。</p></article><article><button data-bar="17">定位第 17 小节</button><h3>同主音小调借和弦</h3><p>第 17–19 小节 G → Gm6 → D/A 是 IV → iv 加六度 → I 的第二转位。Gm6 包含 G、B♭、D、E。借自 D 小调的 B♭ 改变了色彩。单听右手第 3 格与第 6 格，两处都从 B4 经 B♭4 降到 A4。</p></article><article><button data-bar="27">定位第 27 小节</button><h3>让一个音指明调性</h3><p>第 27–29 小节是 B 小调的 iiø7 → V7 → i。这里的 A♯ 与前面的 B♭ 在琴上同键，前者向 B 上行，后者向 A 下行。第 34–36 小节 E7/G♯ → A7sus → A7 用副属和弦带回 D 大调的属音。</p></article><article><button data-bar="37">定位第 37 小节</button><h3>同一小节的两种重音</h3><p>第 37–40 小节左手按 3+3、右手按 2+2+2 分组，形成交错的三对二。拍号仍是 6/8。用左手敲两次、右手敲三次，注意第 4 格只有左手落下。</p></article><article><button data-bar="37">定位第 37 小节</button><h3>反向声部进行</h3><p>第 37–40 小节先只听左手每小节的第二个音，再只听右手每小节的第一个音。把它们连成两条线，一条向下、一条向上。两条线错开进入，彼此留出了呼吸。</p></article><article><button data-bar="41">定位第 41 小节</button><h3>踏板和分层</h3><p>第 37–40 小节清空踏板，第 41–52 小节每三个八分音符换一次。第 45–52 小节右手和声音比旋律轻 17 级力度，并稍晚 8 tick。第 64 小节用一整小节的踏板让末音汇合。</p></article></div>
+
+<h2>和声地图</h2>
+<p>一格一小节。斜线指定低音，sus 表示悬挂，
+A7sus-A7 表示小节内从挂四解决到三音。
+点击任意和弦，从这里听起。</p>
+
+<div class="chords"><button class="chord" data-bar="1"><span>01</span>Dadd9</button><button class="chord" data-bar="2"><span>02</span>A/C#</button><button class="chord" data-bar="3"><span>03</span>Gmaj7</button><button class="chord" data-bar="4"><span>04</span>A7sus-A7</button><button class="chord" data-bar="5"><span>05</span>Dadd9</button><button class="chord" data-bar="6"><span>06</span>A/C#</button><button class="chord" data-bar="7"><span>07</span>Bm7</button><button class="chord" data-bar="8"><span>08</span>F#m7/A</button><button class="chord" data-bar="9"><span>09</span>Gmaj7</button><button class="chord" data-bar="10"><span>10</span>D/F#</button><button class="chord" data-bar="11"><span>11</span>Em7</button><button class="chord" data-bar="12"><span>12</span>A7</button><button class="chord" data-bar="13"><span>13</span>Dadd9</button><button class="chord" data-bar="14"><span>14</span>A/C#</button><button class="chord" data-bar="15"><span>15</span>Gmaj7</button><button class="chord" data-bar="16"><span>16</span>D/F#</button><button class="chord" data-bar="17"><span>17</span>G</button><button class="chord" data-bar="18"><span>18</span>Gm6</button><button class="chord" data-bar="19"><span>19</span>D/A</button><button class="chord" data-bar="20"><span>20</span>A7</button><button class="chord" data-bar="21"><span>21</span>Bm9</button><button class="chord" data-bar="22"><span>22</span>F#m/A</button><button class="chord" data-bar="23"><span>23</span>Gmaj7</button><button class="chord" data-bar="24"><span>24</span>D/F#</button><button class="chord" data-bar="25"><span>25</span>Em9</button><button class="chord" data-bar="26"><span>26</span>Bm/D</button><button class="chord" data-bar="27"><span>27</span>C#m7b5</button><button class="chord" data-bar="28"><span>28</span>F#7</button><button class="chord" data-bar="29"><span>29</span>Bm</button><button class="chord" data-bar="30"><span>30</span>Bm/A</button><button class="chord" data-bar="31"><span>31</span>Gmaj7</button><button class="chord" data-bar="32"><span>32</span>D/F#</button><button class="chord" data-bar="33"><span>33</span>Em7</button><button class="chord" data-bar="34"><span>34</span>E7/G#</button><button class="chord" data-bar="35"><span>35</span>A7sus</button><button class="chord" data-bar="36"><span>36</span>A7</button><button class="chord" data-bar="37"><span>37</span>D/F#</button><button class="chord" data-bar="38"><span>38</span>Gmaj7</button><button class="chord" data-bar="39"><span>39</span>A7</button><button class="chord" data-bar="40"><span>40</span>Bm7</button><button class="chord" data-bar="41"><span>41</span>Gmaj7</button><button class="chord" data-bar="42"><span>42</span>E7/G#</button><button class="chord" data-bar="43"><span>43</span>A7sus</button><button class="chord" data-bar="44"><span>44</span>A7</button><button class="chord" data-bar="45"><span>45</span>Dadd9</button><button class="chord" data-bar="46"><span>46</span>A/C#</button><button class="chord" data-bar="47"><span>47</span>Bm7</button><button class="chord" data-bar="48"><span>48</span>F#m7/A</button><button class="chord" data-bar="49"><span>49</span>Gmaj7</button><button class="chord" data-bar="50"><span>50</span>D/F#</button><button class="chord" data-bar="51"><span>51</span>Em9</button><button class="chord" data-bar="52"><span>52</span>A7</button><button class="chord" data-bar="53"><span>53</span>Gmaj7</button><button class="chord" data-bar="54"><span>54</span>Gm6</button><button class="chord" data-bar="55"><span>55</span>D/A</button><button class="chord" data-bar="56"><span>56</span>A7</button><button class="chord" data-bar="57"><span>57</span>Dadd9</button><button class="chord" data-bar="58"><span>58</span>A/C#</button><button class="chord" data-bar="59"><span>59</span>Gmaj7</button><button class="chord" data-bar="60"><span>60</span>Gm6</button><button class="chord" data-bar="61"><span>61</span>D/F#</button><button class="chord" data-bar="62"><span>62</span>Em7</button><button class="chord" data-bar="63"><span>63</span>A7sus-A7</button><button class="chord" data-bar="64"><span>64</span>D</button></div>
+
+<footer>
+本页用 Web Audio 合成击弦音色。
+每个谐波独立衰减，轻微偏调的弦产生拍频。
+强音保留更多高频。MIDI 中的 CC64 控制延音，
+导入弦间后可听到另一种采样音色。
+所有音符均内嵌，离线可用。
+</footer>
+</main>
+
+<script type="application/json" id="music">{"title":"第六滴雨","slug":"sixth-raindrop","ppq":480,"meter":"6/8","key":"D","duration":155.488644,"sections":[{"name":"窗沿","bar":1,"start":0.0},{"name":"雨点","bar":5,"start":10.909092},{"name":"倒影","bar":21,"start":48.871638},{"name":"逆流","bar":37,"start":86.92503},{"name":"开窗","bar":45,"start":104.152338},{"name":"余光","bar":57,"start":132.256245}],"bars":[{"bar":1,"chord":"Dadd9","start":0.0,"tempo":44},{"bar":2,"chord":"A/C#","start":2.727273,"tempo":44},{"bar":3,"chord":"Gmaj7","start":5.454546,"tempo":44},{"bar":4,"chord":"A7sus-A7","start":8.181819,"tempo":44},{"bar":5,"chord":"Dadd9","start":10.909092,"tempo":50},{"bar":6,"chord":"A/C#","start":13.309092,"tempo":50},{"bar":7,"chord":"Bm7","start":15.709092,"tempo":50},{"bar":8,"chord":"F#m7/A","start":18.109092,"tempo":50},{"bar":9,"chord":"Gmaj7","start":20.509092,"tempo":50},{"bar":10,"chord":"D/F#","start":22.909092,"tempo":50},{"bar":11,"chord":"Em7","start":25.309092,"tempo":50},{"bar":12,"chord":"A7","start":27.709092,"tempo":50},{"bar":13,"chord":"Dadd9","start":30.109092,"tempo":52},{"bar":14,"chord":"A/C#","start":32.416785,"tempo":52},{"bar":15,"chord":"Gmaj7","start":34.724478,"tempo":52},{"bar":16,"chord":"D/F#","start":37.032171,"tempo":52},{"bar":17,"chord":"G","start":39.339864,"tempo":52},{"bar":18,"chord":"Gm6","start":41.647557,"tempo":52},{"bar":19,"chord":"D/A","start":43.95525,"tempo":52},{"bar":20,"chord":"A7","start":46.262943,"tempo":46},{"bar":21,"chord":"Bm9","start":48.871638,"tempo":49},{"bar":22,"chord":"F#m/A","start":51.320619,"tempo":49},{"bar":23,"chord":"Gmaj7","start":53.7696,"tempo":49},{"bar":24,"chord":"D/F#","start":56.218581,"tempo":49},{"bar":25,"chord":"Em9","start":58.667562,"tempo":49},{"bar":26,"chord":"Bm/D","start":61.116543,"tempo":49},{"bar":27,"chord":"C#m7b5","start":63.565524,"tempo":49},{"bar":28,"chord":"F#7","start":66.014505,"tempo":49},{"bar":29,"chord":"Bm","start":68.463486,"tempo":52},{"bar":30,"chord":"Bm/A","start":70.771179,"tempo":52},{"bar":31,"chord":"Gmaj7","start":73.078872,"tempo":52},{"bar":32,"chord":"D/F#","start":75.386565,"tempo":52},{"bar":33,"chord":"Em7","start":77.694258,"tempo":52},{"bar":34,"chord":"E7/G#","start":80.001951,"tempo":52},{"bar":35,"chord":"A7sus","start":82.309644,"tempo":52},{"bar":36,"chord":"A7","start":84.617337,"tempo":52},{"bar":37,"chord":"D/F#","start":86.92503,"tempo":56},{"bar":38,"chord":"Gmaj7","start":89.067888,"tempo":56},{"bar":39,"chord":"A7","start":91.210746,"tempo":56},{"bar":40,"chord":"Bm7","start":93.353604,"tempo":56},{"bar":41,"chord":"Gmaj7","start":95.496462,"tempo":58},{"bar":42,"chord":"E7/G#","start":97.565427,"tempo":58},{"bar":43,"chord":"A7sus","start":99.634392,"tempo":58},{"bar":44,"chord":"A7","start":101.703357,"tempo":49},{"bar":45,"chord":"Dadd9","start":104.152338,"tempo":53},{"bar":46,"chord":"A/C#","start":106.416489,"tempo":53},{"bar":47,"chord":"Bm7","start":108.68064,"tempo":53},{"bar":48,"chord":"F#m7/A","start":110.944791,"tempo":53},{"bar":49,"chord":"Gmaj7","start":113.208942,"tempo":53},{"bar":50,"chord":"D/F#","start":115.473093,"tempo":53},{"bar":51,"chord":"Em9","start":117.737244,"tempo":53},{"bar":52,"chord":"A7","start":120.001395,"tempo":53},{"bar":53,"chord":"Gmaj7","start":122.265546,"tempo":50},{"bar":54,"chord":"Gm6","start":124.665546,"tempo":50},{"bar":55,"chord":"D/A","start":127.065546,"tempo":50},{"bar":56,"chord":"A7","start":129.465546,"tempo":43},{"bar":57,"chord":"Dadd9","start":132.256245,"tempo":46},{"bar":58,"chord":"A/C#","start":134.86494,"tempo":46},{"bar":59,"chord":"Gmaj7","start":137.473635,"tempo":46},{"bar":60,"chord":"Gm6","start":140.08233,"tempo":46},{"bar":61,"chord":"D/F#","start":142.691025,"tempo":42},{"bar":62,"chord":"Em7","start":145.548168,"tempo":42},{"bar":63,"chord":"A7sus-A7","start":148.405311,"tempo":36},{"bar":64,"chord":"D","start":151.738644,"tempo":32}],"notes":[{"start":0.0,"duration":0.852273,"midi":38,"velocity":31,"hand":"left","tick":0,"ticks":450},{"start":0.909091,"duration":0.397727,"midi":45,"velocity":25,"hand":"left","tick":480,"ticks":210},{"start":1.363636,"duration":0.852273,"midi":54,"velocity":28,"hand":"left","tick":720,"ticks":450},{"start":1.363636,"duration":0.878788,"midi":69,"velocity":47,"hand":"right","tick":720,"ticks":464},{"start":2.272727,"duration":0.409091,"midi":64,"velocity":37,"hand":"right","tick":1200,"ticks":216},{"start":2.727273,"duration":0.852273,"midi":37,"velocity":33,"hand":"left","tick":1440,"ticks":450},{"start":3.636364,"duration":0.397727,"midi":45,"velocity":27,"hand":"left","tick":1920,"ticks":210},{"start":3.636364,"duration":0.409091,"midi":64,"velocity":43,"hand":"right","tick":1920,"ticks":216},{"start":4.09091,"duration":0.852272,"midi":52,"velocity":30,"hand":"left","tick":2160,"ticks":450},{"start":4.09091,"duration":0.878787,"midi":69,"velocity":49,"hand":"right","tick":2160,"ticks":464},{"start":5.0,"duration":0.409091,"midi":64,"velocity":39,"hand":"right","tick":2640,"ticks":216},{"start":5.454546,"duration":0.852273,"midi":31,"velocity":38,"hand":"left","tick":2880,"ticks":450},{"start":6.363637,"duration":0.397727,"midi":38,"velocity":32,"hand":"left","tick":3360,"ticks":210},{"start":6.363637,"duration":0.409091,"midi":67,"velocity":48,"hand":"right","tick":3360,"ticks":216},{"start":6.818182,"duration":0.852273,"midi":50,"velocity":35,"hand":"left","tick":3600,"ticks":450},{"start":6.818182,"duration":0.878788,"midi":71,"velocity":54,"hand":"right","tick":3600,"ticks":464},{"start":7.727273,"duration":0.409091,"midi":66,"velocity":44,"hand":"right","tick":4080,"ticks":216},{"start":8.181819,"duration":0.852273,"midi":33,"velocity":41,"hand":"left","tick":4320,"ticks":450},{"start":8.181819,"duration":0.878788,"midi":62,"velocity":55,"hand":"right","tick":4320,"ticks":464},{"start":9.09091,"duration":0.397727,"midi":50,"velocity":35,"hand":"left","tick":4800,"ticks":210},{"start":9.09091,"duration":0.409091,"midi":64,"velocity":51,"hand":"right","tick":4800,"ticks":216},{"start":9.545455,"duration":0.852273,"midi":49,"velocity":38,"hand":"left","tick":5040,"ticks":450},{"start":9.545455,"duration":0.878788,"midi":61,"velocity":57,"hand":"right","tick":5040,"ticks":464},{"start":10.454546,"duration":0.397728,"midi":55,"velocity":32,"hand":"left","tick":5520,"ticks":210},{"start":10.454546,"duration":0.409091,"midi":69,"velocity":47,"hand":"right","tick":5520,"ticks":216},{"start":10.909092,"duration":0.35,"midi":38,"velocity":47,"hand":"left","tick":5760,"ticks":210},{"start":10.909092,"duration":0.773333,"midi":66,"velocity":61,"hand":"right","tick":5760,"ticks":464},{"start":11.309092,"duration":0.35,"midi":45,"velocity":39,"hand":"left","tick":6000,"ticks":210},{"start":11.709092,"duration":0.35,"midi":50,"velocity":41,"hand":"left","tick":6240,"ticks":210},{"start":11.709092,"duration":0.36,"midi":69,"velocity":57,"hand":"right","tick":6240,"ticks":216},{"start":12.109092,"duration":0.35,"midi":57,"velocity":44,"hand":"left","tick":6480,"ticks":210},{"start":12.109092,"duration":0.773333,"midi":76,"velocity":63,"hand":"right","tick":6480,"ticks":464},{"start":12.509092,"duration":0.35,"midi":54,"velocity":41,"hand":"left","tick":6720,"ticks":210},{"start":12.909092,"duration":0.35,"midi":45,"velocity":38,"hand":"left","tick":6960,"ticks":210},{"start":12.909092,"duration":0.36,"midi":74,"velocity":53,"hand":"right","tick":6960,"ticks":216},{"start":13.309092,"duration":0.35,"midi":37,"velocity":44,"hand":"left","tick":7200,"ticks":210},{"start":13.309092,"duration":1.173333,"midi":73,"velocity":58,"hand":"right","tick":7200,"ticks":704},{"start":13.709092,"duration":0.35,"midi":45,"velocity":36,"hand":"left","tick":7440,"ticks":210},{"start":14.109092,"duration":0.35,"midi":52,"velocity":38,"hand":"left","tick":7680,"ticks":210},{"start":14.509092,"duration":0.35,"midi":57,"velocity":41,"hand":"left","tick":7920,"ticks":210},{"start":14.509092,"duration":0.36,"midi":69,"velocity":60,"hand":"right","tick":7920,"ticks":216},{"start":14.909092,"duration":0.35,"midi":49,"velocity":38,"hand":"left","tick":8160,"ticks":210},{"start":14.909092,"duration":0.773333,"midi":64,"velocity":54,"hand":"right","tick":8160,"ticks":464},{"start":15.309092,"duration":0.35,"midi":45,"velocity":35,"hand":"left","tick":8400,"ticks":210},{"start":15.709092,"duration":0.35,"midi":35,"velocity":50,"hand":"left","tick":8640,"ticks":210},{"start":15.709092,"duration":0.773333,"midi":66,"velocity":64,"hand":"right","tick":8640,"ticks":464},{"start":16.109092,"duration":0.35,"midi":42,"velocity":42,"hand":"left","tick":8880,"ticks":210},{"start":16.509092,"duration":0.35,"midi":50,"velocity":44,"hand":"left","tick":9120,"ticks":210},{"start":16.509092,"duration":0.36,"midi":69,"velocity":60,"hand":"right","tick":9120,"ticks":216},{"start":16.909092,"duration":0.35,"midi":57,"velocity":47,"hand":"left","tick":9360,"ticks":210},{"start":16.909092,"duration":0.773333,"midi":74,"velocity":66,"hand":"right","tick":9360,"ticks":464},{"start":17.309092,"duration":0.35,"midi":54,"velocity":44,"hand":"left","tick":9600,"ticks":210},{"start":17.709092,"duration":0.35,"midi":42,"velocity":41,"hand":"left","tick":9840,"ticks":210},{"start":17.709092,"duration":0.36,"midi":73,"velocity":56,"hand":"right","tick":9840,"ticks":216},{"start":18.109092,"duration":0.75,"midi":33,"velocity":41,"hand":"left","tick":10080,"ticks":450},{"start":18.109092,"duration":1.173333,"midi":69,"velocity":55,"hand":"right","tick":10080,"ticks":704},{"start":18.909092,"duration":0.35,"midi":49,"velocity":35,"hand":"left","tick":10560,"ticks":210},{"start":19.309092,"duration":0.75,"midi":54,"velocity":38,"hand":"left","tick":10800,"ticks":450},{"start":19.309092,"duration":0.75,"midi":57,"velocity":38,"hand":"left","tick":10800,"ticks":450},{"start":19.309092,"duration":0.773333,"midi":66,"velocity":57,"hand":"right","tick":10800,"ticks":464},{"start":20.109092,"duration":0.36,"midi":64,"velocity":47,"hand":"right","tick":11280,"ticks":216},{"start":20.509092,"duration":0.35,"midi":31,"velocity":43,"hand":"left","tick":11520,"ticks":210},{"start":20.509092,"duration":0.773333,"midi":62,"velocity":57,"hand":"right","tick":11520,"ticks":464},{"start":20.909092,"duration":0.35,"midi":38,"velocity":35,"hand":"left","tick":11760,"ticks":210},{"start":21.309092,"duration":0.35,"midi":47,"velocity":37,"hand":"left","tick":12000,"ticks":210},{"start":21.309092,"duration":0.36,"midi":67,"velocity":53,"hand":"right","tick":12000,"ticks":216},{"start":21.709092,"duration":0.35,"midi":54,"velocity":40,"hand":"left","tick":12240,"ticks":210},{"start":21.709092,"duration":0.773333,"midi":71,"velocity":59,"hand":"right","tick":12240,"ticks":464},{"start":22.109092,"duration":0.35,"midi":50,"velocity":37,"hand":"left","tick":12480,"ticks":210},{"start":22.509092,"duration":0.35,"midi":38,"velocity":34,"hand":"left","tick":12720,"ticks":210},{"start":22.509092,"duration":0.36,"midi":69,"velocity":49,"hand":"right","tick":12720,"ticks":216},{"start":22.909092,"duration":0.35,"midi":42,"velocity":45,"hand":"left","tick":12960,"ticks":210},{"start":22.909092,"duration":0.773333,"midi":66,"velocity":59,"hand":"right","tick":12960,"ticks":464},{"start":23.309092,"duration":0.35,"midi":45,"velocity":37,"hand":"left","tick":13200,"ticks":210},{"start":23.709092,"duration":0.35,"midi":54,"velocity":39,"hand":"left","tick":13440,"ticks":210},{"start":23.709092,"duration":0.36,"midi":69,"velocity":55,"hand":"right","tick":13440,"ticks":216},{"start":24.109092,"duration":0.35,"midi":57,"velocity":42,"hand":"left","tick":13680,"ticks":210},{"start":24.109092,"duration":0.773333,"midi":62,"velocity":61,"hand":"right","tick":13680,"ticks":464},{"start":24.509092,"duration":0.35,"midi":50,"velocity":39,"hand":"left","tick":13920,"ticks":210},{"start":24.909092,"duration":0.35,"midi":45,"velocity":36,"hand":"left","tick":14160,"ticks":210},{"start":24.909092,"duration":0.36,"midi":66,"velocity":51,"hand":"right","tick":14160,"ticks":216},{"start":25.309092,"duration":0.35,"midi":40,"velocity":49,"hand":"left","tick":14400,"ticks":210},{"start":25.309092,"duration":0.773333,"midi":67,"velocity":63,"hand":"right","tick":14400,"ticks":464},{"start":25.709092,"duration":0.35,"midi":47,"velocity":41,"hand":"left","tick":14640,"ticks":210},{"start":26.109092,"duration":0.35,"midi":50,"velocity":43,"hand":"left","tick":14880,"ticks":210},{"start":26.109092,"duration":0.36,"midi":71,"velocity":59,"hand":"right","tick":14880,"ticks":216},{"start":26.509092,"duration":0.35,"midi":59,"velocity":46,"hand":"left","tick":15120,"ticks":210},{"start":26.509092,"duration":0.773333,"midi":64,"velocity":65,"hand":"right","tick":15120,"ticks":464},{"start":26.909092,"duration":0.35,"midi":55,"velocity":43,"hand":"left","tick":15360,"ticks":210},{"start":27.309092,"duration":0.35,"midi":47,"velocity":40,"hand":"left","tick":15600,"ticks":210},{"start":27.309092,"duration":0.36,"midi":67,"velocity":55,"hand":"right","tick":15600,"ticks":216},{"start":27.709092,"duration":0.75,"midi":33,"velocity":45,"hand":"left","tick":15840,"ticks":450},{"start":27.709092,"duration":1.173333,"midi":69,"velocity":59,"hand":"right","tick":15840,"ticks":704},{"start":28.509092,"duration":0.35,"midi":49,"velocity":39,"hand":"left","tick":16320,"ticks":210},{"start":28.909092,"duration":0.75,"midi":52,"velocity":42,"hand":"left","tick":16560,"ticks":450},{"start":28.909092,"duration":0.75,"midi":55,"velocity":42,"hand":"left","tick":16560,"ticks":450},{"start":28.909092,"duration":0.36,"midi":67,"velocity":61,"hand":"right","tick":16560,"ticks":216},{"start":29.309092,"duration":0.36,"midi":66,"velocity":55,"hand":"right","tick":16800,"ticks":216},{"start":29.709092,"duration":0.36,"midi":64,"velocity":51,"hand":"right","tick":17040,"ticks":216},{"start":30.109092,"duration":0.336539,"midi":38,"velocity":52,"hand":"left","tick":17280,"ticks":210},{"start":30.109092,"duration":0.74359,"midi":66,"velocity":66,"hand":"right","tick":17280,"ticks":464},{"start":30.493707,"duration":0.336539,"midi":45,"velocity":44,"hand":"left","tick":17520,"ticks":210},{"start":30.878323,"duration":0.336539,"midi":50,"velocity":46,"hand":"left","tick":17760,"ticks":210},{"start":30.878323,"duration":0.346154,"midi":69,"velocity":62,"hand":"right","tick":17760,"ticks":216},{"start":31.262939,"duration":0.336538,"midi":57,"velocity":49,"hand":"left","tick":18000,"ticks":210},{"start":31.262939,"duration":0.346153,"midi":76,"velocity":68,"hand":"right","tick":18000,"ticks":216},{"start":31.647554,"duration":0.336539,"midi":54,"velocity":46,"hand":"left","tick":18240,"ticks":210},{"start":31.647554,"duration":0.346154,"midi":78,"velocity":62,"hand":"right","tick":18240,"ticks":216},{"start":32.03217,"duration":0.336538,"midi":45,"velocity":43,"hand":"left","tick":18480,"ticks":210},{"start":32.03217,"duration":0.346153,"midi":74,"velocity":58,"hand":"right","tick":18480,"ticks":216},{"start":32.416785,"duration":0.336539,"midi":37,"velocity":48,"hand":"left","tick":18720,"ticks":210},{"start":32.416785,"duration":0.74359,"midi":73,"velocity":62,"hand":"right","tick":18720,"ticks":464},{"start":32.8014,"duration":0.336539,"midi":45,"velocity":40,"hand":"left","tick":18960,"ticks":210},{"start":33.186016,"duration":0.336539,"midi":52,"velocity":42,"hand":"left","tick":19200,"ticks":210},{"start":33.186016,"duration":0.346154,"midi":69,"velocity":58,"hand":"right","tick":19200,"ticks":216},{"start":33.570631,"duration":0.336539,"midi":57,"velocity":45,"hand":"left","tick":19440,"ticks":210},{"start":33.570631,"duration":0.74359,"midi":71,"velocity":64,"hand":"right","tick":19440,"ticks":464},{"start":33.955247,"duration":0.336539,"midi":49,"velocity":42,"hand":"left","tick":19680,"ticks":210},{"start":34.339863,"duration":0.336538,"midi":45,"velocity":39,"hand":"left","tick":19920,"ticks":210},{"start":34.339863,"duration":0.346153,"midi":73,"velocity":54,"hand":"right","tick":19920,"ticks":216},{"start":34.724478,"duration":0.336539,"midi":31,"velocity":55,"hand":"left","tick":20160,"ticks":210},{"start":34.724478,"duration":0.74359,"midi":74,"velocity":69,"hand":"right","tick":20160,"ticks":464},{"start":35.109094,"duration":0.336538,"midi":38,"velocity":47,"hand":"left","tick":20400,"ticks":210},{"start":35.493709,"duration":0.336539,"midi":47,"velocity":49,"hand":"left","tick":20640,"ticks":210},{"start":35.493709,"duration":0.346154,"midi":71,"velocity":65,"hand":"right","tick":20640,"ticks":216},{"start":35.878324,"duration":0.336539,"midi":54,"velocity":52,"hand":"left","tick":20880,"ticks":210},{"start":35.878324,"duration":0.74359,"midi":78,"velocity":71,"hand":"right","tick":20880,"ticks":464},{"start":36.26294,"duration":0.336539,"midi":50,"velocity":49,"hand":"left","tick":21120,"ticks":210},{"start":36.647556,"duration":0.336538,"midi":38,"velocity":46,"hand":"left","tick":21360,"ticks":210},{"start":36.647556,"duration":0.346153,"midi":76,"velocity":61,"hand":"right","tick":21360,"ticks":216},{"start":37.032171,"duration":0.721154,"midi":42,"velocity":46,"hand":"left","tick":21600,"ticks":450},{"start":37.032171,"duration":1.128205,"midi":74,"velocity":60,"hand":"right","tick":21600,"ticks":704},{"start":37.801402,"duration":0.336539,"midi":50,"velocity":40,"hand":"left","tick":22080,"ticks":210},{"start":38.186017,"duration":0.721155,"midi":54,"velocity":43,"hand":"left","tick":22320,"ticks":450},{"start":38.186017,"duration":0.721155,"midi":57,"velocity":43,"hand":"left","tick":22320,"ticks":450},{"start":38.186017,"duration":0.74359,"midi":69,"velocity":62,"hand":"right","tick":22320,"ticks":464},{"start":38.955249,"duration":0.346153,"midi":66,"velocity":52,"hand":"right","tick":22800,"ticks":216},{"start":39.339864,"duration":0.336539,"midi":31,"velocity":47,"hand":"left","tick":23040,"ticks":210},{"start":39.339864,"duration":0.74359,"midi":67,"velocity":61,"hand":"right","tick":23040,"ticks":464},{"start":39.72448,"duration":0.336538,"midi":38,"velocity":39,"hand":"left","tick":23280,"ticks":210},{"start":40.109095,"duration":0.336539,"midi":43,"velocity":41,"hand":"left","tick":23520,"ticks":210},{"start":40.109095,"duration":0.346154,"midi":71,"velocity":57,"hand":"right","tick":23520,"ticks":216},{"start":40.49371,"duration":0.336539,"midi":50,"velocity":44,"hand":"left","tick":23760,"ticks":210},{"start":40.49371,"duration":0.74359,"midi":74,"velocity":63,"hand":"right","tick":23760,"ticks":464},{"start":40.878326,"duration":0.336539,"midi":47,"velocity":41,"hand":"left","tick":24000,"ticks":210},{"start":41.262941,"duration":0.336539,"midi":38,"velocity":38,"hand":"left","tick":24240,"ticks":210},{"start":41.262941,"duration":0.346154,"midi":71,"velocity":53,"hand":"right","tick":24240,"ticks":216},{"start":41.647557,"duration":0.336539,"midi":31,"velocity":42,"hand":"left","tick":24480,"ticks":210},{"start":41.647557,"duration":0.74359,"midi":67,"velocity":56,"hand":"right","tick":24480,"ticks":464},{"start":42.032173,"duration":0.336538,"midi":38,"velocity":34,"hand":"left","tick":24720,"ticks":210},{"start":42.416788,"duration":0.336539,"midi":50,"velocity":36,"hand":"left","tick":24960,"ticks":210},{"start":42.416788,"duration":0.346154,"midi":70,"velocity":52,"hand":"right","tick":24960,"ticks":216},{"start":42.801403,"duration":0.336539,"midi":52,"velocity":39,"hand":"left","tick":25200,"ticks":210},{"start":42.801403,"duration":0.74359,"midi":74,"velocity":58,"hand":"right","tick":25200,"ticks":464},{"start":43.186019,"duration":0.336539,"midi":46,"velocity":36,"hand":"left","tick":25440,"ticks":210},{"start":43.570634,"duration":0.336539,"midi":38,"velocity":33,"hand":"left","tick":25680,"ticks":210},{"start":43.570634,"duration":0.346154,"midi":70,"velocity":48,"hand":"right","tick":25680,"ticks":216},{"start":43.95525,"duration":0.336539,"midi":33,"velocity":40,"hand":"left","tick":25920,"ticks":210},{"start":43.95525,"duration":0.74359,"midi":66,"velocity":54,"hand":"right","tick":25920,"ticks":464},{"start":44.339866,"duration":0.336538,"midi":45,"velocity":32,"hand":"left","tick":26160,"ticks":210},{"start":44.724481,"duration":0.336539,"midi":50,"velocity":34,"hand":"left","tick":26400,"ticks":210},{"start":44.724481,"duration":0.346154,"midi":69,"velocity":50,"hand":"right","tick":26400,"ticks":216},{"start":45.109096,"duration":0.336539,"midi":57,"velocity":37,"hand":"left","tick":26640,"ticks":210},{"start":45.109096,"duration":0.74359,"midi":74,"velocity":56,"hand":"right","tick":26640,"ticks":464},{"start":45.493712,"duration":0.336539,"midi":54,"velocity":34,"hand":"left","tick":26880,"ticks":210},{"start":45.878327,"duration":0.336539,"midi":45,"velocity":31,"hand":"left","tick":27120,"ticks":210},{"start":45.878327,"duration":0.346154,"midi":69,"velocity":46,"hand":"right","tick":27120,"ticks":216},{"start":46.262943,"duration":0.815217,"midi":33,"velocity":36,"hand":"left","tick":27360,"ticks":450},{"start":46.262943,"duration":0.840579,"midi":67,"velocity":50,"hand":"right","tick":27360,"ticks":464},{"start":47.132508,"duration":0.380435,"midi":49,"velocity":30,"hand":"left","tick":27840,"ticks":210},{"start":47.132508,"duration":0.391304,"midi":64,"velocity":46,"hand":"right","tick":27840,"ticks":216},{"start":47.56729,"duration":0.815218,"midi":52,"velocity":33,"hand":"left","tick":28080,"ticks":450},{"start":47.56729,"duration":0.815218,"midi":55,"velocity":33,"hand":"left","tick":28080,"ticks":450},{"start":47.56729,"duration":1.275362,"midi":69,"velocity":52,"hand":"right","tick":28080,"ticks":704},{"start":48.871638,"duration":0.765307,"midi":35,"velocity":43,"hand":"left","tick":28800,"ticks":450},{"start":48.871638,"duration":0.789116,"midi":62,"velocity":57,"hand":"right","tick":28800,"ticks":464},{"start":49.687965,"duration":0.357143,"midi":50,"velocity":37,"hand":"left","tick":29280,"ticks":210},{"start":49.687965,"duration":0.367347,"midi":66,"velocity":53,"hand":"right","tick":29280,"ticks":216},{"start":50.096128,"duration":0.765307,"midi":54,"velocity":40,"hand":"left","tick":29520,"ticks":450},{"start":50.096128,"duration":0.789117,"midi":73,"velocity":59,"hand":"right","tick":29520,"ticks":464},{"start":50.912456,"duration":0.357143,"midi":57,"velocity":34,"hand":"left","tick":30000,"ticks":210},{"start":50.912456,"duration":0.367347,"midi":71,"velocity":49,"hand":"right","tick":30000,"ticks":216},{"start":51.320619,"duration":0.765307,"midi":33,"velocity":37,"hand":"left","tick":30240,"ticks":450},{"start":51.320619,"duration":1.19728,"midi":69,"velocity":51,"hand":"right","tick":30240,"ticks":704},{"start":52.136946,"duration":0.357143,"midi":49,"velocity":31,"hand":"left","tick":30720,"ticks":210},{"start":52.54511,"duration":0.765306,"midi":54,"velocity":34,"hand":"left","tick":30960,"ticks":450},{"start":52.54511,"duration":0.789116,"midi":66,"velocity":53,"hand":"right","tick":30960,"ticks":464},{"start":53.361437,"duration":0.357143,"midi":57,"velocity":28,"hand":"left","tick":31440,"ticks":210},{"start":53.361437,"duration":0.367347,"midi":64,"velocity":43,"hand":"right","tick":31440,"ticks":216},{"start":53.7696,"duration":0.765307,"midi":31,"velocity":41,"hand":"left","tick":31680,"ticks":450},{"start":53.7696,"duration":0.789116,"midi":62,"velocity":55,"hand":"right","tick":31680,"ticks":464},{"start":54.585927,"duration":0.357143,"midi":47,"velocity":35,"hand":"left","tick":32160,"ticks":210},{"start":54.585927,"duration":0.367347,"midi":67,"velocity":51,"hand":"right","tick":32160,"ticks":216},{"start":54.99409,"duration":0.765307,"midi":50,"velocity":38,"hand":"left","tick":32400,"ticks":450},{"start":54.99409,"duration":0.789117,"midi":71,"velocity":57,"hand":"right","tick":32400,"ticks":464},{"start":55.810417,"duration":0.357144,"midi":54,"velocity":32,"hand":"left","tick":32880,"ticks":210},{"start":55.810417,"duration":0.367348,"midi":69,"velocity":47,"hand":"right","tick":32880,"ticks":216},{"start":56.218581,"duration":0.765307,"midi":42,"velocity":44,"hand":"left","tick":33120,"ticks":450},{"start":56.218581,"duration":1.19728,"midi":66,"velocity":58,"hand":"right","tick":33120,"ticks":704},{"start":57.034908,"duration":0.357143,"midi":50,"velocity":38,"hand":"left","tick":33600,"ticks":210},{"start":57.443072,"duration":0.765306,"midi":54,"velocity":41,"hand":"left","tick":33840,"ticks":450},{"start":57.443072,"duration":0.765306,"midi":57,"velocity":41,"hand":"left","tick":33840,"ticks":450},{"start":57.443072,"duration":0.789116,"midi":62,"velocity":60,"hand":"right","tick":33840,"ticks":464},{"start":58.259399,"duration":0.367347,"midi":69,"velocity":50,"hand":"right","tick":34320,"ticks":216},{"start":58.667562,"duration":0.765307,"midi":40,"velocity":49,"hand":"left","tick":34560,"ticks":450},{"start":58.667562,"duration":0.789116,"midi":67,"velocity":63,"hand":"right","tick":34560,"ticks":464},{"start":59.483889,"duration":0.357143,"midi":50,"velocity":43,"hand":"left","tick":35040,"ticks":210},{"start":59.483889,"duration":0.367347,"midi":71,"velocity":59,"hand":"right","tick":35040,"ticks":216},{"start":59.892052,"duration":0.765307,"midi":55,"velocity":46,"hand":"left","tick":35280,"ticks":450},{"start":59.892052,"duration":0.789117,"midi":78,"velocity":65,"hand":"right","tick":35280,"ticks":464},{"start":60.708379,"duration":0.357144,"midi":59,"velocity":40,"hand":"left","tick":35760,"ticks":210},{"start":60.708379,"duration":0.367348,"midi":76,"velocity":55,"hand":"right","tick":35760,"ticks":216},{"start":61.116543,"duration":0.765307,"midi":38,"velocity":44,"hand":"left","tick":36000,"ticks":450},{"start":61.116543,"duration":0.789116,"midi":74,"velocity":58,"hand":"right","tick":36000,"ticks":464},{"start":61.93287,"duration":0.357143,"midi":47,"velocity":38,"hand":"left","tick":36480,"ticks":210},{"start":61.93287,"duration":0.367347,"midi":71,"velocity":54,"hand":"right","tick":36480,"ticks":216},{"start":62.341034,"duration":0.765306,"midi":50,"velocity":41,"hand":"left","tick":36720,"ticks":450},{"start":62.341034,"duration":0.789116,"midi":69,"velocity":60,"hand":"right","tick":36720,"ticks":464},{"start":63.157361,"duration":0.357143,"midi":54,"velocity":35,"hand":"left","tick":37200,"ticks":210},{"start":63.157361,"duration":0.367347,"midi":66,"velocity":50,"hand":"right","tick":37200,"ticks":216},{"start":63.565524,"duration":0.765307,"midi":37,"velocity":46,"hand":"left","tick":37440,"ticks":450},{"start":63.565524,"duration":0.789116,"midi":64,"velocity":60,"hand":"right","tick":37440,"ticks":464},{"start":64.381851,"duration":0.357143,"midi":47,"velocity":40,"hand":"left","tick":37920,"ticks":210},{"start":64.381851,"duration":0.367347,"midi":67,"velocity":56,"hand":"right","tick":37920,"ticks":216},{"start":64.790014,"duration":0.765307,"midi":52,"velocity":43,"hand":"left","tick":38160,"ticks":450},{"start":64.790014,"duration":0.789117,"midi":71,"velocity":62,"hand":"right","tick":38160,"ticks":464},{"start":65.606341,"duration":0.357144,"midi":55,"velocity":37,"hand":"left","tick":38640,"ticks":210},{"start":65.606341,"duration":0.367348,"midi":67,"velocity":52,"hand":"right","tick":38640,"ticks":216},{"start":66.014505,"duration":0.765307,"midi":30,"velocity":51,"hand":"left","tick":38880,"ticks":450},{"start":66.014505,"duration":1.19728,"midi":70,"velocity":65,"hand":"right","tick":38880,"ticks":704},{"start":66.830832,"duration":0.357143,"midi":46,"velocity":45,"hand":"left","tick":39360,"ticks":210},{"start":67.238996,"duration":0.765306,"midi":49,"velocity":48,"hand":"left","tick":39600,"ticks":450},{"start":67.238996,"duration":0.765306,"midi":52,"velocity":48,"hand":"left","tick":39600,"ticks":450},{"start":67.238996,"duration":0.789116,"midi":73,"velocity":67,"hand":"right","tick":39600,"ticks":464},{"start":68.055323,"duration":0.367347,"midi":70,"velocity":57,"hand":"right","tick":40080,"ticks":216},{"start":68.463486,"duration":0.336539,"midi":35,"velocity":54,"hand":"left","tick":40320,"ticks":210},{"start":68.463486,"duration":0.74359,"midi":71,"velocity":68,"hand":"right","tick":40320,"ticks":464},{"start":68.848101,"duration":0.336539,"midi":42,"velocity":46,"hand":"left","tick":40560,"ticks":210},{"start":69.232717,"duration":0.336539,"midi":47,"velocity":48,"hand":"left","tick":40800,"ticks":210},{"start":69.232717,"duration":0.346154,"midi":74,"velocity":64,"hand":"right","tick":40800,"ticks":216},{"start":69.617333,"duration":0.336538,"midi":54,"velocity":51,"hand":"left","tick":41040,"ticks":210},{"start":69.617333,"duration":0.743589,"midi":78,"velocity":70,"hand":"right","tick":41040,"ticks":464},{"start":70.001948,"duration":0.336539,"midi":50,"velocity":48,"hand":"left","tick":41280,"ticks":210},{"start":70.386563,"duration":0.336539,"midi":42,"velocity":45,"hand":"left","tick":41520,"ticks":210},{"start":70.386563,"duration":0.346154,"midi":76,"velocity":60,"hand":"right","tick":41520,"ticks":216},{"start":70.771179,"duration":0.336539,"midi":33,"velocity":51,"hand":"left","tick":41760,"ticks":210},{"start":70.771179,"duration":1.128205,"midi":74,"velocity":65,"hand":"right","tick":41760,"ticks":704},{"start":71.155794,"duration":0.336539,"midi":42,"velocity":43,"hand":"left","tick":42000,"ticks":210},{"start":71.54041,"duration":0.336539,"midi":50,"velocity":45,"hand":"left","tick":42240,"ticks":210},{"start":71.925026,"duration":0.336538,"midi":54,"velocity":48,"hand":"left","tick":42480,"ticks":210},{"start":71.925026,"duration":0.743589,"midi":73,"velocity":67,"hand":"right","tick":42480,"ticks":464},{"start":72.309641,"duration":0.336539,"midi":47,"velocity":45,"hand":"left","tick":42720,"ticks":210},{"start":72.694256,"duration":0.336539,"midi":42,"velocity":42,"hand":"left","tick":42960,"ticks":210},{"start":72.694256,"duration":0.346154,"midi":71,"velocity":57,"hand":"right","tick":42960,"ticks":216},{"start":73.078872,"duration":0.336539,"midi":31,"velocity":56,"hand":"left","tick":43200,"ticks":210},{"start":73.078872,"duration":0.74359,"midi":69,"velocity":70,"hand":"right","tick":43200,"ticks":464},{"start":73.463487,"duration":0.336539,"midi":38,"velocity":48,"hand":"left","tick":43440,"ticks":210},{"start":73.848103,"duration":0.336539,"midi":47,"velocity":50,"hand":"left","tick":43680,"ticks":210},{"start":73.848103,"duration":0.346154,"midi":71,"velocity":66,"hand":"right","tick":43680,"ticks":216},{"start":74.232719,"duration":0.336538,"midi":54,"velocity":53,"hand":"left","tick":43920,"ticks":210},{"start":74.232719,"duration":0.743589,"midi":74,"velocity":72,"hand":"right","tick":43920,"ticks":464},{"start":74.617334,"duration":0.336539,"midi":50,"velocity":50,"hand":"left","tick":44160,"ticks":210},{"start":75.001949,"duration":0.336539,"midi":38,"velocity":47,"hand":"left","tick":44400,"ticks":210},{"start":75.001949,"duration":0.346154,"midi":78,"velocity":62,"hand":"right","tick":44400,"ticks":216},{"start":75.386565,"duration":0.721154,"midi":42,"velocity":59,"hand":"left","tick":44640,"ticks":450},{"start":75.386565,"duration":0.74359,"midi":76,"velocity":73,"hand":"right","tick":44640,"ticks":464},{"start":76.155796,"duration":0.336539,"midi":50,"velocity":53,"hand":"left","tick":45120,"ticks":210},{"start":76.155796,"duration":0.346154,"midi":74,"velocity":69,"hand":"right","tick":45120,"ticks":216},{"start":76.540412,"duration":0.721154,"midi":54,"velocity":56,"hand":"left","tick":45360,"ticks":450},{"start":76.540412,"duration":0.721154,"midi":57,"velocity":56,"hand":"left","tick":45360,"ticks":450},{"start":76.540412,"duration":1.128205,"midi":78,"velocity":75,"hand":"right","tick":45360,"ticks":704},{"start":77.694258,"duration":0.336539,"midi":40,"velocity":60,"hand":"left","tick":46080,"ticks":210},{"start":77.694258,"duration":0.74359,"midi":79,"velocity":74,"hand":"right","tick":46080,"ticks":464},{"start":78.078874,"duration":0.336538,"midi":47,"velocity":52,"hand":"left","tick":46320,"ticks":210},{"start":78.463489,"duration":0.336539,"midi":50,"velocity":54,"hand":"left","tick":46560,"ticks":210},{"start":78.463489,"duration":0.346154,"midi":78,"velocity":70,"hand":"right","tick":46560,"ticks":216},{"start":78.848105,"duration":0.336538,"midi":59,"velocity":57,"hand":"left","tick":46800,"ticks":210},{"start":78.848105,"duration":0.743589,"midi":76,"velocity":76,"hand":"right","tick":46800,"ticks":464},{"start":79.23272,"duration":0.336539,"midi":55,"velocity":54,"hand":"left","tick":47040,"ticks":210},{"start":79.617335,"duration":0.336539,"midi":47,"velocity":51,"hand":"left","tick":47280,"ticks":210},{"start":79.617335,"duration":0.346154,"midi":74,"velocity":66,"hand":"right","tick":47280,"ticks":216},{"start":80.001951,"duration":0.336539,"midi":32,"velocity":57,"hand":"left","tick":47520,"ticks":210},{"start":80.001951,"duration":0.74359,"midi":76,"velocity":71,"hand":"right","tick":47520,"ticks":464},{"start":80.386567,"duration":0.336538,"midi":40,"velocity":49,"hand":"left","tick":47760,"ticks":210},{"start":80.771182,"duration":0.336539,"midi":50,"velocity":51,"hand":"left","tick":48000,"ticks":210},{"start":80.771182,"duration":0.346154,"midi":74,"velocity":67,"hand":"right","tick":48000,"ticks":216},{"start":81.155798,"duration":0.336538,"midi":52,"velocity":54,"hand":"left","tick":48240,"ticks":210},{"start":81.155798,"duration":0.743589,"midi":71,"velocity":73,"hand":"right","tick":48240,"ticks":464},{"start":81.540413,"duration":0.336539,"midi":47,"velocity":51,"hand":"left","tick":48480,"ticks":210},{"start":81.925028,"duration":0.336539,"midi":40,"velocity":48,"hand":"left","tick":48720,"ticks":210},{"start":81.925028,"duration":0.346154,"midi":68,"velocity":63,"hand":"right","tick":48720,"ticks":216},{"start":82.309644,"duration":0.336539,"midi":33,"velocity":52,"hand":"left","tick":48960,"ticks":210},{"start":82.309644,"duration":0.74359,"midi":69,"velocity":66,"hand":"right","tick":48960,"ticks":464},{"start":82.69426,"duration":0.336538,"midi":40,"velocity":44,"hand":"left","tick":49200,"ticks":210},{"start":83.078875,"duration":0.336539,"midi":50,"velocity":46,"hand":"left","tick":49440,"ticks":210},{"start":83.078875,"duration":0.346154,"midi":71,"velocity":62,"hand":"right","tick":49440,"ticks":216},{"start":83.463491,"duration":0.336538,"midi":55,"velocity":49,"hand":"left","tick":49680,"ticks":210},{"start":83.463491,"duration":1.128205,"midi":74,"velocity":68,"hand":"right","tick":49680,"ticks":704},{"start":83.848106,"duration":0.336539,"midi":52,"velocity":46,"hand":"left","tick":49920,"ticks":210},{"start":84.232721,"duration":0.336539,"midi":40,"velocity":43,"hand":"left","tick":50160,"ticks":210},{"start":84.617337,"duration":0.721154,"midi":33,"velocity":45,"hand":"left","tick":50400,"ticks":450},{"start":84.617337,"duration":1.128205,"midi":73,"velocity":59,"hand":"right","tick":50400,"ticks":704},{"start":85.386568,"duration":0.336539,"midi":49,"velocity":39,"hand":"left","tick":50880,"ticks":210},{"start":85.771184,"duration":0.721154,"midi":52,"velocity":42,"hand":"left","tick":51120,"ticks":450},{"start":85.771184,"duration":0.721154,"midi":55,"velocity":42,"hand":"left","tick":51120,"ticks":450},{"start":85.771184,"duration":0.743589,"midi":69,"velocity":61,"hand":"right","tick":51120,"ticks":464},{"start":86.540414,"duration":0.346154,"midi":64,"velocity":51,"hand":"right","tick":51600,"ticks":216},{"start":86.92503,"duration":0.669643,"midi":42,"velocity":51,"hand":"left","tick":51840,"ticks":450},{"start":86.92503,"duration":0.690476,"midi":66,"velocity":65,"hand":"right","tick":51840,"ticks":464},{"start":87.639316,"duration":0.690476,"midi":69,"velocity":61,"hand":"right","tick":52320,"ticks":464},{"start":87.996459,"duration":0.666667,"midi":62,"velocity":53,"hand":"left","tick":52560,"ticks":448},{"start":88.353602,"duration":0.690476,"midi":74,"velocity":61,"hand":"right","tick":52800,"ticks":464},{"start":89.067888,"duration":0.669643,"midi":31,"velocity":55,"hand":"left","tick":53280,"ticks":450},{"start":89.067888,"duration":0.690476,"midi":67,"velocity":69,"hand":"right","tick":53280,"ticks":464},{"start":89.782174,"duration":0.690476,"midi":71,"velocity":65,"hand":"right","tick":53760,"ticks":464},{"start":90.139317,"duration":0.666667,"midi":59,"velocity":57,"hand":"left","tick":54000,"ticks":448},{"start":90.49646,"duration":0.690476,"midi":78,"velocity":65,"hand":"right","tick":54240,"ticks":464},{"start":91.210746,"duration":0.669643,"midi":33,"velocity":59,"hand":"left","tick":54720,"ticks":450},{"start":91.210746,"duration":0.690476,"midi":69,"velocity":73,"hand":"right","tick":54720,"ticks":464},{"start":91.925032,"duration":0.690476,"midi":73,"velocity":69,"hand":"right","tick":55200,"ticks":464},{"start":92.282175,"duration":0.666667,"midi":57,"velocity":61,"hand":"left","tick":55440,"ticks":448},{"start":92.639318,"duration":0.690476,"midi":79,"velocity":69,"hand":"right","tick":55680,"ticks":464},{"start":93.353604,"duration":0.669643,"midi":35,"velocity":63,"hand":"left","tick":56160,"ticks":450},{"start":93.353604,"duration":0.690476,"midi":71,"velocity":77,"hand":"right","tick":56160,"ticks":464},{"start":94.06789,"duration":0.690476,"midi":74,"velocity":73,"hand":"right","tick":56640,"ticks":464},{"start":94.425033,"duration":0.666667,"midi":54,"velocity":65,"hand":"left","tick":56880,"ticks":448},{"start":94.782176,"duration":0.690476,"midi":81,"velocity":73,"hand":"right","tick":57120,"ticks":464},{"start":95.496462,"duration":0.301724,"midi":31,"velocity":62,"hand":"left","tick":57600,"ticks":210},{"start":95.496462,"duration":0.310345,"midi":79,"velocity":76,"hand":"right","tick":57600,"ticks":216},{"start":95.84129,"duration":0.301724,"midi":38,"velocity":54,"hand":"left","tick":57840,"ticks":210},{"start":95.84129,"duration":0.310344,"midi":78,"velocity":70,"hand":"right","tick":57840,"ticks":216},{"start":96.186117,"duration":0.301724,"midi":47,"velocity":56,"hand":"left","tick":58080,"ticks":210},{"start":96.186117,"duration":0.310345,"midi":76,"velocity":72,"hand":"right","tick":58080,"ticks":216},{"start":96.530945,"duration":0.301724,"midi":50,"velocity":59,"hand":"left","tick":58320,"ticks":210},{"start":96.530945,"duration":0.310344,"midi":74,"velocity":78,"hand":"right","tick":58320,"ticks":216},{"start":96.875772,"duration":0.301724,"midi":54,"velocity":56,"hand":"left","tick":58560,"ticks":210},{"start":96.875772,"duration":0.310345,"midi":71,"velocity":72,"hand":"right","tick":58560,"ticks":216},{"start":97.2206,"duration":0.301724,"midi":47,"velocity":53,"hand":"left","tick":58800,"ticks":210},{"start":97.2206,"duration":0.310344,"midi":69,"velocity":68,"hand":"right","tick":58800,"ticks":216},{"start":97.565427,"duration":0.301724,"midi":32,"velocity":65,"hand":"left","tick":59040,"ticks":210},{"start":97.565427,"duration":0.310345,"midi":71,"velocity":79,"hand":"right","tick":59040,"ticks":216},{"start":97.910254,"duration":0.301725,"midi":40,"velocity":57,"hand":"left","tick":59280,"ticks":210},{"start":97.910254,"duration":0.310345,"midi":68,"velocity":73,"hand":"right","tick":59280,"ticks":216},{"start":98.255082,"duration":0.301724,"midi":47,"velocity":59,"hand":"left","tick":59520,"ticks":210},{"start":98.255082,"duration":0.310345,"midi":76,"velocity":75,"hand":"right","tick":59520,"ticks":216},{"start":98.599909,"duration":0.301725,"midi":50,"velocity":62,"hand":"left","tick":59760,"ticks":210},{"start":98.599909,"duration":0.310345,"midi":71,"velocity":81,"hand":"right","tick":59760,"ticks":216},{"start":98.944737,"duration":0.301724,"midi":52,"velocity":59,"hand":"left","tick":60000,"ticks":210},{"start":98.944737,"duration":0.310345,"midi":74,"velocity":75,"hand":"right","tick":60000,"ticks":216},{"start":99.289564,"duration":0.301725,"midi":47,"velocity":56,"hand":"left","tick":60240,"ticks":210},{"start":99.289564,"duration":0.310345,"midi":76,"velocity":71,"hand":"right","tick":60240,"ticks":216},{"start":99.634392,"duration":0.301724,"midi":33,"velocity":70,"hand":"left","tick":60480,"ticks":210},{"start":99.634392,"duration":0.310345,"midi":69,"velocity":84,"hand":"right","tick":60480,"ticks":216},{"start":99.979219,"duration":0.301725,"midi":40,"velocity":62,"hand":"left","tick":60720,"ticks":210},{"start":99.979219,"duration":0.310345,"midi":74,"velocity":78,"hand":"right","tick":60720,"ticks":216},{"start":100.324047,"duration":0.301724,"midi":50,"velocity":64,"hand":"left","tick":60960,"ticks":210},{"start":100.324047,"duration":0.310345,"midi":76,"velocity":80,"hand":"right","tick":60960,"ticks":216},{"start":100.668875,"duration":0.301724,"midi":52,"velocity":67,"hand":"left","tick":61200,"ticks":210},{"start":100.668875,"duration":0.310344,"midi":79,"velocity":86,"hand":"right","tick":61200,"ticks":216},{"start":101.013702,"duration":0.301724,"midi":55,"velocity":64,"hand":"left","tick":61440,"ticks":210},{"start":101.013702,"duration":0.310345,"midi":78,"velocity":80,"hand":"right","tick":61440,"ticks":216},{"start":101.35853,"duration":0.301724,"midi":50,"velocity":61,"hand":"left","tick":61680,"ticks":210},{"start":101.35853,"duration":0.310344,"midi":76,"velocity":76,"hand":"right","tick":61680,"ticks":216},{"start":101.703357,"duration":0.765307,"midi":33,"velocity":61,"hand":"left","tick":61920,"ticks":450},{"start":101.703357,"duration":0.789116,"midi":73,"velocity":75,"hand":"right","tick":61920,"ticks":464},{"start":102.519684,"duration":0.357143,"midi":49,"velocity":55,"hand":"left","tick":62400,"ticks":210},{"start":102.519684,"duration":0.367347,"midi":76,"velocity":71,"hand":"right","tick":62400,"ticks":216},{"start":102.927847,"duration":0.765307,"midi":52,"velocity":58,"hand":"left","tick":62640,"ticks":450},{"start":102.927847,"duration":0.765307,"midi":55,"velocity":58,"hand":"left","tick":62640,"ticks":450},{"start":102.927847,"duration":0.789117,"midi":79,"velocity":77,"hand":"right","tick":62640,"ticks":464},{"start":103.744174,"duration":0.367348,"midi":76,"velocity":67,"hand":"right","tick":63120,"ticks":216},{"start":104.152338,"duration":0.330189,"midi":38,"velocity":71,"hand":"left","tick":63360,"ticks":210},{"start":104.152338,"duration":0.72956,"midi":78,"velocity":85,"hand":"right","tick":63360,"ticks":464},{"start":104.164917,"duration":0.701257,"midi":74,"velocity":68,"hand":"right","tick":63368,"ticks":446},{"start":104.529697,"duration":0.330188,"midi":45,"velocity":63,"hand":"left","tick":63600,"ticks":210},{"start":104.907055,"duration":0.330189,"midi":50,"velocity":65,"hand":"left","tick":63840,"ticks":210},{"start":104.907055,"duration":0.339623,"midi":81,"velocity":81,"hand":"right","tick":63840,"ticks":216},{"start":105.284413,"duration":0.330189,"midi":54,"velocity":68,"hand":"left","tick":64080,"ticks":210},{"start":105.284413,"duration":0.72956,"midi":88,"velocity":90,"hand":"right","tick":64080,"ticks":464},{"start":105.296992,"duration":0.701258,"midi":81,"velocity":73,"hand":"right","tick":64088,"ticks":446},{"start":105.661772,"duration":0.330189,"midi":57,"velocity":65,"hand":"left","tick":64320,"ticks":210},{"start":106.03913,"duration":0.330189,"midi":50,"velocity":62,"hand":"left","tick":64560,"ticks":210},{"start":106.03913,"duration":0.339623,"midi":86,"velocity":80,"hand":"right","tick":64560,"ticks":216},{"start":106.416489,"duration":0.330189,"midi":37,"velocity":65,"hand":"left","tick":64800,"ticks":210},{"start":106.416489,"duration":1.106918,"midi":85,"velocity":82,"hand":"right","tick":64800,"ticks":704},{"start":106.429068,"duration":1.078616,"midi":81,"velocity":65,"hand":"right","tick":64808,"ticks":686},{"start":106.793847,"duration":0.330189,"midi":45,"velocity":57,"hand":"left","tick":65040,"ticks":210},{"start":107.171206,"duration":0.330189,"midi":49,"velocity":59,"hand":"left","tick":65280,"ticks":210},{"start":107.548564,"duration":0.330189,"midi":52,"velocity":62,"hand":"left","tick":65520,"ticks":210},{"start":107.548564,"duration":0.339623,"midi":81,"velocity":81,"hand":"right","tick":65520,"ticks":216},{"start":107.561143,"duration":0.311321,"midi":73,"velocity":64,"hand":"right","tick":65528,"ticks":198},{"start":107.925923,"duration":0.330189,"midi":57,"velocity":59,"hand":"left","tick":65760,"ticks":210},{"start":107.925923,"duration":0.72956,"midi":76,"velocity":75,"hand":"right","tick":65760,"ticks":464},{"start":108.303281,"duration":0.330189,"midi":49,"velocity":56,"hand":"left","tick":66000,"ticks":210},{"start":108.68064,"duration":0.330189,"midi":35,"velocity":74,"hand":"left","tick":66240,"ticks":210},{"start":108.68064,"duration":0.72956,"midi":78,"velocity":88,"hand":"right","tick":66240,"ticks":464},{"start":108.693219,"duration":0.701257,"midi":74,"velocity":71,"hand":"right","tick":66248,"ticks":446},{"start":109.057998,"duration":0.330189,"midi":42,"velocity":66,"hand":"left","tick":66480,"ticks":210},{"start":109.435357,"duration":0.330189,"midi":50,"velocity":68,"hand":"left","tick":66720,"ticks":210},{"start":109.435357,"duration":0.339623,"midi":81,"velocity":84,"hand":"right","tick":66720,"ticks":216},{"start":109.812715,"duration":0.330189,"midi":54,"velocity":71,"hand":"left","tick":66960,"ticks":210},{"start":109.812715,"duration":0.72956,"midi":86,"velocity":93,"hand":"right","tick":66960,"ticks":464},{"start":109.825294,"duration":0.701258,"midi":78,"velocity":76,"hand":"right","tick":66968,"ticks":446},{"start":110.190074,"duration":0.330189,"midi":57,"velocity":68,"hand":"left","tick":67200,"ticks":210},{"start":110.567432,"duration":0.330189,"midi":50,"velocity":65,"hand":"left","tick":67440,"ticks":210},{"start":110.567432,"duration":0.339623,"midi":85,"velocity":83,"hand":"right","tick":67440,"ticks":216},{"start":110.944791,"duration":0.330189,"midi":33,"velocity":67,"hand":"left","tick":67680,"ticks":210},{"start":110.944791,"duration":1.106918,"midi":81,"velocity":81,"hand":"right","tick":67680,"ticks":704},{"start":110.95737,"duration":1.078616,"midi":73,"velocity":64,"hand":"right","tick":67688,"ticks":686},{"start":111.322149,"duration":0.330189,"midi":40,"velocity":59,"hand":"left","tick":67920,"ticks":210},{"start":111.699508,"duration":0.330189,"midi":49,"velocity":61,"hand":"left","tick":68160,"ticks":210},{"start":112.076866,"duration":0.330189,"midi":54,"velocity":64,"hand":"left","tick":68400,"ticks":210},{"start":112.076866,"duration":0.72956,"midi":78,"velocity":83,"hand":"right","tick":68400,"ticks":464},{"start":112.089445,"duration":0.701258,"midi":73,"velocity":66,"hand":"right","tick":68408,"ticks":446},{"start":112.454225,"duration":0.330189,"midi":57,"velocity":61,"hand":"left","tick":68640,"ticks":210},{"start":112.831583,"duration":0.330189,"midi":49,"velocity":58,"hand":"left","tick":68880,"ticks":210},{"start":112.831583,"duration":0.339623,"midi":76,"velocity":73,"hand":"right","tick":68880,"ticks":216},{"start":113.208942,"duration":0.330189,"midi":31,"velocity":69,"hand":"left","tick":69120,"ticks":210},{"start":113.208942,"duration":0.72956,"midi":74,"velocity":83,"hand":"right","tick":69120,"ticks":464},{"start":113.221521,"duration":0.701257,"midi":71,"velocity":66,"hand":"right","tick":69128,"ticks":446},{"start":113.5863,"duration":0.330189,"midi":38,"velocity":61,"hand":"left","tick":69360,"ticks":210},{"start":113.963659,"duration":0.330189,"midi":47,"velocity":63,"hand":"left","tick":69600,"ticks":210},{"start":113.963659,"duration":0.339623,"midi":79,"velocity":79,"hand":"right","tick":69600,"ticks":216},{"start":114.341018,"duration":0.330188,"midi":50,"velocity":66,"hand":"left","tick":69840,"ticks":210},{"start":114.341018,"duration":0.729559,"midi":83,"velocity":85,"hand":"right","tick":69840,"ticks":464},{"start":114.353596,"duration":0.701258,"midi":78,"velocity":68,"hand":"right","tick":69848,"ticks":446},{"start":114.718376,"duration":0.330189,"midi":54,"velocity":63,"hand":"left","tick":70080,"ticks":210},{"start":115.095735,"duration":0.330188,"midi":47,"velocity":60,"hand":"left","tick":70320,"ticks":210},{"start":115.095735,"duration":0.339622,"midi":81,"velocity":75,"hand":"right","tick":70320,"ticks":216},{"start":115.473093,"duration":0.330189,"midi":42,"velocity":71,"hand":"left","tick":70560,"ticks":210},{"start":115.473093,"duration":0.72956,"midi":78,"velocity":85,"hand":"right","tick":70560,"ticks":464},{"start":115.485672,"duration":0.701257,"midi":74,"velocity":68,"hand":"right","tick":70568,"ticks":446},{"start":115.850452,"duration":0.330188,"midi":45,"velocity":63,"hand":"left","tick":70800,"ticks":210},{"start":116.22781,"duration":0.330189,"midi":50,"velocity":65,"hand":"left","tick":71040,"ticks":210},{"start":116.22781,"duration":0.339623,"midi":81,"velocity":81,"hand":"right","tick":71040,"ticks":216},{"start":116.605169,"duration":0.330188,"midi":54,"velocity":68,"hand":"left","tick":71280,"ticks":210},{"start":116.605169,"duration":0.729559,"midi":74,"velocity":87,"hand":"right","tick":71280,"ticks":464},{"start":116.617747,"duration":0.701258,"midi":69,"velocity":70,"hand":"right","tick":71288,"ticks":446},{"start":116.982527,"duration":0.330189,"midi":57,"velocity":65,"hand":"left","tick":71520,"ticks":210},{"start":117.359886,"duration":0.330188,"midi":50,"velocity":62,"hand":"left","tick":71760,"ticks":210},{"start":117.359886,"duration":0.339622,"midi":78,"velocity":77,"hand":"right","tick":71760,"ticks":216},{"start":117.737244,"duration":0.330189,"midi":40,"velocity":77,"hand":"left","tick":72000,"ticks":210},{"start":117.737244,"duration":0.72956,"midi":79,"velocity":91,"hand":"right","tick":72000,"ticks":464},{"start":117.749823,"duration":0.701257,"midi":71,"velocity":74,"hand":"right","tick":72008,"ticks":446},{"start":118.114603,"duration":0.330188,"midi":47,"velocity":69,"hand":"left","tick":72240,"ticks":210},{"start":118.491961,"duration":0.330189,"midi":50,"velocity":71,"hand":"left","tick":72480,"ticks":210},{"start":118.491961,"duration":0.339623,"midi":83,"velocity":87,"hand":"right","tick":72480,"ticks":216},{"start":118.86932,"duration":0.330188,"midi":55,"velocity":74,"hand":"left","tick":72720,"ticks":210},{"start":118.86932,"duration":0.729559,"midi":90,"velocity":96,"hand":"right","tick":72720,"ticks":464},{"start":118.881898,"duration":0.701258,"midi":83,"velocity":79,"hand":"right","tick":72728,"ticks":446},{"start":119.246678,"duration":0.330189,"midi":59,"velocity":71,"hand":"left","tick":72960,"ticks":210},{"start":119.624037,"duration":0.330188,"midi":50,"velocity":68,"hand":"left","tick":73200,"ticks":210},{"start":119.624037,"duration":0.339622,"midi":88,"velocity":86,"hand":"right","tick":73200,"ticks":216},{"start":120.001395,"duration":0.707547,"midi":33,"velocity":69,"hand":"left","tick":73440,"ticks":450},{"start":120.001395,"duration":1.106918,"midi":85,"velocity":86,"hand":"right","tick":73440,"ticks":704},{"start":120.013974,"duration":1.078616,"midi":79,"velocity":69,"hand":"right","tick":73448,"ticks":686},{"start":120.756112,"duration":0.330189,"midi":49,"velocity":63,"hand":"left","tick":73920,"ticks":210},{"start":121.133471,"duration":0.707547,"midi":52,"velocity":66,"hand":"left","tick":74160,"ticks":450},{"start":121.133471,"duration":0.707547,"midi":55,"velocity":66,"hand":"left","tick":74160,"ticks":450},{"start":121.133471,"duration":0.339622,"midi":83,"velocity":85,"hand":"right","tick":74160,"ticks":216},{"start":121.146049,"duration":0.311321,"midi":79,"velocity":68,"hand":"right","tick":74168,"ticks":198},{"start":121.510829,"duration":0.339623,"midi":81,"velocity":79,"hand":"right","tick":74400,"ticks":216},{"start":121.888188,"duration":0.339622,"midi":79,"velocity":75,"hand":"right","tick":74640,"ticks":216},{"start":122.265546,"duration":0.35,"midi":31,"velocity":61,"hand":"left","tick":74880,"ticks":210},{"start":122.265546,"duration":0.773333,"midi":78,"velocity":75,"hand":"right","tick":74880,"ticks":464},{"start":122.665546,"duration":0.35,"midi":38,"velocity":53,"hand":"left","tick":75120,"ticks":210},{"start":123.065546,"duration":0.35,"midi":47,"velocity":55,"hand":"left","tick":75360,"ticks":210},{"start":123.065546,"duration":0.36,"midi":76,"velocity":71,"hand":"right","tick":75360,"ticks":216},{"start":123.465546,"duration":0.35,"midi":54,"velocity":58,"hand":"left","tick":75600,"ticks":210},{"start":123.465546,"duration":0.773333,"midi":74,"velocity":77,"hand":"right","tick":75600,"ticks":464},{"start":123.865546,"duration":0.35,"midi":50,"velocity":55,"hand":"left","tick":75840,"ticks":210},{"start":124.265546,"duration":0.35,"midi":38,"velocity":52,"hand":"left","tick":76080,"ticks":210},{"start":124.265546,"duration":0.36,"midi":71,"velocity":67,"hand":"right","tick":76080,"ticks":216},{"start":124.665546,"duration":0.35,"midi":31,"velocity":57,"hand":"left","tick":76320,"ticks":210},{"start":124.665546,"duration":0.773333,"midi":79,"velocity":71,"hand":"right","tick":76320,"ticks":464},{"start":125.065546,"duration":0.35,"midi":38,"velocity":49,"hand":"left","tick":76560,"ticks":210},{"start":125.465546,"duration":0.35,"midi":50,"velocity":51,"hand":"left","tick":76800,"ticks":210},{"start":125.465546,"duration":0.36,"midi":76,"velocity":67,"hand":"right","tick":76800,"ticks":216},{"start":125.865546,"duration":0.35,"midi":52,"velocity":54,"hand":"left","tick":77040,"ticks":210},{"start":125.865546,"duration":0.773333,"midi":74,"velocity":73,"hand":"right","tick":77040,"ticks":464},{"start":126.265546,"duration":0.35,"midi":46,"velocity":51,"hand":"left","tick":77280,"ticks":210},{"start":126.665546,"duration":0.35,"midi":38,"velocity":48,"hand":"left","tick":77520,"ticks":210},{"start":126.665546,"duration":0.36,"midi":70,"velocity":63,"hand":"right","tick":77520,"ticks":216},{"start":127.065546,"duration":0.35,"midi":33,"velocity":50,"hand":"left","tick":77760,"ticks":210},{"start":127.065546,"duration":0.773333,"midi":78,"velocity":64,"hand":"right","tick":77760,"ticks":464},{"start":127.465546,"duration":0.35,"midi":45,"velocity":42,"hand":"left","tick":78000,"ticks":210},{"start":127.865546,"duration":0.35,"midi":50,"velocity":44,"hand":"left","tick":78240,"ticks":210},{"start":127.865546,"duration":0.36,"midi":76,"velocity":60,"hand":"right","tick":78240,"ticks":216},{"start":128.265546,"duration":0.35,"midi":57,"velocity":47,"hand":"left","tick":78480,"ticks":210},{"start":128.265546,"duration":0.773333,"midi":74,"velocity":66,"hand":"right","tick":78480,"ticks":464},{"start":128.665546,"duration":0.35,"midi":54,"velocity":44,"hand":"left","tick":78720,"ticks":210},{"start":129.065546,"duration":0.35,"midi":45,"velocity":41,"hand":"left","tick":78960,"ticks":210},{"start":129.065546,"duration":0.36,"midi":69,"velocity":56,"hand":"right","tick":78960,"ticks":216},{"start":129.465546,"duration":0.872093,"midi":33,"velocity":42,"hand":"left","tick":79200,"ticks":450},{"start":129.465546,"duration":0.899225,"midi":67,"velocity":56,"hand":"right","tick":79200,"ticks":464},{"start":130.395779,"duration":0.406977,"midi":49,"velocity":36,"hand":"left","tick":79680,"ticks":210},{"start":130.395779,"duration":0.418605,"midi":64,"velocity":52,"hand":"right","tick":79680,"ticks":216},{"start":130.860895,"duration":0.872094,"midi":52,"velocity":39,"hand":"left","tick":79920,"ticks":450},{"start":130.860895,"duration":0.872094,"midi":55,"velocity":39,"hand":"left","tick":79920,"ticks":450},{"start":130.860895,"duration":0.899226,"midi":61,"velocity":58,"hand":"right","tick":79920,"ticks":464},{"start":131.791129,"duration":0.418604,"midi":64,"velocity":48,"hand":"right","tick":80400,"ticks":216},{"start":132.256245,"duration":0.815217,"midi":38,"velocity":39,"hand":"left","tick":80640,"ticks":450},{"start":132.256245,"duration":0.840579,"midi":66,"velocity":53,"hand":"right","tick":80640,"ticks":464},{"start":133.12581,"duration":0.380435,"midi":45,"velocity":33,"hand":"left","tick":81120,"ticks":210},{"start":133.12581,"duration":0.391304,"midi":69,"velocity":49,"hand":"right","tick":81120,"ticks":216},{"start":133.560593,"duration":0.815217,"midi":54,"velocity":36,"hand":"left","tick":81360,"ticks":450},{"start":133.560593,"duration":0.840579,"midi":76,"velocity":55,"hand":"right","tick":81360,"ticks":464},{"start":134.430158,"duration":0.391304,"midi":74,"velocity":45,"hand":"right","tick":81840,"ticks":216},{"start":134.86494,"duration":0.815217,"midi":37,"velocity":35,"hand":"left","tick":82080,"ticks":450},{"start":134.86494,"duration":1.275362,"midi":73,"velocity":49,"hand":"right","tick":82080,"ticks":704},{"start":135.734505,"duration":0.380435,"midi":45,"velocity":29,"hand":"left","tick":82560,"ticks":210},{"start":136.169287,"duration":0.815218,"midi":52,"velocity":32,"hand":"left","tick":82800,"ticks":450},{"start":136.169287,"duration":0.84058,"midi":69,"velocity":51,"hand":"right","tick":82800,"ticks":464},{"start":137.038852,"duration":0.391305,"midi":64,"velocity":41,"hand":"right","tick":83280,"ticks":216},{"start":137.473635,"duration":0.815217,"midi":31,"velocity":38,"hand":"left","tick":83520,"ticks":450},{"start":137.473635,"duration":0.840579,"midi":71,"velocity":52,"hand":"right","tick":83520,"ticks":464},{"start":138.3432,"duration":0.380435,"midi":38,"velocity":32,"hand":"left","tick":84000,"ticks":210},{"start":138.3432,"duration":0.391304,"midi":69,"velocity":48,"hand":"right","tick":84000,"ticks":216},{"start":138.777983,"duration":0.815217,"midi":50,"velocity":35,"hand":"left","tick":84240,"ticks":450},{"start":138.777983,"duration":0.840579,"midi":78,"velocity":54,"hand":"right","tick":84240,"ticks":464},{"start":139.647548,"duration":0.391304,"midi":74,"velocity":44,"hand":"right","tick":84720,"ticks":216},{"start":140.08233,"duration":0.815217,"midi":31,"velocity":33,"hand":"left","tick":84960,"ticks":450},{"start":140.08233,"duration":0.84058,"midi":70,"velocity":47,"hand":"right","tick":84960,"ticks":464},{"start":140.951895,"duration":0.380435,"midi":46,"velocity":27,"hand":"left","tick":85440,"ticks":210},{"start":140.951895,"duration":0.391304,"midi":67,"velocity":43,"hand":"right","tick":85440,"ticks":216},{"start":141.386677,"duration":0.815218,"midi":52,"velocity":30,"hand":"left","tick":85680,"ticks":450},{"start":141.386677,"duration":0.84058,"midi":76,"velocity":49,"hand":"right","tick":85680,"ticks":464},{"start":142.256243,"duration":0.391304,"midi":74,"velocity":39,"hand":"right","tick":86160,"ticks":216},{"start":142.691025,"duration":0.892857,"midi":42,"velocity":31,"hand":"left","tick":86400,"ticks":450},{"start":142.691025,"duration":1.396825,"midi":69,"velocity":45,"hand":"right","tick":86400,"ticks":704},{"start":143.643406,"duration":0.416667,"midi":45,"velocity":25,"hand":"left","tick":86880,"ticks":210},{"start":144.119597,"duration":0.892857,"midi":50,"velocity":28,"hand":"left","tick":87120,"ticks":450},{"start":144.119597,"duration":0.920634,"midi":66,"velocity":47,"hand":"right","tick":87120,"ticks":464},{"start":145.071978,"duration":0.428571,"midi":64,"velocity":37,"hand":"right","tick":87600,"ticks":216},{"start":145.548168,"duration":0.892857,"midi":40,"velocity":28,"hand":"left","tick":87840,"ticks":450},{"start":145.548168,"duration":0.920635,"midi":67,"velocity":42,"hand":"right","tick":87840,"ticks":464},{"start":146.500549,"duration":0.416667,"midi":47,"velocity":22,"hand":"left","tick":88320,"ticks":210},{"start":146.500549,"duration":0.428571,"midi":71,"velocity":38,"hand":"right","tick":88320,"ticks":216},{"start":146.97674,"duration":0.892857,"midi":50,"velocity":25,"hand":"left","tick":88560,"ticks":450},{"start":146.97674,"duration":1.396825,"midi":64,"velocity":44,"hand":"right","tick":88560,"ticks":704},{"start":148.405311,"duration":1.041667,"midi":33,"velocity":25,"hand":"left","tick":89280,"ticks":450},{"start":148.405311,"duration":1.629629,"midi":74,"velocity":39,"hand":"right","tick":89280,"ticks":704},{"start":149.516422,"duration":0.486111,"midi":50,"velocity":19,"hand":"left","tick":89760,"ticks":210},{"start":150.071978,"duration":1.041666,"midi":49,"velocity":22,"hand":"left","tick":90000,"ticks":450},{"start":150.071978,"duration":1.629629,"midi":73,"velocity":41,"hand":"right","tick":90000,"ticks":704},{"start":151.183088,"duration":0.486112,"midi":55,"velocity":16,"hand":"left","tick":90480,"ticks":210},{"start":151.738644,"duration":1.171875,"midi":38,"velocity":23,"hand":"left","tick":90720,"ticks":450},{"start":151.738644,"duration":3.708333,"midi":74,"velocity":37,"hand":"right","tick":90720,"ticks":1424},{"start":152.363644,"duration":1.796875,"midi":45,"velocity":15,"hand":"left","tick":90960,"ticks":690},{"start":152.988644,"duration":2.421875,"midi":54,"velocity":17,"hand":"left","tick":91200,"ticks":930},{"start":153.613644,"duration":1.796875,"midi":57,"velocity":20,"hand":"left","tick":91440,"ticks":690}],"pedals":[{"start":0.022727,"end":2.662879,"tick":12,"endTick":1406},{"start":2.75,"end":5.390152,"tick":1452,"endTick":2846},{"start":5.477273,"end":8.117425,"tick":2892,"endTick":4286},{"start":8.204546,"end":9.481062,"tick":4332,"endTick":5006},{"start":9.568183,"end":10.844698,"tick":5052,"endTick":5726},{"start":10.929092,"end":13.252425,"tick":5772,"endTick":7166},{"start":13.329092,"end":15.652425,"tick":7212,"endTick":8606},{"start":15.729092,"end":18.052425,"tick":8652,"endTick":10046},{"start":18.129092,"end":20.452425,"tick":10092,"endTick":11486},{"start":20.529092,"end":22.852425,"tick":11532,"endTick":12926},{"start":22.929092,"end":25.252425,"tick":12972,"endTick":14366},{"start":25.329092,"end":27.652425,"tick":14412,"endTick":15806},{"start":27.729092,"end":30.052425,"tick":15852,"endTick":17246},{"start":30.128323,"end":32.362298,"tick":17292,"endTick":18686},{"start":32.436016,"end":34.669991,"tick":18732,"endTick":20126},{"start":34.743709,"end":36.977684,"tick":20172,"endTick":21566},{"start":37.051402,"end":39.285377,"tick":21612,"endTick":23006},{"start":39.359095,"end":41.59307,"tick":23052,"endTick":24446},{"start":41.666788,"end":42.746916,"tick":24492,"endTick":25166},{"start":42.820634,"end":43.900763,"tick":25212,"endTick":25886},{"start":43.974481,"end":46.208456,"tick":25932,"endTick":27326},{"start":46.284682,"end":47.505696,"tick":27372,"endTick":28046},{"start":47.58903,"end":48.810044,"tick":28092,"endTick":28766},{"start":48.892046,"end":51.262796,"tick":28812,"endTick":30206},{"start":51.341027,"end":53.711777,"tick":30252,"endTick":31646},{"start":53.790008,"end":56.160758,"tick":31692,"endTick":33086},{"start":56.238989,"end":58.609739,"tick":33132,"endTick":34526},{"start":58.68797,"end":61.05872,"tick":34572,"endTick":35966},{"start":61.136951,"end":63.507701,"tick":36012,"endTick":37406},{"start":63.585932,"end":65.956682,"tick":37452,"endTick":38846},{"start":66.034913,"end":67.181172,"tick":38892,"endTick":39566},{"start":67.259404,"end":68.405663,"tick":39612,"endTick":40286},{"start":68.482717,"end":70.716692,"tick":40332,"endTick":41726},{"start":70.79041,"end":73.024385,"tick":41772,"endTick":43166},{"start":73.098103,"end":75.332078,"tick":43212,"endTick":44606},{"start":75.405796,"end":77.639771,"tick":44652,"endTick":46046},{"start":77.713489,"end":79.947464,"tick":46092,"endTick":47486},{"start":80.021182,"end":81.10131,"tick":47532,"endTick":48206},{"start":81.175028,"end":82.255157,"tick":48252,"endTick":48926},{"start":82.328875,"end":84.56285,"tick":48972,"endTick":50366},{"start":84.636568,"end":86.870543,"tick":50412,"endTick":51806},{"start":95.513703,"end":96.482094,"tick":57612,"endTick":58286},{"start":96.548186,"end":97.516576,"tick":58332,"endTick":59006},{"start":97.582668,"end":98.551059,"tick":59052,"endTick":59726},{"start":98.617151,"end":99.585541,"tick":59772,"endTick":60446},{"start":99.651633,"end":100.620024,"tick":60492,"endTick":61166},{"start":100.686116,"end":101.654506,"tick":61212,"endTick":61886},{"start":101.723765,"end":102.870024,"tick":61932,"endTick":62606},{"start":102.948256,"end":104.094515,"tick":62652,"endTick":63326},{"start":104.171206,"end":105.230954,"tick":63372,"endTick":64046},{"start":105.303281,"end":106.36303,"tick":64092,"endTick":64766},{"start":106.435357,"end":107.495105,"tick":64812,"endTick":65486},{"start":107.567432,"end":108.627181,"tick":65532,"endTick":66206},{"start":108.699508,"end":109.759256,"tick":66252,"endTick":66926},{"start":109.831583,"end":110.891332,"tick":66972,"endTick":67646},{"start":110.963659,"end":112.023407,"tick":67692,"endTick":68366},{"start":112.095734,"end":113.155483,"tick":68412,"endTick":69086},{"start":113.22781,"end":114.287558,"tick":69132,"endTick":69806},{"start":114.359885,"end":115.419634,"tick":69852,"endTick":70526},{"start":115.491961,"end":116.551709,"tick":70572,"endTick":71246},{"start":116.624036,"end":117.683785,"tick":71292,"endTick":71966},{"start":117.756112,"end":118.81586,"tick":72012,"endTick":72686},{"start":118.888187,"end":119.947936,"tick":72732,"endTick":73406},{"start":120.020263,"end":121.080011,"tick":73452,"endTick":74126},{"start":121.152338,"end":122.212087,"tick":74172,"endTick":74846},{"start":122.285546,"end":124.608879,"tick":74892,"endTick":76286},{"start":124.685546,"end":125.808879,"tick":76332,"endTick":77006},{"start":125.885546,"end":127.008879,"tick":77052,"endTick":77726},{"start":127.085546,"end":129.408879,"tick":77772,"endTick":79166},{"start":129.488802,"end":132.190353,"tick":79212,"endTick":80606},{"start":132.277984,"end":134.803346,"tick":80652,"endTick":82046},{"start":134.886679,"end":137.412041,"tick":82092,"endTick":83486},{"start":137.495374,"end":140.020736,"tick":83532,"endTick":84926},{"start":140.104069,"end":141.325083,"tick":84972,"endTick":85646},{"start":141.408417,"end":142.629431,"tick":85692,"endTick":86366},{"start":142.714835,"end":145.480708,"tick":86412,"endTick":87806},{"start":145.571978,"end":148.337851,"tick":87852,"endTick":89246},{"start":148.433089,"end":149.993274,"tick":89292,"endTick":89966},{"start":150.099755,"end":151.65994,"tick":90012,"endTick":90686},{"start":151.769894,"end":155.488644,"tick":90732,"endTick":92160}],"guide":["先听左手的距离。第 1 小节前三格，右手沉默。第 4 格才出现 A4，末格的 E4 是 D 和弦上的九度，像一个尚未说完的问题。","第 5 小节唱 F♯4、A4、E5、D5，时值为 2、1、2、1 格。A 到 E 跳纯五度，E 到 D 回落大二度。第 13 小节在 E 与 D 之间插入 F♯，最后的落点没有变。","第 21 小节把轮廓移到关系小调 B 小调，唱 D4、F♯4、C♯5、B4。第 27–29 小节用 C♯ø7 → F♯7 → Bm 收紧方向，听第 28 小节末的 A♯4 如何向上走半音到 B4。","第 37–40 小节不踩踏板。左手落在第 1、4 格，右手落在第 1、3、5 格。左手第二次落点从 D4 经 B3、A3 降到 F♯3，右手每小节首音 F♯4、G4、A4、B4 反向上行。第 41 小节两手突然铺满六格。","第 45 小节复现主题，高八度，强拍下方加入较轻的和声音。第 51 小节到达全曲最高音 F♯6。第 53–55 小节又看见降 B，先前的阴影没有消失。","第 57 小节回到最初音区，左手退回稀疏的三个落点。第 63 小节 D5 留在属和弦上，再下行至 C♯5。第 64 小节回到 D5，左手依次送出 D、A、F♯、A，让踏板替手指接住低音。"]}</script>
+<script>
+const $=id=>document.getElementById(id);
+const song=JSON.parse($('music').textContent);
+const sections=song.sections,bars=song.bars,L=song.duration;
+const pos=(a,t)=>Math.max(0,a.findLastIndex(x=>x.start<=t));
+const fmt=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
+
+const notes=song.notes.map(n=>{
+  const t=n.start+n.duration;
+  const p=song.pedals.find(x=>x.start<t&&t<x.end);
+  return {...n,end:p?p.end:t};
+});
+
+let ac,master,bus,anchor=0,offset=0,playing=false;
+let idx=0,clock=0,raf=0,mode='both';
+const samples=new Map();
+
+function init(){
+  ac=new AudioContext({latencyHint:'interactive'});
+  master=ac.createGain();
+  master.gain.value=.78;
+
+  const limiter=ac.createDynamicsCompressor();
+  limiter.threshold.value=-9;
+  limiter.ratio.value=6;
+  master.connect(limiter);
+  limiter.connect(ac.destination);
+
+  const room=ac.createConvolver();
+  const wet=ac.createGain();
+  const ir=ac.createBuffer(2,Math.floor(ac.sampleRate*1.65),ac.sampleRate);
+  let seed=573;
+
+  for(let c=0;c<2;c++){
+    const a=ir.getChannelData(c);
+    for(let i=0;i<a.length;i++){
+      seed=(Math.imul(seed,1664525)+1013904223)>>>0;
+      a[i]=i<ac.sampleRate*.017
+        ?0
+        :(seed/2147483648-1)*Math.exp(-6*i/a.length);
+    }
+  }
+  room.buffer=ir;
+  wet.gain.value=.16;
+  master.connect(room);
+  room.connect(wet);
+  wet.connect(limiter);
+}
+
+// 每个音高只合成一次。
+// 独立衰减的分音、轻微非谐性和偏调的弦共同产生击弦音色。
+function sample(p){
+  if(samples.has(p))return samples.get(p);
+
+  const hz=440*2**((p-69)/12),sr=ac.sampleRate;
+  const b=ac.createBuffer(1,Math.floor(6*sr),sr);
+  const a=b.getChannelData(0);
+  const life=Math.min(2.1,1.27*(220/hz)**.28);
+  const amps=[1,.48,.24,.14,.098,.068,.051,.03,.018,.012];
+
+  function wave(f,amp,tau){
+    if(f>=.47*sr)return;
+    const w=2*Math.PI*f/sr;
+    const r=Math.exp(-1/(sr*tau));
+    const k=2*Math.cos(w)*r,q=r*r;
+    let x=0,y=-amp*Math.sin(w)/r;
+    const end=Math.min(a.length,Math.floor(sr*tau*8));
+
+    for(let i=0;i<end;i++){
+      a[i]+=x;
+      const z=k*x-q*y;
+      y=x;x=z;
+    }
+  }
+
+  amps.forEach((gain,j)=>{
+    const h=j+1;
+    wave(
+      hz*h*Math.sqrt(1+.00015*(h*h-1)),
+      gain,
+      life/(1+.37*j+.06*j*j)
+    );
+  });
+
+  wave(hz*1.0014,.24,life*.83);
+  wave(hz*.9991,.2,life*.9);
+
+  for(let i=0;i<a.length;i++)
+    a[i]*=.34*Math.min(1,i/(sr*.003),(a.length-i)/(sr*.17));
+
+  samples.set(p,b);
+  return b;
+}
+
+function voice(n,now){
+  if(mode!=='both'&&mode!==n.hand)return;
+
+  const source=ac.createBufferSource();
+  const g=ac.createGain();
+  const filter=ac.createBiquadFilter();
+  const pan=ac.createStereoPanner();
+
+  source.buffer=sample(n.midi);
+
+  const t=Math.max(now,ac.currentTime,anchor+n.start);
+  const cut=Math.max(0,t-anchor-n.start);
+  const off=anchor+n.end;
+
+  if(off<t+.004||cut>=source.buffer.duration)return;
+
+  const v=n.velocity/100;
+  filter.frequency.value=Math.min(
+    15000,700+8200*v*v+30*Math.max(0,n.midi-55)
+  );
+  filter.Q.value=.2;
+  pan.pan=(n.midi-60)/110;
+
+  g.gain.setValueAtTime(0,t);
+  g.gain.linearRampToValueAtTime(
+    .44*v**1.5,
+    Math.min(t+(cut>.02 ? .012 : .003),off)
+  );
+  g.gain.setTargetAtTime(.00001,off,n.midi<48 ? .125 : .072);
+
+  source.connect(filter);
+  filter.connect(g);
+  g.connect(pan);
+  pan.connect(bus);
+
+  source.start(t,cut);
+  source.stop(off+.85);
+}
+
+function time(){
+  return playing
+    ?Math.min(L,Math.max(offset,ac.currentTime-anchor))
+    :offset;
+}
+
+function plan(){
+  const now=ac.currentTime;
+  while(idx<notes.length&&anchor+notes[idx].start<now+.24){
+    const n=notes[idx++];
+    if(n.end>offset)voice(n,now);
+  }
+}
+
+function halt(){
+  offset=time();
+  playing=false;
+  clearInterval(clock);
+  cancelAnimationFrame(raf);
+
+  if(bus){
+    const old=bus;
+    bus=null;
+    old.gain.setTargetAtTime(0,ac.currentTime,.008);
+    setTimeout(()=>old.disconnect(),90);
+  }
+  $('play').textContent=offset>=L?'从头听':'播放';
+}
+
+function go(){
+  if(offset>=L)offset=0;
+  bus=ac.createGain();
+  bus.connect(master);
+  idx=0;
+  anchor=ac.currentTime+.055-offset;
+  playing=true;
+
+  $('play').textContent='暂停';
+  plan();
+  clock=setInterval(plan,25);
+  frame();
+}
+
+function seek(t){
+  const was=playing;
+  if(was)halt();
+  offset=Math.min(L,Math.max(0,t));
+  if(was&&offset<L)go();
+  else paint();
+}
+
+$('play').onclick=async()=>{
+  if(playing){
+    halt();paint();return;
+  }
+
+  $('play').disabled=true;
+  try{
+    if(!ac)init();
+    await ac.resume();
+    go();
+  }catch(e){
+    halt();
+    $('tip').textContent='声音启动失败，请在桌面 Chrome 中允许播放后重试。';
+  }finally{
+    $('play').disabled=false;
+  }
+};
+
+$('progress').max=L;
+$('progress').oninput=e=>seek(Number(e.target.value));
+$('part').onchange=e=>{mode=e.target.value;seek(time())};
+$('again').onclick=()=>seek(0);
+
+function frame(){
+  if(time()>=L)halt();
+  paint();
+  if(playing)raf=requestAnimationFrame(frame);
+}
+
+document.addEventListener('visibilitychange',()=>{
+  if(document.hidden&&playing){
+    halt();
+    paint();
+  }
+});
+
+const parts=[...document.querySelectorAll('[data-bar]')];
+for(const button of parts)
+  button.onclick=()=>seek(bars[Number(button.dataset.bar)-1].start);
+
+const roll=$('roll');
+const ctx=roll.getContext('2d');
+let last='',part=-1;
+
+function paint(){
+  const t=time();
+  const b=pos(bars,t);
+  const s=pos(sections,t);
+  const bar=bars[b];
+  const next=bars[b+1]?.start??L;
+  const beat=Math.min(5,Math.floor(6*(t-bar.start)/(next-bar.start)));
+
+  $('progress').value=t;
+  const label=fmt(t)+' / '+fmt(L);
+  if($('time').textContent!==label)$('time').textContent=label;
+
+  if(s!==part){
+    part=s;
+    $('tip').textContent=song.guide[s];
+    $('name').textContent=sections[s].name;
+
+    for(const x of document.querySelectorAll('.section'))
+      x.classList.toggle('on',Number(x.dataset.bar)===sections[s].bar);
+  }
+
+  const mark=b+'-'+beat;
+  if(mark!==last){
+    last=mark;
+    $('bar').textContent='第 '+(b+1)+' / 64 小节';
+    $('harmony').textContent=bar.chord;
+    $('speed').textContent='附点四分音符 = '+bar.tempo;
+
+    [...$('beats').children].forEach(
+      (x,i)=>x.classList.toggle('on',i===beat)
+    );
+
+    for(const x of document.querySelectorAll('.chord'))
+      x.classList.toggle('on',+x.dataset.bar===b+1);
+  }
+
+  $('pedal').textContent=song.pedals.some(x=>x.start<=t&&t<x.end)
+    ?'踏板 ↓':'踏板 ↑';
+
+  const w=roll.width,h=roll.height,x0=w*.22,dx=w/8;
+  ctx.fillStyle='#102637';
+  ctx.fillRect(0,0,w,h);
+
+  const y=p=>h-14-(p-28)*(h-28)/64;
+  ctx.font='14px monospace';
+
+  for(let p=36;p<=84;p+=12){
+    ctx.fillStyle='#294152';
+    ctx.fillRect(0,y(p)+3,w,1);
+    ctx.fillStyle='#98acb7';
+    ctx.fillText('C'+(p/12-1),6,y(p));
+  }
+
+  for(const m of bars){
+    const x=x0+(m.start-t)*dx;
+    if(x<0||x>w)continue;
+    ctx.fillStyle='#294152';
+    ctx.fillRect(x,0,1,h);
+    ctx.fillStyle='#98acb7';
+    ctx.fillText(m.bar+'',x+6,18);
+  }
+
+  for(const n of notes){
+    if(n.start>t+6.3)break;
+    if(n.end<t-1.9)continue;
+
+    const x=x0+(n.start-t)*dx,yy=y(n.midi);
+    ctx.fillStyle=n.hand==='right'?'#ffbe74':'#78daca';
+
+    const muted=mode!=='both'&&mode!==n.hand;
+    ctx.globalAlpha=muted ? .08 : .26;
+    ctx.fillRect(x,yy,dx*(n.end-n.start),6);
+
+    ctx.globalAlpha=muted ? .14 : n.start<=t&&t<n.end?1:.78;
+    ctx.fillRect(x,yy,Math.max(3,dx*n.duration-1),6);
+    ctx.globalAlpha=1;
+  }
+
+  ctx.fillStyle='#fff3d5';
+  ctx.fillRect(x0,0,2,h);
+}
+
+roll.onclick=e=>{
+  const r=roll.getBoundingClientRect();
+  seek(time()+((e.clientX-r.left)/r.width-.22)*8);
+};
+
+paint();
+</script>
+</body></html>
