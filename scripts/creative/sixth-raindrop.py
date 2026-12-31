@@ -1,4 +1,4 @@
-"""《第六滴雨》· 第三版。Python 3.10+，只用标准库，离线生成。"""
+"""《第六滴雨》· 第四版。Python 3.10+，只用标准库，离线生成。"""
 from hashlib import sha256
 from html import escape
 from html.parser import HTMLParser
@@ -15,14 +15,7 @@ TITLE = '第六滴雨'
 PPQ, E = 480, 240
 T = 6 * E
 SCALE = {'D': 2, 'E': 4, 'F#': 6, 'G': 7, 'A': 9, 'B': 11, 'C#': 1}
-STATEMENT, CLIMAX = 5, 41
-FORM = [
-    (1, '引子'), (STATEMENT, '初唱'), (13, '应答'), (21, '低回'),
-    (29, '渐强'), (CLIMAX, '开窗'), (49, '尾声'),
-]
-
-# 第一版 5b00265 的 45–52 小节，按 JSON 的右手高音线和每拍内声抄录。
-# 音名后的 :n 表示 n 个八分音符。每行还记录基准力度和两个内声音高。
+# 第一次录入后对照 5b00265 的 JSON，保留第一版主旋律、和声和力度。
 WINDOW = (
     ('Dadd9',  'F#5:2 A5 E6:2 D6',  82, (74, 81)),
     ('A/C#',   'C#6:3 A5 E5:2',     76, (81, 73)),
@@ -33,9 +26,8 @@ WINDOW = (
     ('Em9',    'G5:2 B5 F#6:2 E6',  88, (71, 83)),
     ('A7',     'C#6:3 B5 A5 G5',    80, (79, 79)),
 )
-# 从原 JSON 单独提取的指纹。仅去掉全曲时间偏移，保留和弦、速度、
-# 每次起音的相对 tick、键长、音高、力度、手别和踏板。无须 Git 即可复验。
-ORIGINAL_HASH = '6ac07ffd4fdf86ee86b4b11f27d5ddc6bc420cd0d8b42de4bb83875c5db69fc9'
+# 第一版第 45–52 小节和弦及 30 个高音的相对 tick、时长、音高。
+ORIGINAL_HASH = '6f2523e0d0db717e41fb348252ce65d815b0844ae0fe711af3660210525f5c56'
 
 
 def melody(text, shift=0):
@@ -48,68 +40,134 @@ def melody(text, shift=0):
     return tuple(result)
 
 
-def phrase(lines):
-    return [(ch, melody(tune), level, bpm) for ch, tune, level, bpm in lines]
+# 故事先于谱面。水珠先独自敲窗，与同伴汇流，卡在窗栓下，
+# 第二股水把它推过木棱，窗被推开，最后一滴终于从檐下落地。
+# 每个节点尾部有两小节专写给下一段，最后一段以独奏收束。
+STATEMENT, CLIMAX = 9, 55
+STORY = [
+    (1, '叩窗', '第一滴雨敲在玻璃上，隔了一会儿，远处才传来第二声。',
+     '开头只有右手。第 3 小节低音第一次回答，第 5 小节左手才把空隙连起来。',
+     '第 7–8 小节低音守住 A，左手从三次起音增加到五次，预告连续的水声。'),
+    (9, '汇流', '几滴雨沿同一条水痕滑下，先后追上了彼此。',
+     '主题在中音区唱完整。第 10 小节把三音拉成等长的两格，下一小节又把重心推到第二个音上。',
+     '第 17–18 小节让低音从 D 经过 C♯ 走向 A，右手内声先接住长音，下一句才开始独立行走。'),
+    (19, '两道水痕', '两道水痕一高一低，一道往上扬，另一道从旁边滑过。',
+     '第 19–20、23–24 小节，主线向上伸展时，第二条旋律从 A 依次落到 F♯、E、C♯、A。',
+     '第 29–30 小节撤去连续分解，左手接管旋律。两个短音之后留一格空白，预示窗栓下的停顿。'),
+    (31, '受阻', '水珠撞在木窗栓上，试了三次，都被挡了回来。',
+     '原来 F♯、A 之后能跳到 E，现在只碰到 B。三次尝试的起音从 F♯4 降到 D4、B3。低音还在往前走。',
+     '第 39–40 小节在 A 低音上先悬住 D，再落到 C♯。先前断开的八分音符重新连起来。'),
+    (41, '越过木棱', '后面的水追上来，托着受阻的那一滴越过木棱。',
+     '第 41–44 小节把三音开头逐级抬高。第 45–46 小节由左手接唱副旋律。第 49–52 小节右手从三音加到六音。',
+     '第 53–54 小节持续 A 低音，先冲到 B5，随后挂留音 D5 解决到 C♯5。踏板松开，空一格再进高潮。'),
+    (55, '开窗', '窗被推开，积在玻璃上的水一齐落下，光从外面照进来。',
+     '第 55–62 小节保留第一版高音线。八度托起句头，副旋律在高处回来，第 59–61 小节左手接唱右手的三个音。',
+     '第 63–64 小节从 A7 回到 Dadd9。高声部 G5 落到 F♯5，先撤八度，再撤内声，左手也逐渐疏开。'),
+    (65, '檐下', '雨停后，最后一滴沿窗沿滚到檐下，终于落地。',
+     '第 68 小节把主题开头拉长，第 69 小节才落到 D。低音最后一次靠近，最后一小节只留右手的 D4。',
+     ''),
+]
+FORM = [(m, name) for m, name, *_ in STORY]
+BRIDGES = [(m - 2, m - 1) for m, _ in FORM[1:]]
+LAYERS = {'lead': '主旋律', 'flow': '分解伴奏', 'inner': '右手内声',
+          'bass': '低音旋律', 'reply': '副旋律', 'octave': '八度叠加', 'echo': '左手回声'}
 
 
-# 和声、旋律、基准力度、每分钟附点四分音符数。两次完整主题共用同一份谱。
+def score(lines):
+    """每行依次为和弦、触键基准、速度和旋律。短横线为休止。"""
+    result = []
+    for line in lines.strip().splitlines():
+        chord, level, bpm, text = line.split(maxsplit=3)
+        result.append((chord, melody(text), int(level), int(bpm)))
+    return result
+
+
+# 第一次完整陈述保留高音线的音序，重新分配各音的时值。
+RHYTHMS = ((2, 1, 2, 1), (2, 2, 2), (1, 2, 2, 1), (2, 2, 2),
+           (2, 1, 2, 1), (1, 2, 2, 1), (2, 1, 2, 1), (2, 1, 2, 1))
+
+
+def first_statement():
+    for i, ((ch, line, _, _), lengths) in enumerate(zip(WINDOW, RHYTHMS, strict=True)):
+        pitches = [p for p, _ in melody(line, -12)]
+        assert sum(lengths) == 6
+        yield (ch, tuple(zip(pitches, lengths, strict=True)),
+               (54, 51, 57, 52, 55, 58, 64, 56)[i], (48, 48, 49, 49, 50, 50, 51, 48)[i])
+
+
 BARS = (
-    phrase([
-        ('Dadd9',     'F#3:2 A3 E4:2 D4',  39, 40),
-        ('A/C#',      'C#4:3 A3:2 -',      36, 41),
-        ('Gadd9',     'B3:2 D4 A4:2 G4',   44, 44),
-        ('A7sus4-A7', 'E4:2 D4 C#4:2 E4',  49, 46),
-    ])
-    + [(ch, melody(tune, -12), level, bpm)
-       for (ch, tune, _, _), level, bpm in zip(
-           WINDOW, (57, 51, 60, 52, 54, 57, 64, 56),
-           (48, 48, 49, 49, 49, 50, 50, 48), strict=True)]
-    + phrase([
-        # 13–20 · 把向上的五度拆开，先唱进 D5，再把句顶推到 A5。
-        ('Dadd9',    'F#4 A4 D5 E5:2 F#5', 60, 49),
-        ('A/C#',     'E5:3 C#5:2 A4',      56, 49),
-        ('Bm9',      'B4 C#5 D5 F#5:2 A5', 67, 51),
-        ('Aadd9',    'E5:3 C#5 B4 A4',     59, 51),
-        ('Gmaj9',    'G4:2 B4 D5:2 A4',    57, 50),
-        ('D/F#',     'F#4:2 A4 D5:3',      54, 49),
-        ('Em9',      'B4 A4 G4 F#4:2 E4',  51, 47),
-        ('F#m7/A',   'C#4:2 E4 F#4:3',     46, 44),
-        # 21–28 · 两个短音折向一个跨过第二大拍的长音。左手从拍后应答。
-        ('Bm7',      'F#4 D4 B3:4',        43, 44),
-        ('Dmaj7/A',  'C#4:2 D4 F#4:2 E4',  46, 44),
-        ('G',        'D4 B3 G3:4',         40, 43),
-        ('D/F#',     'A3:2 D4 E4:2 F#4',   45, 44),
-        ('Em9',      'G4 E4 B3:4',         48, 45),
-        ('Bm7/D',    'D4:2 F#4 A4:2 B4',   52, 46),
-        ('Gmaj7',    'B4 G4 D4:2 E4 F#4',  55, 47),
-        ('A7sus4-A7','G4:2 E4 C#4:2 E4',   56, 48),
-        # 29–32 · 沿 D 大调模进。每小节保留“上三度，再上五度”。
-        ('Dadd9',    'F#4:2 A4 E5 D5 A4',  59, 49),
-        ('Gmaj7',    'G4:2 B4 F#5 E5 D5',  62, 50),
-        ('A7',       'A4:2 C#5 G5 F#5 E5', 66, 51),
-        ('Bm7',      'B4:2 D5 A5:2 F#5',   71, 52),
-        # 33–40 · 先让出半句呼吸，再从熟悉的收尾抬高到属和弦。
-        ('Gmaj7',    'D5:3 B4:2 D5',       62, 51),
-        ('D/F#',     'A4:2 D5 F#5:2 D5',   64, 51),
-        ('Em9',      'G4:2 B4 F#5:2 E5',   69, 52),
-        ('A7',       'C#5:3 B4 A4 G4',     63, 51),
-        ('Dadd9/F#', 'F#4 A4 D5 E5:2 F#5', 68, 52),
-        ('Gmaj7',    'G5:2 F#5 D5:2 B4',   72, 53),
-        ('Em9',      'B4 E5 G5 B5:2 A5',   78, 54),
-        ('A7sus4-A7','G5:2 D5 C#5 E5:2',   71, 50),
-    ])
+    score("""
+Dadd9 38 41 F#4:2 A4 E5:2 D5
+A/C# 35 40 C#5:3 A4:2 -
+Bm7 40 41 F#4:2 A4 D5:3
+D/F# 38 42 A4:3 F#4:2 -
+Gmaj7 44 43 D4:2 G4 B4:2 A4
+Em9 45 44 G4:2 B4 F#4:2 E4
+A7sus4 46 45 E4:2 A4 D5:2 B4
+A7 49 47 C#5:2 A4 G4 E4:2
+""")
+    + list(first_statement())
+    + score("""
+Dadd9 55 48 F#4:2 A4 E5:3
+A/C# 52 47 C#5:2 A4 E4:3
+""")
+    + score("""
+Dadd9 62 49 F#4 A4 D5 F#5:2 E5
+A/C# 56 49 C#5:3 A4 E4:2
+Gmaj9 67 51 G4 B4 D5 A5:2 G5
+D/F# 59 50 F#5:2 D5 A4:2 F#4
+Bm11 63 51 B4 C#5 D5 E5:2 D5
+A/C# 55 50 C#5:3 A4 E4:2
+Gmaj7 64 51 G4 B4 D5 F#5:2 D5
+Em9 57 50 B4 G4:2 F#4 E4:2
+D/F# 54 49 F#4:2 A4 D5:2 A4
+Gmaj7 52 48 B4:2 A4 G4:2 F#4
+Em9 48 46 E4:2 G4 B4:3
+F#m7/A 44 43 A4 F#4 E4 F#4:2 -
+""")
+    + score("""
+Bm7 46 44 F#4 A4 B4:4
+Dmaj7/A 42 43 A4 F#4 D4:3 -
+Gmaj7 41 42 D4 F#4 G4:4
+D/F# 38 41 F#4 D4 A3:3 -
+Em7 37 40 B3 D4 E4:4
+Bm7/D 32 37 D4 B3 F#3:3 -
+Gmaj7 40 41 G3:2 B3 D4:2 B3
+Em7 44 43 G3:2 B3 E4:3
+A7sus4 48 45 E4:2 A4 D5:2 B4
+A7 51 47 C#5:2 A4 E4:2 -
+""")
+    + score("""
+Dadd9 56 48 F#4:2 A4 E5 D5 A4
+Gmaj7 60 49 G4:2 B4 F#5 E5 D5
+A7 63 50 A4:2 C#5 G5 F#5 E5
+Bm7 66 51 B4:2 D5 F#5 D5 A4
+Dadd9 62 50 F#4:2 A4 E5:2 D5
+A/E 58 49 C#5:3 A4 E4:2
+Gmaj9 64 50 G4:2 B4 F#5:2 D5
+A7 57 48 C#5:2 A4 G4:3
+D/F# 59 49 F#4:3 A4 D5:2
+Gmaj7 64 51 G4:2 B4 D5:2 F#5
+Bm7 68 53 B4:2 D5 F#5 A5 F#5
+Em9 73 55 G5 F#5 E5 B4 D5 E5
+A7sus4 78 56 D5 E5 G5 A5 B5 A5
+A7 72 47 G5:2 D5 C#5 E5 -
+""")
     + [(ch, melody(tune), level, 53) for ch, tune, level, _ in WINDOW]
-    + phrase([
-        # 49–56 · A7 上的 G5 下行解决，保留内声一拍，再逐层收去伴奏。
-        ('Dadd9',    'F#5:3 E5 D5:2',       70, 51),
-        ('A/C#',     'C#5:2 A4 E5:2 C#5',   62, 50),
-        ('Bm7',      'D5:3 B4:2 A4',        57, 48),
-        ('D/F#',     'F#4:3 E4:2 D4',       52, 47),
-        ('Gmaj7',    'D4:2 G4 B4:2 A4',     48, 45),
-        ('Dadd9/F#', 'F#4:2 A4 E5:2 D5',    46, 43),
-        ('A7',       'C#5:3 A4 E4:2',       40, 39),
-        ('D',        'D4:6',                34, 33),
-    ])
+    + score("""
+Dadd9 69 51 F#5:3 E5 D5:2
+A/C# 61 48 C#5:2 A4 C#5:2 -
+""")
+    + score("""
+Bm7 57 47 D5:3 B4 A4:2
+D/F# 52 46 F#4:3 E4:2 D4
+Gmaj7 50 45 D4:2 G4 B4:2 A4
+Dadd9/F# 47 44 F#4:2 A4 E5:3
+Dadd9 44 43 D5:3 A4:2 F#4
+Em7 40 41 G4:2 E4 D4:3
+A7 36 38 C#4:3 E4:2 -
+D 30 33 D4:6
+""")
 )
 END = len(BARS) * T
 TEMPO = {i + 1: bpm for i, (_, _, _, bpm) in enumerate(BARS)
@@ -117,37 +175,45 @@ TEMPO = {i + 1: bpm for i, (_, _, _, bpm) in enumerate(BARS)
 speeds = [round(40_000_000 / bpm) for _, _, _, bpm in BARS]
 clock = list(accumulate((3 * us for us in speeds), initial=0))
 
-# 左手分解和弦，斜线后的音在低声部。高潮沿用第一版的五个实际音位。
+# 低音线与分解型分开写。低回处的低音跨越两个大拍，填上右手长音的空隙。
+BASS = {
+    3: 'B2:3 F#3:3', 4: 'F#2:2 A2 D3:2 -',
+    17: 'D3:2 E3 F#3:2 D3', 18: 'C#3:2 E3 C#3:2 A2',
+    29: 'E3:2 F#3 G3:2 B2', 30: 'A2 C#3 E3 F#3:2 -',
+    31: 'B2:2 D3 F#3:2 E3', 32: 'A2:2 C#3 D3:2 -',
+    33: 'G2:2 B2 D3:2 C#3', 34: 'F#2:2 A2 D3:2 -',
+    35: 'E2:2 G2 B2:2 A2', 36: 'D2:2 F#2 A2:2 -',
+    37: 'G2:2 B2 D3:2 B2', 38: 'E2:2 G2 B2:2 D3',
+    69: 'D3:2 E3 F#3:2 A2', 70: 'E3:2 D3 B2:3', 71: 'A2:2 E3 G3:2 -',
+}
+# 一个独立的五音下行答句。每次从第二大拍进入，跨小节落下。
+# 音程与节奏不变，第 45 小节交给左手，高潮移高八度。
+ANSWERS = {19: ('right', 0), 23: ('right', 0), 45: ('left', -12),
+           55: ('right', 12), 61: ('right', 12)}
+ANSWER = ((3, 69, 2), (5, 66, 1), (6, 64, 3), (9, 61, 1), (10, 57, 2))
+# 和声内声只在指定的长音下进入。与副旋律分配不同的时段。
+INNER = {
+    13: {3: 66}, 15: {3: 71}, 17: {3: 69}, 18: {0: 69},
+    21: {3: 78}, 22: {0: 74}, 25: {3: 71}, 27: {3: 66}, 29: {3: 64},
+    38: {3: 59}, 39: {3: 69}, 40: {0: 67},
+    42: {3: 71}, 43: {3: 73}, 44: {3: 71}, 47: {3: 71}, 48: {0: 67},
+    50: {3: 67}, 51: {3: 74}, 52: {0: 71}, 53: {3: 74}, 54: {0: 74},
+    58: {3: 73}, 59: {3: 78}, 60: {3: 69}, 63: {0: 74}, 65: {0: 66},
+}
+OCTAVES = {55: (0,), 57: (0, 3), 58: (0,), 59: (0,), 60: (0,), 61: (0,)}
+# 右手前三个音唱到第三音时，左手把它们压缩成三个八分音符。
+ECHOES = {59: (50, 55, 59), 60: (54, 57, 50), 61: (43, 47, 54)}
+BREATHS = {30, 32, 34, 36, 40, 54, 64, 71}
 VOICES = {
-    'Dadd9':     (38, 45, 50, 54, 57),
-    'A/C#':      (37, 45, 49, 52, 57),
-    'Bm7':       (35, 42, 50, 54, 57),
-    'F#m7/A':    (33, 40, 49, 54, 57),
-    'Gmaj7':     (31, 38, 47, 50, 54),
-    'D/F#':      (42, 45, 50, 54, 57),
-    'Em9':       (40, 47, 50, 55, 59),
-    'A7':        (33, 40, 49, 52, 55),
-    'Gadd9':     (31, 38, 47, 50, 57),
-    'Aadd9':     (33, 40, 45, 49, 52),
-    'A7sus4-A7': (33, 40, 50, 49, 55),
-    'D':         (38, 45, 50, 54, 57),
+    'Dadd9': (38, 45, 50, 54, 57), 'D/F#': (42, 45, 50, 54, 57),
+    'A/C#': (37, 45, 49, 52, 57), 'A7': (33, 40, 49, 52, 55),
+    'Gmaj7': (31, 38, 47, 50, 54), 'Bm7': (35, 42, 50, 54, 57),
+    'F#m7/A': (33, 40, 49, 54, 57), 'Em9': (40, 47, 50, 55, 59),
+    'A7sus4': (33, 40, 45, 50, 55),
 }
 VOICES['Dadd9/F#'] = VOICES['D/F#']
 VOICES['Gmaj9'] = VOICES['Gmaj7']
-VOICES['Bm9'] = VOICES['Bm7']
-# 每拍晚一格的两个和声音程，中间空出第二拍的拍头。
-REPLIES = {
-    'Bm7':     (35, (42, 50), (45, 54)),
-    'Dmaj7/A': (33, (45, 50), (45, 54)),
-    'G':       (31, (38, 47), (43, 50)),
-    'D/F#':    (42, (45, 50), (50, 57)),
-    'Em9':     (40, (47, 55), (50, 54)),
-    'Bm7/D':   (38, (42, 47), (45, 54)),
-    'Gmaj7':   (31, (38, 47), (47, 54)),
-}
-# 进入高潮前逐渐出现的右手内声。键为小节号、格数（从 0 开始）。
-INNER = {(33, 0): 71, (35, 3): 71, (37, 3): 69, (38, 0): 71,
-         (39, 3): 79, (40, 0): 74, (49, 0): 74}
+VOICES['Bm11'] = VOICES['Bm7']
 notes, pedals = [], []
 
 
@@ -156,101 +222,110 @@ def sec(t):
     return round((clock[i] + (j * speeds[i] / PPQ if j else 0)) / 1e6, 6)
 
 
-def add(hand, at, pitch, length, velocity):
+def add(hand, role, at, pitch, length, velocity):
     notes.append(dict(
         start=sec(at), duration=round(sec(at + length) - sec(at), 6),
-        midi=pitch, velocity=velocity, hand=hand, tick=at, ticks=length,
+        midi=pitch, velocity=velocity, hand=hand, role=role, tick=at, ticks=length,
     ))
 
 
-def accompaniment(m, chord):
-    """依次给出格数、实际音高、占用格数。相同格数为同时弹奏。"""
-    if 21 <= m <= 27:
-        bass, first, second = REPLIES[chord]
-        yield 0, bass, 1
-        for j, pair in ((1, first), (4, second)):
-            for p in pair:
-                yield j, p, 2
-        if m == 27:
-            yield 3, 38, 1
-        return
-
-    if m <= 2:
-        pattern = [(0, 0, 2), (2, 1, 1), (3, 2, 2)]
-    elif m == 3:
-        pattern = [(0, 0, 2), (2, 1, 1), (3, 3, 2), (5, 2, 1)]
-    elif m == 4:
-        pattern = [(0, 0, 2), (2, 2, 1), (3, 3, 2), (5, 4, 1)]
-    elif m in (28, 40):
-        pattern = [(0, 0, 1), (1, 1, 1), (2, 2, 1),
-                   (3, 3, 1), (4, 4, 1), (5, 1, 1)]
-    elif m == 48:
-        pattern = [(0, 0, 2), (2, 2, 1), (3, 3, 2), (3, 4, 2)]
-    elif m in (12, 16, 20, 36, 50, 51):
-        pattern = [(0, 0, 1), (1, 1, 2), (3, 3, 1), (4, 4, 2)]
-    elif 52 <= m <= 54:
-        pattern = [(0, 0, 2), (2, 1, 1), (3, 4, 2)]
-    elif m == 55:
-        yield 0, 45, 3
-        yield 3, 55, 2
-        return
-    elif m == 56:
-        pattern = [(0, 0, 2), (2, 1, 1), (3, 3, 2)]
+def flow(m, chord):
+    """按段落渐次填入或抽走弱位。副旋律与回声占用的格子留给对应声部。"""
+    voices = VOICES[chord]
+    if m in (5, 6, 7, 39, 68):
+        pattern = {0: 0, 2: 1, 3: 3}
+    elif m == 54:
+        voices = (33, 40, 45, 49, 55)
+        pattern = dict(enumerate(range(5)))
+    elif m in (8, 40, 64):
+        pattern = {0: 0, 1: 1, 2: 2, 3: 4, 4: 3}
+    elif m in (16, 26, 28, 48, 49, 66, 67):
+        pattern = {0: 0, 2: 1, 3: 4, 5: 2}
+    elif m in (20, 24):
+        pattern = {0: 0, 1: 1, 2: 2, 3: 3, 4: 2, 5: 1}
+    elif m in (45, 59, 60, 61):
+        pattern = {0: 0, 1: 1, 2: 2}
+    elif m == 62:
+        pattern = {0: 0, 2: 2, 3: 3}
+    elif m == 50:
+        pattern = {0: 0, 1: 1, 2: 2, 3: 4, 5: 2}
     else:
-        if 37 <= m <= 47:
-            order = (0, 1, 2, 3, 4, 2)
-        elif 29 <= m <= 35:
-            order = (0, 1, 2, 4, 3, 2)
-        else:
-            order = (0, 1, 2, 4, 3, 1) if m % 2 or m == 8 else (0, 1, 3, 4, 2, 1)
-        pattern = [(i, k, 1) for i, k in enumerate(order)]
-    for j, k, n in pattern:
-        yield j, VOICES[chord][k], n
+        order = (0, 1, 2, 3, 4, 2) if 51 <= m <= 63 else (0, 1, 2, 4, 3, 1)
+        pattern = dict(enumerate(order))
+    stop = 3 if m in ECHOES or m == 45 else 5 if m in BREATHS or m == 62 else 6
+    for j, k in pattern.items():
+        end = next((u for u in pattern if u > j), stop)
+        yield j, voices[k], end - j
+    if m == 62:
+        yield 3, voices[4], 2
+
+
+def write_bar(m, chord, tune, v):
+    base = (m - 1) * T
+    j = 0
+    for p, n in tune:
+        if p is not None:
+            gain = v + (3, -3, -1, 5, -1, -5)[j] + (3 if p >= 84 else 0)
+            length = n * E - (16 if n > 1 else 24)
+            at = base + j * E
+            add('right', 'lead', at, p, length, gain)
+            if j in OCTAVES.get(m, ()):
+                add('right', 'octave', at + 8, p - 12, length - 18, gain - 14)
+            if j in INNER.get(m, {}):
+                add('right', 'inner', at + 8, INNER[m][j], length - 18, gain - 17)
+        j += n
+
+    if m in ANSWERS:
+        hand, shift = ANSWERS[m]
+        for i, (pos, pitch, n) in enumerate(ANSWER):
+            level = BARS[m - 1 + pos // 6][2]
+            add(hand, 'reply', base + pos * E + 8, pitch + shift,
+                n * E - 40, level - (7, 10, 8, 11, 13)[i])
+    if m in BASS:
+        j = 0
+        for pitch, n in melody(BASS[m]):
+            if pitch is not None:
+                add('left', 'bass', base + j * E, pitch, n * E - 36,
+                    v - 9 + (3 if j in (0, 3) else 0))
+            j += n
+    elif m not in (1, 2, 46, 72):
+        for j, pitch, n in flow(m, chord):
+            vel = v - 17 + (6, -2, 0, 3, 0, -3)[j]
+            add('left', 'flow', base + j * E, pitch, n * E - 40, vel)
+    if m in ECHOES:
+        for i, p in enumerate(ECHOES[m]):
+            add('left', 'echo', base + (3 + i) * E, p, E - 38, v - 9 - i)
+
+    # 留白小节最后一格松开双手与踏板，休止也占时间。
+    stop = 5 if m in BREATHS else 6
+    for j in (0, 3):
+        a = base + j * E + 12
+        b = base + min(j + 3, stop) * E - 34
+        if m == len(BARS) and j == 3:
+            b = END
+        pedals.append(dict(start=sec(a), end=sec(b), tick=a, endTick=b))
+
+
+def sections():
+    ends = [m - 1 for m, _ in FORM[1:]] + [len(BARS)]
+    return [(a, b, name) for (a, name), b in zip(FORM, ends, strict=True)]
 
 
 def compose():
     notes.clear()
     pedals.clear()
-    for m, (chord, tune, v, _) in enumerate(BARS, 1):
-        base = (m - 1) * T
-        peak = CLIMAX <= m < CLIMAX + len(WINDOW)
-        j = 0
-        for p, n in tune:
-            if p is not None:
-                gain = v + (3, -3, -1, 5, -1, -5)[j] + (3 if p >= 84 else 0)
-                length = n * E - (16 if n > 1 else 24)
-                add('right', base + j * E, p, length, gain)
-                inner = INNER.get((m, j))
-                if peak and j in (0, 3):
-                    inner = WINDOW[m - CLIMAX][3][j // 3]
-                if inner is not None:
-                    assert 2 <= p - inner <= 12
-                    add('right', base + j * E + 8, inner, length - 18, gain - 17)
-            j += n
-
-        # 在宽跳前提前松键，余音交给踏板。原段保留原按键时长。
-        left = list(accompaniment(m, chord))
-        next_bass = next(accompaniment(m + 1, BARS[m][0]))[1] if m < len(BARS) else None
-        for j, pitch, n in left:
-            gain = v - 17 + (6, -2, 0, 3, 0, -3)[j]
-            following = [p for k, p, _ in left if k == j + n]
-            if j + n == 6 and next_bass is not None:
-                following.append(next_bass)
-            reach = max((abs(p - pitch) for p in following), default=0)
-            release = 30 if peak or reach <= 12 else min(120, 60 + 6 * (reach - 12))
-            add('left', base + j * E, pitch, n * E - release, gain)
-
-        # 密集处每大拍清踏板。低回段长音上留出空隙，曲尾一踏到底。
-        step = 6 if m in (1, 2, 3, 21, 23, 25, 51, 52, 53, 56) else 3
-        for k in range(0, 6, step):
-            a = base + k * E + 12
-            b = base + (k + step) * E - (0 if m == len(BARS) else 34)
-            pedals.append(dict(start=sec(a), end=sec(b), tick=a, endTick=b))
-
+    for m, (chord, tune, level, _) in enumerate(BARS, 1):
+        write_bar(m, chord, tune, level)
     notes.sort(key=lambda n: (n['tick'], n['hand'], n['midi']))
+    nodes = []
+    for (a, b, name), (_, _, scene, guide, link) in zip(sections(), STORY, strict=True):
+        active = {n['role'] for n in notes if (a-1)*T <= n['tick'] < b*T}
+        nodes.append(dict(name=name, bar=a, start=sec((a-1)*T), scene=scene, endBar=b,
+                          layers=[LAYERS[k] for k in LAYERS if k in active],
+                          transition=[b-1, b] if link else [], bridge=link))
     return dict(
         title=TITLE, slug=SLUG, ppq=PPQ, meter='6/8', key='D', duration=sec(END),
-        sections=[dict(name=name, bar=m, start=sec((m - 1) * T)) for m, name in FORM],
+        sections=nodes, guide=[x[3] for x in STORY], roles=LAYERS,
         bars=[dict(bar=i + 1, chord=ch, start=sec(i * T), tempo=bpm)
               for i, (ch, _, _, bpm) in enumerate(BARS)],
         notes=notes, pedals=pedals,
@@ -317,82 +392,80 @@ def pitch_name(pitch):
 
 
 def verify_theme(actual, song):
-    """从反读的 MIDI 提取每格最高音，微错开的内声也归入同一格。"""
-    tops = {}
+    """以 MIDI 每格最高的右手音反查旋律，逐项检查声部标注是否属实。"""
+    top = {}
     outside = []
-    for at, length, p, _, hand in actual:
+    for at, length, p, vel, hand in actual:
         if p % 12 not in SCALE.values():
             outside.append((at // T + 1, at % T, pitch_name(p), hand))
-        if hand == 'right':
-            key = at // E
-            if key not in tops or p > tops[key][2]:
-                tops[key] = (at, length, p)
-    line = sorted(tops.values())
-    pitches = [p for _, _, p in line]
-    jumps = [abs(a - b) for a, b in zip(pitches, pitches[1:])]
-    print('调外音', len(outside), '（小节、小节内 tick、音名、手别）', outside)
+        if hand == 'right' and (at // E not in top or p > top[at // E][2]):
+            top[at // E] = (at, length, p)
+    print('调外音', len(outside), outside, '· 无需解决' if not outside else '')
     assert not outside
-
-    # 原版八小节的高音线，要求相对起拍、键长、音高全部匹配。
-    reference = []
-    for i, (_, tune, _, _) in enumerate(WINDOW):
-        pos = i * T
-        for pitch, n in melody(tune):
-            reference.append((pos, n * E - (16 if n > 1 else 24), pitch))
-            pos += n * E
-    size = len(WINDOW) * T
-    def excerpt(m):
-        base = (m - 1) * T
-        return [(at - base, length, p) for at, length, p in line if base <= at < base + size]
-
-    assert len(reference) == 30 and excerpt(CLIMAX) == reference
-    matches = []
-    for m in range(1, len(BARS) - len(WINDOW) + 2):
-        sub = excerpt(m)
-        if sub:
-            shift = sub[0][2] - reference[0][2]
-            if shift % 12 == 0 and sub == [(t, d, p + shift) for t, d, p in reference]:
-                matches.append((m, shift))
-    assert matches == [(STATEMENT, -12), (CLIMAX, 0)], matches
-    assert len(pitches) == sum(p is not None for _, tune, _, _ in BARS for p, _ in tune)
-    assert max(jumps) == 7 and (min(pitches), max(pitches)) == (54, 90)
-    assert pitches[-1] == 62
-    print('主题完整出现', len(matches), '次（起始小节、移调半音）', matches,
-          '· 高音线', len(line), '音', pitch_name(min(pitches)), '–', pitch_name(max(pitches)),
+    line = sorted(top.values())
+    tagged = [(n['tick'], n['ticks'], n['midi']) for n in song['notes'] if n['role'] == 'lead']
+    assert tagged == line
+    pitches = [p for _, _, p in line]
+    jumps = [abs(a-b) for a, b in zip(pitches, pitches[1:])]
+    print('主旋律', len(line), '音', pitch_name(min(pitches)), '–', pitch_name(max(pitches)),
           '· 最大跳进', max(jumps), '半音')
+    assert pitches[-1] == 62 and max(jumps) <= 7
+    by_bar = {m: [p for t, _, p in line if t // T == m - 1] for m in range(1, len(BARS)+1)}
+    ref = []
+    for i, (_, tune, _, _) in enumerate(WINDOW):
+        j = i * T
+        for p, n in melody(tune):
+            ref.append((j, n * E - (16 if n > 1 else 24), p))
+            j += n * E
 
-    # 跳进留在乐句内。单独检查每次换段前后的实际旋律音，避免内声干扰。
-    joins = []
-    for m, _ in FORM[1:]:
-        boundary = (m - 1) * T
-        prev = next(p for t, _, p in reversed(line) if t < boundary)
-        curr = next(p for t, _, p in line if t >= boundary)
-        assert abs(curr - prev) <= 2, (m, prev, curr)
-        joins.append(f'{m} {pitch_name(prev)}→{pitch_name(curr)}')
-    print('段首衔接 ·', ' / '.join(joins))
+    def extract(m):
+        start = (m-1)*T
+        return [(t-start, d, p) for t, d, p in line if start <= t < start+8*T]
 
-    # 另与第一版的固化指纹比对，防止主旋律和参照一起改动而漏报。
-    base = (CLIMAX - 1) * T
-    events = sorted((at - base, n, p, v, h) for at, n, p, v, h in actual
-                    if base <= at < base + size)
-    pedal_times = [(a['tick'] - base, a['endTick'] - base) for a in song['pedals']
-                   if base <= a['tick'] < base + size]
-    bars = [(b['chord'], b['tempo']) for b in song['bars'][CLIMAX - 1:CLIMAX - 1 + len(WINDOW)]]
-    raw = json.dumps([bars, events, pedal_times], separators=(',', ':')).encode()
-    assert sha256(raw).hexdigest() == ORIGINAL_HASH, '第一版开窗段的演奏数据发生变化'
-    print('PASS 5b00265 第 45–52 → 第 41–48 小节 · 旋律 30/30 ·',
-          len(events), '次起音、', len(pedal_times), '次踏板、和弦和速度逐项一致')
-    for a, b, name in sections():
-        part = [e for e in actual if (a - 1) * T <= e[0] < b * T]
-        gains = [x[3] for x in part]
-        high = [p for t, _, p in line if (a - 1) * T <= t < b * T]
-        print(f'{name} {a}–{b} · 双手力度 {min(gains)}–{max(gains)} · '
-              f'旋律 {pitch_name(min(high))}–{pitch_name(max(high))} · 起音 {len(part)}')
+    def contour(notes):
+        return [p - notes[0][2] for _, _, p in notes]
 
+    exact = extract(CLIMAX)
+    chords = [b['chord'] for b in song['bars'][CLIMAX-1:CLIMAX+7]]
+    assert len(exact) == 30 and exact == ref
+    assert chords == [x[0] for x in WINDOW]
+    assert sha256(json.dumps([chords, exact], separators=(',', ':')).encode()).hexdigest() == ORIGINAL_HASH
+    matches = [m for m in range(1, len(BARS)-6) if contour(extract(m)) == contour(ref)]
+    assert matches == [STATEMENT, CLIMAX]
+    assert [p for _, _, p in extract(STATEMENT)] == [p-12 for _, _, p in ref]
+    assert [t for t, _, _ in extract(STATEMENT)] != [t for t, _, _ in ref]
+    print('PASS 第一版 45–52 → 55–62 · 高音线 30/30，和声 8/8 · 按完整音序计主题', len(matches), '次', matches)
 
-def sections():
-    ends = [m - 1 for m, _ in FORM[1:]] + [len(BARS)]
-    return [(a, b, name) for (a, name), b in zip(FORM, ends, strict=True)]
+    for (a, b, name), node in zip(sections(), song['sections'], strict=True):
+        part = [n for n in song['notes'] if a <= n['tick']//T+1 <= b]
+        roles = {n['role'] for n in part}
+        assert node['layers'] == [LAYERS[k] for k in LAYERS if k in roles]
+        v = [n['velocity'] for n in part]
+        bpms = [bar['tempo'] for bar in song['bars'][a-1:b]]
+        print(f'{name} {a}–{b} · {len(roles)} 层 {"、".join(node["layers"])} · '
+              f'力度 {min(v)}–{max(v)} · 速度 {min(bpms)}–{max(bpms)}')
+    assert set(n['role'] for n in song['notes']) == set(LAYERS)
+    for a, b in BRIDGES:
+        before, after = by_bar[b][-1], by_bar[b+1][0]
+        assert abs(after - before) <= 2 and abs(by_bar[a][0] - by_bar[a-1][-1]) <= 2
+        print(f'过渡 {a}–{b} → {b+1} · {pitch_name(before)}→{pitch_name(after)}')
+    replies = [(n['tick'], n['ticks'], n['midi'], n['hand']) for n in song['notes'] if n['role']=='reply']
+    assert replies == [((m-1)*T + pos*E + 8, d*E-40, p+shift, h)
+                       for m, (h, shift) in ANSWERS.items() for pos, p, d in ANSWER]
+    for m, pitches in ECHOES.items():
+        assert all((p - q) % 12 == 0 for p, q in zip(pitches, by_bar[m][:3], strict=True))
+    print('副旋律', ' / '.join(f'{m}–{m+1} {"左" if h=="left" else "右"}手' for m, (h, _) in ANSWERS.items()))
+    for m in BREATHS:
+        t = m*T-E
+        assert all(n['tick']+n['ticks'] <= t for n in song['notes'] if (m-1)*T <= n['tick'] < m*T)
+        assert all(x['endTick'] <= t for x in song['pedals'] if (m-1)*T <= x['tick'] < m*T)
+    levels = {m: max(n['velocity'] for n in song['notes']
+                     if n['role']=='lead' and n['tick']//T==m-1) for m in by_bar}
+    assert [len(by_bar[m]) for m in range(49, 53)] == [3, 4, 5, 6]
+    assert all(levels[m] < levels[m+1] and BARS[m-1][3] < BARS[m][3] for m in range(49, 53))
+    assert max(levels, key=levels.get) == 61 and min(range(31,39), key=levels.get) == 36
+    print('主线峰值力度/速度', ' '.join(f'{m}={levels[m]}/{BARS[m-1][3]}' for m in
+          (1, 19, 36, 49, 50, 51, 52, 53, 54, 55, 61, 72)), '· 末格呼吸', sorted(BREATHS))
 
 
 def verify(blob,song):
@@ -481,7 +554,7 @@ def verify(blob,song):
         return round(total/(ppq*1000000),6)
 
     assert seconds(ends[0])==song['duration']
-    assert 120 <= song['duration'] <= 160
+    assert 160 <= song['duration'] <= 200
     assert song['meter']=='6/8'
     assert song['ppq']==ppq and song['key']=='D'
     assert markers==[
@@ -517,8 +590,8 @@ def verify(blob,song):
 
     assert sorted(expected) == sorted(actual)
     counts = [sum(e[-1] == h for e in actual) for h in ('right', 'left')]
-    assert counts == [236, 290] and len(actual) == 526
-    assert len({t // T for t, *_ in actual}) == len(BARS) == 56
+    assert sum(counts) == len(actual)
+    assert len({t // T for t, *_ in actual}) == len(BARS) == 72
     verify_theme(actual, song)
 
     # 按实际按键区间检查手型；踏板延音无需按住琴键。
@@ -531,68 +604,6 @@ def verify(blob,song):
           'sections', len(markers), 'duration', song['duration'], 's, notes', len(actual),
           'RH/LH', counts,
           'pedals', len(wanted) // 2, 'max span', max(widths))
-
-
-FEEDBACK = (
-    '第一版把太多技巧挤在一起，所有者听到的是段落割裂、转折突兀。第二版把起伏也收掉了，'
-    '所有者觉得单调，明确否决了整版。第三版从第一版里重新找起点，选的就是所有者喜欢的 1:44–2:00。'
-)
-ORIGIN = (
-    '这段音乐从第一版第 45 小节开始。2:00 正好走到第 52 小节的门口，'
-    '为唱完最后一句，保留到第 52 小节结束（约 2:02.3）。'
-    '这八小节在第三版第 41–48 小节原样响起，段名仍叫「开窗」。'
-)
-INTRO = (
-    '低处的 F♯ 先走到 A，再跳上 E。它在第六格落回 D。'
-    '记住这一下跳跃，等到窗打开时，同一句话会在高处响起。'
-)
-LISTEN = (
-    '先从头听到尾。第二遍把第 5 小节的「初唱」和第 41 小节的「开窗」连着比较。'
-    '再从第 37 小节往后听，留意那次跳上高音的感觉是怎样一点点积累起来的。'
-)
-BRIDGES = (
-    '这次把大跳放在乐句里面。六处换段，右手都以同音、半音或全音接到下一句。'
-    '例如第 40 小节末的 E5 只上行一步到 F♯5，随后才从 A5 跳上 E6。'
-)
-GUIDE = [
-    '只露出主题的前几个音。F♯3 到 A3，再跳到 E4。第六格落到 D4，第二小节末留了一口气。',
-    '第一次完整听见八小节。右手比「开窗」低一个八度，左手铺开连续的八分音符。听第 11 小节第一次冲上 F♯5。',
-    '开头仍从 F♯4 到 A4，这次经过 D5 再到 E5。第 15 小节唱到 A5，随后逐步收低，第 20 小节停在 F♯4。',
-    '留意左手落在拍子后面的双音。第 21、23、25 小节的右手都是两个短音落到一个长音，给低处留出空间。',
-    '第 29–32 小节的起音依次是 F♯、G、A、B。每次都先上行三度，再上行五度。第 37 小节起，内声和低音一起把旋律托高。',
-    '这是第一版保留的八小节。听第 41 小节的 A5 跳向 E6，再听第 47 小节 B5 跳向全曲最高的 F♯6。',
-    '第 48 小节末的 G5 向下走半音到 F♯5。第 54 小节又唱出开头四个音，最后在 D4 上停住。',
-]
-LESSONS = [
-    (1, '为什么叫第六滴雨',
-     '每小节数「一二三，四五六」。开头的四个音占两格、一格、两格、一格。'
-     '从 A3 跳到 E4 后，D4 在第六格才落下。引子把这一个小节放在比高潮低两个八度的位置。'),
-    (5, '先把八小节唱完整',
-     '初唱的第一句从 F♯4、A4 跳上 E5，在第 6 小节的 C♯5 上停满一个大拍。'
-     '第 7 小节再从 F♯4、A4 起步，这次只跳到 D5。同样的开头，第二次把句顶放低了一步。'),
-    (13, '多走一步再起跳',
-     '第 13 小节把原来 A4 到 E5 的五度大跳拆开，中间经过 D5。'
-     '第 15 小节一路唱到 A5，形成第一次小高潮。随后的低音从 A、G、F♯ 走到 E，旋律也跟着往回收。'),
-    (20, '同一个音带进暗处',
-     '第 20 小节末和第 21 小节初都是 F♯4，和声从 F♯m7/A 转到 Bm7。'
-     '第 21–26 小节的左手在第一格弹低音，第二、第五格用双音应答。右手的长音跨过第四格，'
-     '原来的两大拍还在，重心却移到了拍后。'),
-    (29, '把三颗雨点推高',
-     '第 29–32 小节把主题前三音依次移高，起音从 F♯4 走到 B4。'
-     '第 31 小节的 C♯5 到 G5 是属七和弦里的减五度，G5 随即下行到 F♯5。'
-     '第 33 小节先用长音放松，再借第 35–36 小节熟悉的主题句尾重新出发。'),
-    (37, '从第 37 小节听进高潮',
-     '第 37 小节重用第 13 小节的旋律，左手把低音换成 F♯。第 39 小节右手升至 B5。'
-     '第 40 小节稍放慢，挂留的 D5 落到 C♯5，随后 E5 迈到 F♯5，属和弦 A7 引出 Dadd9。'),
-    (41, '同一段旋律，窗开了',
-     '第 41–48 小节沿用第一版「开窗」的音高、节奏、速度、力度、内声、左手和踏板。'
-     '前七小节左手每格弹一个音。第 47 小节的 F♯6 是 Em9 的九音，也是全曲力度最强的一音。'
-     '第 48 小节左手收成双音，让高音线从 C♯6 走回 G5。'),
-    (48, '让最后一口气落下来',
-     '第 48 小节的 A7 留下 G5，第 49 小节用 Dadd9 的 F♯5 接住。'
-     '第 54–55 小节在中音区重唱主题开头两小节，低音与和声已有变化。'
-     '最后 E4 下行到 D4，速度放到每分钟 33 个附点四分音符。'),
-]
 
 
 def stamp(t):
@@ -617,59 +628,99 @@ def bar_time(song, bar):
     return stamp(song['bars'][bar - 1]['start'])
 
 
+GUIDE = [guide for _, _, _, guide, _ in STORY]
+INTRO = '一滴雨敲响玻璃。两道水痕汇到窗栓前，试了三次也没能越过去。直到身后的水追上来，窗终于开了。'
+ITERATIONS = (
+    '第一版的技巧过多，听起来割裂。第二版收掉了跳跃，也失去了起伏，所有者否决了整版。'
+    '第三版找回了「开窗」，但各段接得生硬，声部缺少对话，听不出前因后果。'
+    '第四版给这滴雨写了一个难关，让第二条旋律帮它越过去。'
+)
+SOURCE = (
+    '所有者喜欢的是第一版 1:44–2:00。为唱完整句，保留到第一版第 52 小节结束，约 2:02.3。'
+    '第四版第 55–62 小节保留那八小节的 30 个高音及和声，重新编排了八度、内声、左手和副旋律。'
+)
+COUNTER = (
+    '副旋律是 A–F♯–E–C♯–A。它总在第二大拍进入，以两格、一格、三格、一格、两格的节奏跨过小节线。'
+    '第 19–20、23–24 小节藏在右手主旋律下方，第 45–46 小节移给左手。'
+    '第 55–56、61–62 小节回到高处。五次回答都唱同一条下行线。'
+)
+BUILD = (
+    '第 49–52 小节，右手主线每小节依次弹 3、4、5、6 个音。第 53 小节让低音停在 A 上，'
+    '把速度推到每分钟 56 个附点四分音符。第 54 小节退到 47，末格双手和踏板同时留白。'
+    '第 55 小节恢复原段速度 53，直到第 61 小节才响起最强的 F♯6。'
+)
+
+
+def brief(song):
+    return (f'全曲为 D 大调、6/8 拍，72 小节，时长 {stamp(song["duration"])}，'
+            f'双手共 {len(song["notes"])} 次起音，调外音为 0。完整主题按音序出现两次。'
+            '第 9–16 小节先在中音区改变节奏，第 55–62 小节才唱出第一版原来的高音线。')
+
+
+def story_rows(song):
+    rows = [('小节', '起点', '故事节点', '声部与衔接')]
+    for n, guide in zip(song['sections'], song['guide'], strict=True):
+        a, b = n['bar'], n['endBar']
+        last = b-2 if n['transition'] else b
+        rows.append((f'{a}–{last}', bar_time(song, a), n['name'], n['scene'] + guide))
+        if n['transition']:
+            rows.append((f'{b-1}–{b}', bar_time(song, b-1), '过渡', n['bridge']))
+    return rows
+
+
+def mdtable(rows):
+    lines = ['| ' + ' | '.join(row) + ' |' for row in rows]
+    lines.insert(1, '| ' + ' | '.join(['---'] * len(rows[0])) + ' |')
+    return '\n'.join(lines)
+
+
 def explanation(song):
     out = [
-        '# 第六滴雨 · 第三版「开窗」',
-        '[打开自包含试听页](sixth-raindrop.html) · [MIDI](sixth-raindrop.mid) · [演奏数据](sixth-raindrop.json)',
-        metadata(song), INTRO, '## 为什么重新写', FEEDBACK, ORIGIN, BRIDGES, LISTEN,
-        '## 听同一段旋律如何起伏',
-        '6/8 拍的每小节有两个大拍，每大拍三格。表中的速度以每分钟附点四分音符计，'
-        '力度取双手 MIDI 起音力度的最小值和最大值。时间按实际变速换算。',
+        '# 第六滴雨 · 第四版',
+        '[打开故事试听页](sixth-raindrop.html) · [MIDI](sixth-raindrop.mid) · [演奏数据](sixth-raindrop.json)',
+        INTRO, brief(song), '## 从第一滴到最后一滴', mdtable(story_rows(song)),
+        '## 哪些声部在说话',
+        '表内列出一个节点及其过渡中实际出现的声部。它们轮流进入和退出。'
+        '速度以每分钟附点四分音符计，力度是双手 MIDI 起音力度。建议在试听页先听「主旋律与副旋律」，再换到「双手合听」。',
     ]
-    rows = ['| 小节 | 段落 | 起点 | 速度 | 力度 | 听什么 |', '| --- | --- | --- | --- | --- | --- |']
-    for (a, b, name), guide in zip(sections(), GUIDE, strict=True):
-        bpms = [bar['tempo'] for bar in song['bars'][a-1:b]]
-        gains = [n['velocity'] for n in song['notes'] if (a-1)*T <= n['tick'] < b*T]
-        rows.append(f'| {a}–{b} | {name} | {bar_time(song, a)} | {min(bpms)}–{max(bpms)} | '
-                    f'{min(gains)}–{max(gains)} | {guide} |')
-    out += ['\n'.join(rows), '## 从第一版保留的八小节',
-            '第一版的主旋律高音线有 30 个音。第 5–12 小节把它降低一个八度，保留相对起拍和谱面时值。'
-            '第 41–48 小节保留原音区，另有 16 个右手内声和 46 个左手音。'
-            '下表每个 × 后是八分音符格数，格数合计为六。内声与踏板另记在 MIDI 和 JSON 中。']
-    rows = ['| 第一版 | 初唱 | 开窗 | 和弦 | 开窗的右手高音线 × 格数 |', '| --- | --- | --- | --- | --- |']
-    for i in range(len(WINDOW)):
-        ch, tune, _, _ = BARS[CLIMAX - 1 + i]
-        rows.append(f'| {45+i} | {STATEMENT+i} | {CLIMAX+i} | {chord_name(ch)} | {phrase_text(tune)} |')
-    out += ['\n'.join(rows),
-            '两遍完整主题之外，第 1 小节预示开头，第 29–32 小节抽出三个音模进，'
-            '第 35–36 小节借用句尾，第 54–55 小节留下回声。全曲主旋律从 F♯3 到 F♯6，'
-            '最大跳进为纯五度。两手的音均在 D 大调音阶内。',
-            '## 八处听辨']
-    out += [f'**{bar_time(song, m)} · 第 {m} 小节 · {title}**　{body}' for m, title, body in LESSONS]
-    out += ['## 和声地图',
-            '每格一小节。斜线标明低音，如 A/C♯ 以 C♯ 为低音。Dadd9 的 E 和 Em9 的 F♯ '
-            '都来自 D 大调音阶，它们分别出现在开窗段开始和句顶。']
-    rows = ['| 小节 | ① | ② | ③ | ④ |', '| --- | --- | --- | --- | --- |']
+    rows = [('节点', '声部', '力度', '速度')]
+    for node in song['sections']:
+        a, b = node['bar'], node['endBar']
+        v = [n['velocity'] for n in song['notes'] if a <= n['tick']//T+1 <= b]
+        bpm = [x['tempo'] for x in song['bars'][a-1:b]]
+        rows.append((node['name'], '、'.join(node['layers']), f'{min(v)}–{max(v)}', f'{min(bpm)}–{max(bpm)}'))
+    out += [
+        mdtable(rows), COUNTER,
+        '第 31 小节本该从 A4 跳到 E5，旋律却只到 B4。第 33、35 小节把同一节奏压得更低，'
+        '第 36 小节落到 F♯3，最后一格静下来。右手受阻的几小节里，左手用 B2、D3、F♯3、E3 开始自己的低音线。',
+        BUILD,
+        '第 59–61 小节右手先唱三个音，左手从每小节第四格起把它们缩成三个八分音符回答。'
+        '例如第 59 小节的 D5、G5、B5，在左手变成 D3、G3、B3。'
+        '第 68 小节把最初的 E5 拉长，原来落在第六格的 D5 终于在下一小节第一格落地。',
+        '## 同一条主题的两种唱法', SOURCE,
+        '每个 × 后面的数字是八分音符格数。两遍音序相同，重音和停留位置有变化。'
+        '第 10 小节是 2＋2＋2，第 56 小节是 3＋1＋2。',
+    ]
+    rows = [('第一版', '和声', '汇流 · 第 9–16 小节', '开窗 · 第 55–62 小节')]
+    for i in range(8):
+        rows.append((str(45+i), chord_name(WINDOW[i][0]),
+                     phrase_text(BARS[STATEMENT-1+i][1]), phrase_text(BARS[CLIMAX-1+i][1])))
+    out += [mdtable(rows), '## 和声地图',
+            '每格是一小节。开头和结尾的独奏也标明旋律暗示的和声。斜线后是低音。']
+    rows = [('小节', '①', '②', '③', '④')]
     for i in range(0, len(BARS), 4):
-        rows.append(f'| {i+1}–{i+4} | ' + ' | '.join(chord_name(c) for c, *_ in BARS[i:i+4]) + ' |')
-    out += ['\n'.join(rows),
-        '## 重新生成与验证',
-        '在项目根目录用 Python 3.10 或更新版本运行。生成会覆盖四个作品文件。单独使用 `--check` 不写入。',
-        '```sh\npython3 scripts/creative/sixth-raindrop.py\n'
-        'python3 scripts/creative/sixth-raindrop.py --check\n```',
-        'MIDI 格式 1，480 PPQ，左手第一轨、右手第二轨。JSON 中 tick 和 ticks 是起点及按键时长，'
-        'start 和 duration 是按速度变化换算的秒数。踏板单独记录为 pedals 和双通道 CC64。',
-        '脚本从 MIDI 反读两轨，逐格提取右手最高音，按相对起点、按键时长及音高扫描完整主题，允许整体移八度。'
-        '另以第一版提交 `5b00265` 的 JSON 为参照，去掉全曲起点偏移后，核对八小节和弦、速度、'
-        '92 次起音的相对时刻、手别、音高、时长、力度和 16 次踏板的指纹。'
-        '最后核对 MIDI、JSON 与页面内嵌数据。试听页以 Web Audio 合成钢琴音色。',
-        '## 以后接入弦间',
-        '作品仍独立保存在 `docs/creative/`。可先导入 MIDI 用项目采样复听。入库前制作双谱表 PDF，'
-        '对照内声、分解和弦、踏板和分页。将同 ID 的 MIDI 与 PDF 放入 `public/scores/`，'
-        '在 `src/library/editions.json` 补手别 `lr`、版本与摘要，在 `src/library/originals.json` 记录七段。'
-        '先让 `scripts/catalog.ts` 支持器乐曲式，再按 PDF 检查 `src/library/series.ts` 的每页 16 小节假设。'
-        '之后生成 stats，同步 CSV、事件参照和数量断言，复核 56 小节与 526 次起音。本轮曲库保持原样。',
-    ]
+        rows.append((f'{i+1}–{i+4}', *(chord_name(c) for c, *_ in BARS[i:i+4])))
+    out += [mdtable(rows), '## 四次创作', ITERATIONS, '## 重新生成与验证',
+            '用 Python 3.10 或更新版本在项目根目录运行。只用标准库。生成命令覆盖四份作品文件，单用 `--check` 不写入。',
+            '```sh\npython3 scripts/creative/sixth-raindrop.py\npython3 scripts/creative/sixth-raindrop.py --check\n```',
+            'MIDI 格式 1，480 PPQ，左手第一轨，右手第二轨。JSON 以 role 标出声部，tick、ticks 记录起点与按键时长，'
+            'start、duration 按变速换算成秒。两轨 CC64 记录踏板。'
+            '生成器反读 MIDI 的最高声部，与第一版 `5b00265` 第 45–52 小节的和弦、音高、相对起拍和键长指纹比对。'
+            '另检查两遍主题、六处过渡、副旋律、留白、力度和速度，核对 JSON 与网页内嵌数据。',
+            '## 以后接入弦间',
+            '作品独立保存在 `docs/creative/`。可先导入 MIDI 用项目采样复听。入库前请制作双谱表 PDF，'
+            '对照副旋律换手、八度、呼吸、踏板与分页，先让 `scripts/catalog.ts` 支持器乐曲式，再按实际页码检查跟页。'
+            '后续补齐版本和摘要、七个故事节点与六处过渡，重算统计并核对清单。本轮曲库保持原样。']
     return '\n\n'.join(out) + '\n'
 
 
@@ -806,6 +857,14 @@ pre{
 .contour>span.sounding{background:#155e57;color:white!important;border-color:#155e57!important}
 .feedback{font-size:14px;margin-top:14px;color:#516562}
 #beats i:nth-child(6).on{background:white;box-shadow:0 0 7px #ffce8e}
+.chapters{margin-top:16px}
+.chapters article:last-child{grid-column:1/-1}
+.chapters p+p{margin-top:.55em}
+.layers{font-size:14px;color:#18615b}
+.bridge{margin-top:14px;border-top:1px solid var(--line);padding-top:14px}
+.bridge p{margin-top:6px;color:#48606a}
+.bridge button{background:#e4eee8}
+@media(max-width:950px){.section{min-width:24%}}
 @media(max-width:760px){
   body{padding:14px}
   header,.panel{padding:18px}
@@ -925,8 +984,12 @@ function sample(p){
   return b;
 }
 
+function audible(n){
+  if(mode==='duet')return n.role==='lead'||n.role==='reply';
+  return mode==='both'||mode===n.hand||mode===n.role;
+}
 function voice(n,now){
-  if(mode!=='both'&&mode!==n.hand)return;
+  if(!audible(n))return;
 
   const source=ac.createBufferSource();
   const g=ac.createGain();
@@ -1066,7 +1129,7 @@ const measures=[...document.querySelectorAll('.measure')];
 const roll=$('roll');
 const ctx=roll.getContext('2d');
 const arc=$('arc'),plot=arc.getContext('2d');
-const melody=song.notes.filter(n=>n.hand==='right'&&n.tick%(song.ppq/2)===0);
+const melody=song.notes.filter(n=>n.role==='lead');
 const low=Math.min(...notes.map(n=>n.midi)),high=Math.max(...notes.map(n=>n.midi));
 const startPitch=Math.min(...melody.map(n=>n.midi));
 const onTheme=new Set(measures.map(m=>+m.dataset.bar));
@@ -1077,6 +1140,11 @@ function drawArc(t){
   plot.fillStyle='#fffefb';
   plot.fillRect(0,0,w,h);
   for(const section of sections){
+    if(section.transition.length){
+      const [a,b]=section.transition;
+      plot.fillStyle='#e3f2eb';
+      plot.fillRect(x(bars[a-1].start),0,x(bars[b].start-bars[a-1].start),h);
+    }
     plot.fillStyle='#dae5df';
     plot.fillRect(x(section.start),0,1,h);
   }
@@ -1109,10 +1177,12 @@ function paint(){
   const label=fmt(t)+' / '+fmt(L);
   if($('time').textContent!==label)$('time').textContent=label;
 
-  if(s!==part){
-    part=s;
-    $('tip').textContent=song.guide[s];
-    $('name').textContent=sections[s].name;
+  const transition=sections[s].transition.includes(b+1);
+  const chapter=2*s+Number(transition);
+  if(chapter!==part){
+    part=chapter;
+    $('tip').textContent=transition?sections[s].bridge:sections[s].scene+song.guide[s];
+    $('name').textContent=sections[s].name+(transition?' · 过渡':'');
 
     for(const x of document.querySelectorAll('.section'))
       x.classList.toggle('on',Number(x.dataset.bar)===sections[s].bar);
@@ -1171,9 +1241,9 @@ function paint(){
     if(n.end<t-1.9)continue;
 
     const x=x0+(n.start-t)*dx,yy=y(n.midi);
-    ctx.fillStyle=n.hand==='right'?'#ffbe74':'#78daca';
+    ctx.fillStyle=n.role==='reply'?'#d8afff':n.hand==='right'?'#ffbe74':'#78daca';
 
-    const muted=mode!=='both'&&mode!==n.hand;
+    const muted=!audible(n);
     ctx.globalAlpha=muted ? .08 : .26;
     ctx.fillRect(x,yy,dx*(n.end-n.start),6);
 
@@ -1211,11 +1281,17 @@ def studio(song, raw):
         f'<span>{bar_time(song, a)}</span>{name}<span>{a}–{b} 小节</span></button>'
         for a, b, name in sections()
     )
-    cards = ''.join(
-        f'<article><button data-bar="{m}">{bar_time(song, m)} · 第 {m} 小节</button>'
-        f'<h3>{title}</h3><p>{body}</p></article>'
-        for m, title, body in LESSONS
-    )
+    cards = ''
+    for n, guide in zip(song['sections'], song['guide'], strict=True):
+        a, b = n['bar'], n['endBar']
+        stop = b-2 if n['transition'] else b
+        cards += (f'<article><button data-bar="{a}">{bar_time(song,a)} · 第 {a}–{stop} 小节</button>'
+                  f'<h3>{n["name"]}</h3><p>{n["scene"]}</p><p>{guide}</p>'
+                  f'<p class="layers">{" · ".join(n["layers"])}</p>')
+        if n['transition']:
+            cards += (f'<div class="bridge"><button data-bar="{b-1}">'
+                      f'{bar_time(song,b-1)} · 过渡 {b-1}–{b}</button><p>{n["bridge"]}</p></div>')
+        cards += '</article>'
     harmony = ''.join(
         f'<button class="chord" data-bar="{m}"><span>{m:02}</span>{chord_name(ch)}</button>'
         for m, (ch, *_) in enumerate(BARS, 1)
@@ -1223,7 +1299,7 @@ def studio(song, raw):
     # 两遍主题并排对照。各自以最低的 D 为零，纵向每格一个半音。
     phrases = ''
     for half in (0, 4):
-        for origin, name, low in ((STATEMENT, '初唱', 62), (CLIMAX, '开窗', 74)):
+        for origin, name, low in ((STATEMENT, '汇流', 62), (CLIMAX, '开窗', 74)):
             phrases += f'<div class="phrase"><b>{name}</b>'
             for i in range(half, half + 4):
                 m = origin + i
@@ -1242,11 +1318,15 @@ def studio(song, raw):
                 )
             phrases += '</div>'
     beats = '<i></i>' * 6
+    reply_buttons = ''.join(
+        f'<button data-listen="{m}">{m}–{m+1} · {"左手" if h=="left" else "右手"}</button>'
+        for m, (h, _) in ANSWERS.items()
+    )
 
-    return document(TITLE + ' · 第三版「开窗」', f"""
+    return document(TITLE + ' · 第四版', f"""
 <header>
   <div aria-hidden="true" class="art">{art}</div>
-  <small>弦间　/　原创钢琴手记　01　·　第三版「开窗」</small>
+  <small>弦间　/　原创钢琴手记　01　·　第四版</small>
   <h1>{TITLE}</h1>
   <p>{INTRO}</p>
   <small>{metadata(song)}</small>
@@ -1258,7 +1338,7 @@ def studio(song, raw):
     <div id="beats">{beats}</div><span id="pedal"></span>
     <span class="legend">
       <span style="color:#78daca">● 左手</span>　
-      <span style="color:#ffbe74">● 右手</span>　浅色尾部为延音
+      <span style="color:#ffbe74">● 右手</span>　<span style="color:#d8afff">● 副旋律</span>　浅色尾部为延音
     </span>
   </div>
   <canvas id="roll" width="1160" height="242"
@@ -1269,6 +1349,10 @@ def studio(song, raw):
       <option value="both">双手合听</option>
       <option value="left">只听左手</option>
       <option value="right">只听右手</option>
+      <option value="lead">只听主旋律</option>
+      <option value="reply">只听副旋律</option>
+      <option value="duet">主旋律与副旋律</option>
+      <option value="bass">只听低音旋律</option>
     </select>
     <input type="range" id="progress" min="0" max="{song['duration']}"
            step="0.001" value="0" aria-label="进度">
@@ -1276,33 +1360,34 @@ def studio(song, raw):
   </div>
   <div class="line compare">
     <strong>直接试听</strong>
-    <button data-listen="{STATEMENT}">初唱 · {bar_time(song, STATEMENT)}</button>
-    <button data-listen="37">从铺垫听起 · {bar_time(song, 37)}</button>
+    <button data-listen="{STATEMENT}">汇流 · {bar_time(song, STATEMENT)}</button>
+    <button data-listen="49">从铺垫听起 · {bar_time(song, 49)}</button>
     <button data-listen="{CLIMAX}">开窗 · {bar_time(song, CLIMAX)}</button>
   </div>
 </div>
 
-<h2>从低处到窗外</h2>
-<p>{LISTEN}</p>
-<p class="feedback">下图是全曲的主旋律。越高，音越高。线越粗，触键越强。金色标出两遍完整主题。
-点击曲线、段落、小节或卷帘可定位，暂停时定位后按「播放」。</p>
-<canvas id="arc" width="1160" height="142" aria-label="主旋律的音高、力度和播放位置"></canvas>
+<h2>沿着这一滴雨听</h2>
+<p>点击下方七个故事节点定位。每张卡片还可以跳到通往下一幕的两小节。暂停时定位后按「播放」。</p>
+<p class="feedback">曲线越高，音越高。线越粗，触键越强。金色是两遍主题，淡绿色底纹是六处过渡。</p>
+<canvas id="arc" width="1160" height="142" aria-label="主旋律的音高、力度和过渡位置"></canvas>
 <div class="flow">{timeline}</div>
 <div class="tip"><b id="name"></b><div id="tip"></div></div>
+<div class="grid chapters">{cards}</div>
 
-<h2>第一版留下的八小节</h2>
-<p>{FEEDBACK}</p>
-<p>{ORIGIN}</p>
-<p>{BRIDGES}</p>
-<p class="feedback">两行一组，分别以 D4 和 D5 为底。每小节六格，色条越长，音越长。
-金色标出两次向上跳纯五度的落点。可点击任一小节对照试听。</p>
+<h2>听另一条旋律</h2>
+<p>{COUNTER}</p>
+<p>先选「只听副旋律」，点击下面任一入口。再换成「主旋律与副旋律」听两条线怎样交错。独听时，没有该声部的小节会安静下来。</p>
+<div class="line">{reply_buttons}</div>
+<h2>水怎样越过窗沿</h2>
+<p>{BUILD}</p>
+<p>{SOURCE}</p>
+<p class="feedback">两行一组。每小节六格，横条越长，唱得越久。试着比较第 10 和 56 小节的停顿位置。</p>
 <div class="score">{phrases}</div>
-
-<h2>八处听辨</h2>
-<div class="grid">{cards}</div>
 <h2>和声地图</h2>
-<p>每格一小节。斜线后是低音。第 40 小节的 A7sus4 先悬着 D，再落到 A7 的 C♯，把下一小节的 Dadd9 引出来。</p>
+<p>每格一小节。斜线后是低音。第 53 小节悬住的 D，在第 54 小节走向 C♯，引出「开窗」的 Dadd9。</p>
 <div class="chords">{harmony}</div>
+<h2>四次创作</h2>
+<p>{ITERATIONS}</p>
 <footer>
 全曲数据内嵌，断网也能听。网页用 Web Audio 合成钢琴音色，按 MIDI 的 CC64 还原延音。
 导入弦间后可用项目钢琴采样复听。
@@ -1370,7 +1455,8 @@ def check_page(page,music=None):
         ):
             bar_ids = re.findall(f'class="{role}" data-bar="([0-9]+)"', page)
             assert sorted(map(int, bar_ids)) == expected, role
-        assert all(title in page and body in page for _, title, body in LESSONS)
+        assert all(node['scene'] in page and node['bridge'] in page for node in music['sections'])
+        assert all(f'data-listen="{m}"' in page for m in ANSWERS)
         assert set(re.findall(r"\$\('([a-z]+)'\)",JS))<=a.ids
     else:
         assert len(a.refs)==4
