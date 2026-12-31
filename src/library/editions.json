@@ -7509,5 +7509,23 @@
     "style": "拉格泰姆",
     "level": 3,
     "pickup": 0
+  },
+  {
+    "id": "sixth-raindrop",
+    "title": "第六滴雨",
+    "composer": "弦间原创",
+    "writer": "弦间原创",
+    "name": "The Sixth Raindrop",
+    "level": 2,
+    "style": "六八拍叙事",
+    "hands": "rl",
+    "pickup": 0,
+    "rights": "Original",
+    "transcription": "雨珠在窗栓前受阻，两道水痕汇流越过木棱，窗开后最后一滴从檐下落地。",
+    "edition": "钢琴手记 · 第四版双手钢琴谱",
+    "opus": "钢琴手记 01",
+    "source": "",
+    "pdfHash": "0c2029dc201fc675a5a89b3626b54fa8b1c84961177434d233c09544a007e7af",
+    "midHash": "e3bf7731a0ce7cfd10d17d4f24ca79f87f7cc95033669183b1f4d669a315e335"
   }
 ]

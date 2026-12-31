@@ -10,7 +10,10 @@ const titles = JSON.parse(readFileSync('src/library/editions.json')).filter((e) 
 for (const engine of [chromium, webkit]) {
   const browser = await engine.launch()
   try {
-    const page = await browser.newPage({ offline: true, viewport: { width: 1360, height: 820 } })
+    const page = await browser.newPage({
+      offline: true,
+      viewport: { width: 1360, height: 820 },
+    })
     page.setDefaultTimeout(15000)
     const click = (name) => page.getByRole('button', { name, exact: true }).first().click()
     const errors = []
@@ -22,11 +25,16 @@ for (const engine of [chromium, webkit]) {
       await click('原创 ' + titles.length)
       assert.equal(await page.locator('.pick').count(), titles.length)
       if (i === 0 && engine === chromium && process.env.SHOTS)
-        await page.screenshot({ path: resolve(process.env.SHOTS, 'library.png') })
+        await page.screenshot({
+          path: resolve(process.env.SHOTS, 'library.png'),
+        })
       await page.locator('.pick').nth(i).click()
       await page.getByRole('heading', { name: e.title, exact: true }).waitFor()
-      for (const [j, section] of songs[e.id].filter((s) => s.name.startsWith('副歌')).entries()) {
-        await click(j ? '听第二遍' : '听副歌')
+      const story = e.id === 'sixth-raindrop'
+      const targets = story ? songs[e.id] : songs[e.id].filter((s) => s.name.startsWith('副歌'))
+      for (const [j, section] of targets.entries()) {
+        if (story) await page.getByLabel('跳转故事段落').selectOption(String(section.bar))
+        else await click(j ? '听第二遍' : '听副歌')
         await page.waitForSelector('.play[aria-label="暂停"]')
         await page.waitForSelector('.keys .down')
         const time = Number(await page.locator('.progress input').inputValue())
@@ -45,7 +53,7 @@ for (const engine of [chromium, webkit]) {
       await page.setViewportSize({ width: 360, height: 770 })
       assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
       await page.setViewportSize({ width: 1360, height: 820 })
-      console.log(engine.name(), e.title, 'both choruses and score pages OK')
+      console.log(engine.name(), e.title, 'sections and score pages OK')
     }
     assert.deepEqual(errors, [])
   } finally {

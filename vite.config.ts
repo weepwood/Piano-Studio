@@ -1,27 +1,6 @@
-import { readFileSync } from 'node:fs'
 import { defineConfig } from 'vite'
-
-// Serve the generator's self-contained document unchanged, including in development.
-const creativePage = 'creative/sixth-raindrop.html'
-const readCreative = () => readFileSync('docs/' + creativePage)
-
 export default defineConfig({
   base: './',
-  plugins: [
-    {
-      name: 'creative-page',
-      configureServer(server) {
-        server.middlewares.use((req, res, next) => {
-          if (req.url?.split('?')[0] !== '/' + creativePage) return next()
-          res.setHeader('Content-Type', 'text/html; charset=utf-8')
-          res.end(readCreative())
-        })
-      },
-      generateBundle() {
-        this.emitFile({ type: 'asset', fileName: creativePage, source: readCreative() })
-      },
-    },
-  ],
   worker: { format: 'iife' },
   build: {
     rolldownOptions: {

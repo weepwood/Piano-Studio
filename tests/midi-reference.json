@@ -2315,5 +2315,11 @@
   "count": 352,
   "bars": 48,
   "digest": "1d450f115b35617d3e968a189fcfd5904c21da8e776cce9cc19419e99095f9f4"
+ },
+ "sixth-raindrop": {
+  "ppq": 480,
+  "count": 650,
+  "bars": 72,
+  "digest": "339f959c8bf4e60dd179531d393b586b3c79bf9d316e54729df06a1fae5ae713"
  }
 }

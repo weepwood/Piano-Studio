@@ -107,6 +107,7 @@ export const popular = (e: Edition) =>
   ].includes(e.id)
 export function keywords(e: Edition) {
   const alt: Record<string, string> = {
+    'sixth-raindrop': '钢琴手记 雨滴 开窗 叙事 故事 第四版',
     halfbeat: '甜歌 华语流行 轻快',
     headwind: '动漫音乐 动画 冒险 热血',
     snowfall: '浪漫抒情 华尔兹 圆舞曲 三拍子',
@@ -125,7 +126,8 @@ export function keywords(e: Edition) {
   }
   return [
     classical(e),
-    originalTune(e) ? '原创 副歌 流行曲 原创钢琴曲' : '',
+    originalTune(e) ? '原创 流行曲 原创钢琴曲' : '',
+    sectionsFor(e.id)?.some((s) => s.name.startsWith('副歌')) ? '副歌' : '',
     alt[e.id],
     recent[e.id as keyof typeof recent],
     animeFor(e),

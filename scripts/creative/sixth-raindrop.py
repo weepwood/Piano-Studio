@@ -717,10 +717,12 @@ def explanation(song):
             'start、duration 按变速换算成秒。两轨 CC64 记录踏板。'
             '生成器反读 MIDI 的最高声部，与第一版 `5b00265` 第 45–52 小节的和弦、音高、相对起拍和键长指纹比对。'
             '另检查两遍主题、六处过渡、副旋律、留白、力度和速度，核对 JSON 与网页内嵌数据。',
-            '## 以后接入弦间',
-            '作品独立保存在 `docs/creative/`。可先导入 MIDI 用项目采样复听。入库前请制作双谱表 PDF，'
-            '对照副旋律换手、八度、呼吸、踏板与分页，先让 `scripts/catalog.ts` 支持器乐曲式，再按实际页码检查跟页。'
-            '后续补齐版本和摘要、七个故事节点与六处过渡，重算统计并核对清单。本轮曲库保持原样。']
+            '## 在弦间曲谱库演奏',
+            '第四版已收入「曲谱库 → 原创 12」。搜索「第六滴雨」，用主站钢琴播放。'
+            '从「段落」菜单可直接跳到七个故事节点，用「原谱」查看双手五线谱。'
+            '页面顶部的在线独立入口已撤除，本目录保留创作记录和分声部试听。'
+            '库内 MIDI 与本目录逐字节相同。[双手谱](../../public/scores/sixth-raindrop.pdf)'
+            '按每页最多 16 小节排版，共五页。']
     return '\n\n'.join(out) + '\n'
 
 
@@ -754,9 +756,6 @@ header{
 }
 header p{max-width:72%;line-height:1.9;color:#e1efee}
 header small,.panel strong{color:var(--sun)}
-#home{position:relative;z-index:1;color:#e1efee;display:inline-block;margin:0 18px 10px 0;font-size:14px}
-#home[hidden]{display:none}
-#home:hover{color:var(--sun)}
 .art{
   position:absolute;width:23%;right:3%;top:0;height:100%;
   display:flex;gap:12px;align-items:flex-start;transform:skew(-12deg)
@@ -892,7 +891,6 @@ pre{
 
 JS = r'''
 const $=id=>document.getElementById(id);
-if(location.protocol==='http:'||location.protocol==='https:')$('home').hidden=false;
 const song=JSON.parse($('music').textContent);
 const sections=song.sections,bars=song.bars,L=song.duration;
 const pos=(a,t)=>Math.max(0,a.findLastIndex(x=>x.start<=t));
@@ -1330,7 +1328,6 @@ def studio(song, raw):
     return document(TITLE + ' · 第四版', f"""
 <header>
   <div aria-hidden="true" class="art">{art}</div>
-  <a id="home" href="../" hidden>← 返回弦间钢琴</a>
   <small>弦间　/　原创钢琴手记　01　·　第四版</small>
   <h1>{TITLE}</h1>
   <p>{INTRO}</p>
@@ -1423,7 +1420,6 @@ class Check(HTMLParser):
         if 'href' in d:
             assert tag=='a'
             assert d['href'] in (
-                '../',
                 'creative/sixth-raindrop.html',
                 'creative/sixth-raindrop.md'
             )
@@ -1452,7 +1448,7 @@ def check_page(page,music=None):
     )
 
     if music is not None:
-        assert json.loads(a.raw)==music and a.refs == ['../']
+        assert json.loads(a.raw)==music and not a.refs
         assert len(music['sections']) == len(music['guide']) == len(FORM)
         for role, expected in (
             ('section', [a for a, _ in FORM]),

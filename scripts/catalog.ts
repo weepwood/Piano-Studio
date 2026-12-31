@@ -46,15 +46,44 @@ const stats = editions.map((e) => {
           hands: e.hands.split('').map((h) => (h === 'r' ? 'right' : 'left')),
         })
   if (sections) {
-    assert.equal(sections.filter((x) => x.name.startsWith('副歌')).length, 2)
-    for (const x of sections)
+    if (e.id === 'sixth-raindrop') {
+      const source = JSON.parse(readFileSync('docs/creative/sixth-raindrop.json', 'utf8'))
+      assert.equal(source.sections.length, 7)
+      assert.deepEqual(
+        sections,
+        source.sections.map((s: { name: string; bar: number; start: number }) => ({
+          name: s.name,
+          bar: s.bar,
+          time: s.start,
+        })),
+      )
+      assert.ok(
+        readFileSync('public/scores/sixth-raindrop.mid').equals(
+          readFileSync('docs/creative/sixth-raindrop.mid'),
+        ),
+      )
+      assert.equal(song.bars.length, 72)
+      assert.equal(song.notes.length, 650)
+    } else {
+      assert.equal(sections.filter((x) => x.name.startsWith('副歌')).length, 2, e.id)
+    }
+    assert.equal(sections[0]?.bar, 1, e.id)
+    for (const [i, x] of sections.entries()) {
+      assert(x.name.trim() && Number.isInteger(x.bar) && x.bar <= song.bars.length)
+      assert(x.bar > (sections[i - 1]?.bar ?? 0), e.id)
       assert(Math.abs(song.bars[x.bar - 1].start - x.time) < 0.001, e.id + ' ' + x.name)
+    }
   }
   assert.equal(e.hands.length, song.tracks.length, e.title)
   assert(!song.warnings.length, e.title + ' ' + song.warnings.join())
   for (const n of song.notes)
     assert(n.pitch >= 21 && n.pitch <= 108 && n.end > n.at && n.at >= 0 && n.end <= song.duration)
-  return { id: e.id, duration: song.duration, count: song.notes.length, measures: song.bars.length }
+  return {
+    id: e.id,
+    duration: song.duration,
+    count: song.notes.length,
+    measures: song.bars.length,
+  }
 })
 for (const id of Object.keys(originals)) assert(ids.has(id), id)
 writeFileSync('src/library/stats.json', JSON.stringify(stats, null, 2) + '\n')

@@ -2,5 +2,5 @@
 *.mid binary
 *.pdf binary
 *.mp3 binary
-*.csv -text
+*.csv -text whitespace=cr-at-eol
 credits/SAMPLES-LICENSE.txt -text

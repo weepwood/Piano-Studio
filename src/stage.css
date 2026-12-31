@@ -35,53 +35,6 @@
   padding-inline: 13px;
   border-radius: 9px;
 }
-.creativeLink {
-  display: inline-flex;
-  align-items: center;
-  min-height: 38px;
-  padding: 0 11px;
-  border: 1px solid #8bdbca38;
-  border-radius: 9px;
-  color: #ace6da;
-  background: #74d1bd0d;
-  font-size: 14px;
-  white-space: nowrap;
-  text-decoration: none;
-}
-.creativeLink svg {
-  margin-right: 6px;
-}
-.creativeLink span {
-  margin-right: 4px;
-}
-.creativeLink:hover,
-.creativeLink:focus-visible {
-  color: #e2fff6;
-  background: #74d1bd24;
-  border-color: #8bdbca85;
-}
-@media (max-width: 900px) {
-  .mast nav {
-    gap: 3px;
-  }
-  .creativeLink {
-    padding-inline: 6px;
-    font-size: 13px;
-  }
-  .creativeLink span,
-  .creativeLink svg {
-    display: none;
-  }
-}
-@media (max-width: 420px) {
-  .mast .brand {
-    font-size: 0;
-    gap: 0;
-  }
-  .mast .wrap {
-    width: calc(100% - 12px);
-  }
-}
 .shelfButton small {
   border: none;
   color: #f6d49f;
@@ -662,4 +615,15 @@ dialog .songItem:not(.selected) .quickPlay {
   .immersed .adjust input {
     display: none;
   }
+}
+
+.storyJump {
+  padding: 5px 8px;
+  font: inherit;
+  font-size: 13px;
+  color: var(--amber);
+  background: #192331;
+  border: 1px solid #efc98350;
+  border-radius: 7px;
+  cursor: pointer;
 }

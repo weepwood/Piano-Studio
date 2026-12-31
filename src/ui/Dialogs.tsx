@@ -326,7 +326,7 @@ export function Library(props: LibraryProps) {
                   ? hits.length + ' 首适合短视频的钢琴配乐 · 按旋律选编，非热榜排名。'
                   : list === 8 || list === 9
                     ? hits.length +
-                      ' 首原创钢琴曲（修订版） · 右侧直接演奏，选曲后可点「听副歌」或「专辑连播」。'
+                      ' 首原创钢琴曲 · 右侧直接演奏，选曲后可看原谱、跳转段落或试听副歌。'
                     : list === 3 || list === 4
                       ? hits.length + ' 首钢琴曲 · 右侧直接演奏，选曲后点「原谱」查看乐谱。'
                       : nums[tab] + ' 个曲谱 · 点击曲名查看，右侧直接播放'}

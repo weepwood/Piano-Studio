@@ -3,7 +3,6 @@ import { useMemo, useCallback, useEffect, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import {
   BookOpen,
-  Droplet,
   Upload,
   SlidersHorizontal,
   Info,
@@ -579,12 +578,6 @@ function App() {
               <Upload />
               导入<span>乐谱</span>
             </button>
-            {!portable && (
-              <a className="creativeLink" href="./creative/sixth-raindrop.html">
-                <Droplet aria-hidden="true" />
-                <span>原创 · </span>第六滴雨
-              </a>
-            )}
             <i />
             <button aria-label="演奏设置" title="演奏设置" onClick={() => open('settings')}>
               <SlidersHorizontal />
@@ -701,6 +694,28 @@ function App() {
                 </output>
               )}
               <div className="parts">
+                {passages && !refrain && (
+                  <select
+                    className="storyJump"
+                    aria-label="跳转故事段落"
+                    value=""
+                    onChange={(event) => {
+                      const start = song.bars[Number(event.currentTarget.value) - 1].start
+                      if (t.loop) {
+                        t.pause()
+                        t.setLoop(false)
+                      }
+                      t.seek(start, true)
+                    }}
+                  >
+                    <option value="" disabled>段落 · {currentPart?.name}</option>
+                    {passages.map((part) => (
+                      <option key={part.bar} value={part.bar}>
+                        {part.name} · 第 {part.bar} 小节
+                      </option>
+                    ))}
+                  </select>
+                )}
                 {refrain && (
                   <button
                     className="chain"
