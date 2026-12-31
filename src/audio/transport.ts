@@ -129,7 +129,10 @@ export class Transport {
     const late = Math.max(0, this.piano.time - when),
       cut = this.loop && n.end >= this.region.b
     const duration = (Math.min(n.end, this.region.b) - n.at - offset) / this.speed - late
-    if (duration > 0.003)
+    // A written attack just before B may have only a few milliseconds left.
+    // Keep on-time attacks, but still discard late/expired fragments. External
+    // MIDI schedules note-off 0.1 ms early, so its timestamps must stay ordered.
+    if (duration > 0.003 || (cut && !late && !offset && duration > 0.0001))
       this.piano.schedule(n.pitch, this.velocity(i), when + late, duration, offset / this.speed + late, cut)
   }
   private tick = () => {
