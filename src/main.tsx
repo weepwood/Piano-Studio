@@ -27,7 +27,7 @@ import {
 import { Transport } from './audio/transport'
 import { Piano } from './audio/piano'
 import { prelude } from './music/prelude'
-import { lower, activeNotes, barAt, bpmAt, clamp, fmt, keyName, type Song } from './music/model'
+import { activeNotes, barAt, bpmAt, clamp, fmt, keyName, type Song } from './music/model'
 import { groupFor, pageFor, sectionsFor } from './library/series'
 import { library, readEdition, type Edition } from './library'
 import {
@@ -51,6 +51,7 @@ import { HarmonyLens } from './ui/HarmonyLens'
 import { Keyboard } from './ui/Keyboard'
 import { About, Library, Mixer, Modal, Practice, Settings } from './ui/Dialogs'
 import { Reader, type DocumentData } from './ui/Reader'
+import '@vexflow-fonts/bravura/index.css'
 import './studio.css'
 import './instrument.css'
 import './stage.css'
@@ -66,6 +67,7 @@ function settings() {
 const pref = settings()
 const piano = new Piano(),
   t = new Transport(piano, prelude())
+const seek = (time: number) => t.seek(time)
 if (pref) {
   t.expressive = pref.expressive ?? true
   piano.quality = pref.quality
@@ -459,11 +461,6 @@ function App() {
   }, [cyclePlay, song, group, panel, doc])
   const fingers = piano.manual.join(',')
   const highlight = active.map((n) => n.pitch + '-' + n.track).join(',')
-  const cursor = lower(song.notes, time + 0.001, (n) => n.at)
-  const notation = useMemo(
-    () => <Score song={song} muted={t.muted} playing={playing} time={time} jump={(x) => t.seek(x)} />,
-    [song, playing, bar, cursor, highlight, t.muted],
-  )
   const keyboard = useMemo(
     () => (
       <Keyboard
@@ -652,7 +649,7 @@ function App() {
             )}
             <button
               className="harmonyToggle"
-              title="和声透镜 · 按完整谱面分析当前小节"
+              title="和声透镜 · 查看本小节的和弦进行"
               aria-pressed={harmony}
               disabled={!!song.readOnly}
               onClick={() => setHarmony(!harmony)}
@@ -777,8 +774,12 @@ function App() {
                 <SceneControls scene={scene} change={changeScene} immersive={immersive} expand={expand} />
               )}
             </div>
-            {harmony && !song.readOnly && <HarmonyLens song={song} bar={bar} />}
-            {song.readOnly ? <p className="readOnly">{song.warnings.join(' ')}</p> : roll ? null : notation}
+            {harmony && !song.readOnly && <HarmonyLens song={song} bar={bar} time={time} jump={seek} />}
+            {song.readOnly ? (
+              <p className="readOnly">{song.warnings.join(' ')}</p>
+            ) : roll ? null : (
+              <Score song={song} muted={t.muted} playing={playing} time={time} jump={seek} />
+            )}
           </div>
           <div className="transport">
             <div className="actions">

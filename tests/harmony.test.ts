@@ -4,9 +4,9 @@ import { test } from 'node:test'
 import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { library } from '../src/library/index'
-import { analyzeHarmony, harmonyAt } from '../src/music/harmony'
+import { analyzeHarmony, currentSegment, harmonyAt, harmonySegments } from '../src/music/harmony'
 import { midi } from '../src/music/midi'
-import { barAt } from '../src/music/model'
+import { assemble, barAt } from '../src/music/model'
 import { prelude } from '../src/music/prelude'
 import { HarmonyLens } from '../src/ui/HarmonyLens'
 
@@ -230,4 +230,183 @@ test('均匀的关系大小调交替没有明确的终止式，保留和弦名�
   const h = harmonyAt({ ...song, bars, notes }, 2)
   assert.equal(h.name, 'C')
   assert.equal(h.reading, undefined)
+})
+
+test('月光 2/2 按两个二分拍拆分，定位到后半拍时同时切换低音、级数和解释', () => {
+  const song = fromLibrary('moon')
+  const [first, second] = harmonySegments(song, 2)
+  assert.deepEqual([first.startBeat, first.endBeat, second.startBeat, second.endBeat], [0, 2, 2, 4])
+  assert.equal(first.start, song.bars[2].start)
+  assert.equal(second.start, first.end)
+  assert.equal(second.end, song.bars[2].end)
+  assert.deepEqual([first.name, second.name], ['A', 'D/F#'])
+  assert.deepEqual([first.confidence, second.confidence], ['高', '高'])
+  assert.equal(first.reading?.degree, 'VI')
+  assert.deepEqual(second.reading, { key: 'C# 小调', degree: '♭II', function: '下属' })
+  assert.equal(harmonyAt(song, 2, second.start).name, 'D/F#')
+  const panel = (time: number) => renderToStaticMarkup(createElement(HarmonyLens, { song, bar: 2, time }))
+  const early = panel(first.start)
+  assert.match(early, /aria-label="本小节和弦进行"/)
+  assert.match(early, /aria-current="step" aria-label="第 1 拍，A"/)
+  assert.match(early, />→</)
+  assert.equal(panel(second.start - 0.001), early)
+  const late = panel(second.start)
+  assert.match(late, /aria-current="step" aria-label="第 2 拍，D\/F#"/)
+  assert.equal((late.match(/aria-current/g) ?? []).length, 1)
+  assert.match(late, /F#1/)
+  assert.match(late, /第一转位/)
+  assert.match(late, /♭II 级/)
+  assert.equal(panel(second.start + 0.2), late)
+  assert.equal(panel(first.start + 0.1), early)
+})
+
+test('卡农开头依据重复低音推测，面板明确低置信度，只列当拍实奏音级', () => {
+  const s = fromLibrary('canon')
+  const first = harmonySegments(s, 0)
+  assert.deepEqual(
+    first.map((h) => h.name),
+    ['D', 'A', 'Bm', 'F#m'],
+  )
+  assert.deepEqual(
+    first.map((h) => h.tones),
+    [['D'], ['A'], ['B'], ['F#']],
+  )
+  assert.deepEqual(
+    first.map((h) => h.reading?.degree),
+    ['I', 'V', 'vi', 'iii'],
+  )
+  assert.ok(first.every((h) => h.confidence === '低' && h.inferred))
+  assert.deepEqual(
+    harmonySegments(s, 1).map((h) => h.name),
+    ['G', 'D', 'G', 'A'],
+  )
+  const svg = renderToStaticMarkup(createElement(HarmonyLens, { song: s, bar: 0, time: first[2].start }))
+  assert.match(svg, /aria-current="step" aria-label="第 3 拍，Bm，推测"/)
+  assert.match(svg, /实奏音级/)
+  assert.match(svg, /置信度 低/)
+  assert.equal((svg.match(/>→</g) ?? []).length, 3)
+  // Removing the neighbouring evidence must disable root-based guesses.
+  const isolated = { ...s, bars: s.bars.slice(0, 2) }
+  assert.equal(harmonySegments(isolated, 0).length, 1)
+  assert.equal(
+    harmonyAt({ ...s, bars: s.bars.map((b) => ({ ...b, fifths: undefined })) }, 0).inferred,
+    undefined,
+  )
+})
+
+test('分拍跟随小节内部变速，三、四拍连续柱式和弦不合并为扩展和弦', () => {
+  const study = (chords: number[][], top = 4, bottom = 4) => {
+    const beats = (4 * top) / bottom
+    const span = beats / chords.length
+    return assemble(
+      '分拍测试',
+      '',
+      chords.flatMap((chord, i) =>
+        chord.map((pitch) => ({
+          beat: i * span,
+          up: (i + 1) * span,
+          track: 0,
+          velocity: 90,
+          pitch,
+        })),
+      ),
+      [{ beat: 0, beats, top, bottom, index: 0, pass: 1 }],
+      [
+        { beat: 0, bpm: 60 },
+        { beat: 1, bpm: 120 },
+      ],
+      [{ name: '测试' }],
+    )
+  }
+  const c = [48, 52, 55],
+    g = [43, 47, 50],
+    f = [41, 45, 48]
+  const s = study([c, g])
+  const frames = harmonySegments(s, 0)
+  assert.deepEqual(
+    frames.map((h) => [h.name, h.start, h.end]),
+    [
+      ['C', 0, 1.5],
+      ['G', 1.5, 2.5],
+    ],
+  )
+  assert.equal(currentSegment(frames, 1.49).name, 'C')
+  assert.equal(currentSegment(frames, 1.5).name, 'G')
+  assert.deepEqual(
+    harmonySegments(study([c, f, g], 3), 0).map((h) => h.name),
+    ['C', 'F', 'G'],
+  )
+  assert.deepEqual(
+    harmonySegments(study([c, f, g, c]), 0).map((h) => h.name),
+    ['C', 'F', 'G', 'C'],
+  )
+  assert.deepEqual(
+    harmonySegments(study([c, g], 6, 8), 0).map((h) => h.startBeat),
+    [0, 1.5],
+  )
+  assert.equal(harmonySegments(study([c, [43, 48, 52]]), 0).length, 1)
+  assert.equal(harmonySegments(study([c, [43, 50]]), 0).length, 1)
+})
+
+test('BWV 846 与第六滴雨开窗逐小节保持单段，低音反复的分解三和弦不拆', () => {
+  for (const [s, start, names] of [
+    [prelude(), 0, ['C', 'Dm7/C', 'G7/B', 'C']],
+    [fromLibrary('sixth-raindrop'), 54, ['Dadd9', 'A/C#', 'Bm7', 'F#m7/A', 'Gmaj7', 'D/F#', 'Em9', 'A7']],
+    [fromLibrary('804'), 67, ['C']],
+  ] as const) {
+    for (const [i, name] of names.entries()) {
+      const bar = start + i
+      const segments = harmonySegments(s, bar)
+      assert.deepEqual(
+        segments.map((h) => h.name),
+        [name],
+      )
+      const markup = renderToStaticMarkup(createElement(HarmonyLens, { song: s, bar }))
+      assert.doesNotMatch(markup, /lensSequence|aria-current/)
+      assert.ok(markup.includes('<strong>' + name + '</strong>'))
+    }
+  }
+})
+
+test('准确性审计第 07 节原 38 格逐项复测，三格缺音或歧义单独保留', () => {
+  // Expected panel output, including the three unresolved cases. This is
+  // separate from the human targets in the audit, not an accuracy estimate.
+  const expected: Record<string, Record<number, string>> = {
+    '846': { 1: 'C', 2: 'Dm7/C', 3: 'G7/B' },
+    '931': { 1: '待辨', 3: 'Am', 4: 'E' },
+    moon: { 1: 'C#m', 2: 'C#m7/B', 3: 'A → D/F#' },
+    'b14-3': { 1: 'C#m', 3: 'G#/B#' },
+    '38': { 1: 'Em/G', 2: 'Dm7' },
+    '39': { 1: 'Am', 2: 'Em7/D' },
+    '1647': { 1: 'Db', 2: 'Db' },
+    '1679': { 1: 'Gm' },
+    '441': { 1: '待辨', 4: 'F' },
+    amazing: { 1: '待辨', 2: 'C' },
+    zizhu: { 1: '待辨', 2: 'Am7' },
+    halfbeat: { 2: 'G', 3: 'Am7' },
+    canon: { 1: 'D → A → Bm → F#m' },
+    '2035': { 2: 'Fdim' },
+    'sixth-raindrop': {
+      2: '待辨',
+      5: 'G',
+      55: 'Dadd9',
+      56: 'A/C#',
+      57: 'Bm7',
+      58: 'F#m7/A',
+      59: 'Gmaj7',
+      60: 'D/F#',
+      61: 'Em9',
+      62: 'A7',
+    },
+  }
+  let count = 0
+  for (const [id, cases] of Object.entries(expected)) {
+    const song = id === '846' ? prelude() : fromLibrary(id)
+    for (const [number, target] of Object.entries(cases)) {
+      const hs = harmonySegments(song, +number - 1)
+      assert.equal(hs.map((h) => h.name ?? '待辨').join(' → '), target, id + ' / ' + number)
+      count++
+    }
+  }
+  assert.equal(count, 38)
 })

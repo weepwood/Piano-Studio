@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs'
 import { library } from '../src/library/index.ts'
 import { midi } from '../src/music/midi.ts'
 import { prelude } from '../src/music/prelude.ts'
-import { harmonyAt } from '../src/music/harmony.ts'
+import { harmonySegments } from '../src/music/harmony.ts'
 import { shapeDynamics } from '../src/music/dynamics.ts'
 import { placement, staffWindow, staffContinues } from '../src/music/notation.ts'
 import { pageFor } from '../src/library/series.ts'
@@ -217,8 +217,16 @@ function details(s, r) {
       const b = s.bars[i],
         ns = s.notes.filter((n) => n.at < b.end - 1e-6 && n.off > b.start + 1e-6)
       const pc = [...new Set(ns.sort((a, b) => a.pitch - b.pitch).map((n) => pitchName(n.pitch)))].join(' ')
-      const h = harmonyAt(s, i)
-      return [i + 1, pc, h.name || '-', h.confidence, h.reading?.degree || '-', h.bass || '-']
+      const segments = harmonySegments(s, i)
+      const sequence = (get) => segments.map((h) => get(h) || '-').join(' → ')
+      return [
+        i + 1,
+        pc,
+        sequence((h) => h.name),
+        sequence((h) => h.confidence),
+        sequence((h) => h.reading?.degree),
+        sequence((h) => h.bass),
+      ]
     })
   }
 }
