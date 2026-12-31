@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>弦间 · 个人演示与创作</title><style>
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>弦间 · 一首曲子的演示课</title><style>
 *{box-sizing:border-box}
 :root{
   --ink:#173343;--sea:#18615b;--sun:#ffd598;
@@ -122,9 +122,9 @@ pre{
 }
 </style></head><body><main><h1>弦间 · 一首曲子的演示课</h1>
 <p>Piano-Studio v1.9.0　/　第 2 轮　/　个人音乐学习</p>
-<p>先听<a href="creative/sixth-raindrop.html">《第六滴雨》</a>，再看<a href="creative/sixth-raindrop.md">作品说明</a>。这次演示只回答一个乐理问题，同一枚黑键为什么能带来两种不同的走向？</p>
+<p>先听<a href="creative/sixth-raindrop.html">《第六滴雨》</a>，再看<a href="creative/sixth-raindrop.md">作品说明</a>。这次演示围绕一个问题展开。同一段旋律换了伴奏、沿音阶移高，为什么还能听出原来的样子？</p>
 <h2><span class="eyebrow">01</span> 目标与验收</h2>
-<p>用桌面 Chrome 打开在线钢琴，点下第一键，选曲试听。再用原创页对照第 17–19 和 27–29 小节。能听出 B♭ 向 A、A♯ 向 B 的区别，能够从指定小节复听且全程无挂音，即完成这次演示的核心任务。</p>
+<p>用桌面 Chrome 打开在线钢琴，点下第一键，选曲试听。再打开原创页，听完第 5–12 小节后暂停，试着哼出开头四个音。接着从第 21 小节往后听，看能否在第 29 小节认出原句，听听前后衔接是否自然。旋律是否好记、段落是否连贯，由所有者复听判断。页面应能从指定小节复听，播放全程无漏音、无挂音。</p>
 <h2><span class="eyebrow">02</span> 只保留影响演示的发现</h2>
 <table>
 <tr><th>已证实的依据</th><th>对本轮的意义</th></tr>
@@ -138,17 +138,29 @@ pre{
 <p>首轮实测 387 个版本、41,251 个演奏小节、573,677 次起音，清单 387 行 × 19 列一致。公共资源 168.11 MiB，PDF 占 67.30%。完整站点约 173.24 MiB，首次访问按需加载。独立版 230.55 MiB，仅随构建附带。</p>
 <p>首轮 24 个 Node 用例通过。沙箱内 npm test 与 npm run build 的 tsx CLI 曾遇 listen EPERM。分步隔离构建两次内容版本一致。首轮模拟确认同版重存第二批失败后旧缓存被删。真实 Chrome 声音、配额与断网刷新仍待验证。</p>
 <h2><span class="eyebrow">04</span> 桌面 Chrome 声音标准</h2>
-<p>所有者采纳首轮建议。内放或有线热键 P95 ≤ 50 ms 作为试验线，蓝牙单列。默认片段选 BWV 846 的开头与《第六滴雨》第 37–52 小节，默认最不能接受漏音或挂音，其次是延迟与音色变化。曲目与次序是本轮建议。</p>
+<p>所有者采纳首轮建议。内放或有线热键 P95 ≤ 50 ms 作为试验线，蓝牙单列。建议先听 BWV 846 的开头，再听《第六滴雨》第 21–36 小节（1:00–1:48），覆盖模进和回归。优先检查漏音、挂音，再比较延迟与音色变化。</p>
 <p>冷开 5 次，分别记可按键时间与首次手势到有效声波时间。热键 30 次用同一外录时间轴量接触和声音起点，升序第 29 个值取 P95。记录 Chrome 版本、输出设备、录制误差。无测量条件标为缺测。合成试听与项目采样分开记录。</p>
 <h2><span class="eyebrow">05</span> 在线版离线保护</h2>
 <p>只处理同版本重存失败。先保存 A，断网确认能播放，再模拟重复保存第二批失败。完整版本优先跳过重复下载。确需刷新时先写临时缓存，核对清单并写完成标志，成功再切换，失败只丢弃临时缓存。改动限 scripts/sw.template.js 与 src/ui/Dialogs.tsx 的状态提示。跨版激活后提示重新保存，避免混用 A、B 资源。</p>
 <h2><span class="eyebrow">06</span> 创意主线与接入条件</h2>
 <p><a href="creative/sixth-raindrop.html">打开原创试听与乐理页</a> · <a href="creative/sixth-raindrop.md">阅读创作手记</a></p>
-<p>第 5 小节记住四音主题，第 21 小节听小调变奏，第 37 小节听三对二，第 45 小节听高八度重现。按左手、右手、合听的顺序比较。创作资料独立保存在 docs/creative，本轮内置总数维持 387。</p>
+<p>这首曲子根据所有者的试听反馈重写。上一版用了太多技巧，主旋律很难记住。原本舒缓的旋律突然换了走向，前后听起来很割裂。新版让同一段八小节问答完整出现三次，中段也沿用它的前两小节。</p>
+<p>全曲为 D 大调、6/8 拍，共 40 小节，时长 2 分钟（120 秒）。双手共 321 次起音，右手 138 次、左手 183 次，调外音为 0。八小节主题从第 5、13、29 小节开始，三遍右手的 27 个音保持相同的音高和节奏。左手用分解和弦伴奏，每小节第一、第四格都起音，保持两个大拍的律动。</p>
+<table>
+<tr><th>小节</th><th>段落</th><th>起点</th><th>试听要点</th></tr>
+<tr><td>1–4</td><td>引子</td><td>0:00</td><td>先听问句。跟着「长、短，长、短」哼 F♯–A–G–F♯，第六格回到开头的音。</td></tr>
+<tr><td>5–12</td><td>主题</td><td>0:12</td><td>第 5、9 小节开头相同。问句停在 A7 上，答句经 C♯ 回到主音 D。</td></tr>
+<tr><td>13–20</td><td>轻变奏</td><td>0:36</td><td>第二遍旋律不变。切到「只听左手」，比较第 5 和第 13 小节，后者在第三格多弹了一个音。</td></tr>
+<tr><td>21–28</td><td>模进</td><td>1:00</td><td>主题前两小节依次从 F♯、G、A 开始，沿音阶逐次上移一级。第 27–28 小节接回问句的结尾。</td></tr>
+<tr><td>29–36</td><td>回归</td><td>1:24</td><td>第三遍唱回原来的音高，左手逐渐稀疏。听第 28 小节末的 G 怎样落到第 29 小节的 F♯。</td></tr>
+<tr><td>37–40</td><td>尾声</td><td>1:48</td><td>只保留答句。最后的 D 延续到第六格，踏板把余音送到曲尾。</td></tr>
+</table>
+<p>先选「只听右手」，点「主题」（0:12）后播放。到「轻变奏」（0:36）时暂停，试着哼出开头四个音。再选「双手合听」，从「模进」（1:00）往后听。进入「回归」（1:24）时，留意第 28、29 小节之间的衔接。</p>
+<p>创作资料独立保存在 docs/creative，本轮内置总数维持 387。</p>
 <p>.github/workflows/pages.yml 仅上传 dist。docs 路径不会因推送 main 就自动出现在 Pages。当前用本地 HTML 试听。以后若需在线分享，先在构建后将该自包含页面单独复制至 dist/creative 并验证 URL。这样它只在线可用，不在已经生成的 SW 离线清单中。</p>
-<p>正式入库前需校对双谱表 PDF，在 public/scores 放入同 ID 的 MIDI/PDF，更新 src/library/editions.json 的手别 lr、弱起、版本和摘要，补段落及页码。先处理 scripts/catalog.ts 强制两次副歌与 series.ts 每页 16 小节的假设。禁止为通过检查伪造副歌。再生成 stats、同步 CSV、参照和数量检查，复验新增曲 64 小节与 551 次起音。</p>
+<p>正式入库前需校对双谱表 PDF，在 public/scores 放入同 ID 的 MIDI/PDF，更新 src/library/editions.json 的手别 lr、弱起、版本和摘要，补段落及页码。先处理 scripts/catalog.ts 强制两次副歌与 series.ts 每页 16 小节的假设。禁止为通过检查伪造副歌。再生成 stats、同步 CSV、参照和数量检查，复核新增曲的 40 小节、120 秒与 321 次起音。</p>
 <h2><span class="eyebrow">07</span> 接下来只做五件事</h2>
-<p>1. 先听原创页，确认第六格落点和两种半音解决都听得清。</p>
+<p>1. 先听原创页，试哼第六格落回的 F♯，比较三遍主题，记录模进接回原句时的听感。</p>
 <p>2. 在桌面 Chrome 上测在线钢琴首音、热键和两段参考音乐。</p>
 <p>3. 保护在线版已存好的同版本资源，验证断网再开。</p>
 <p>4. 固化曲库清单与生成统计对照，确保独立作品没有改变内置数据。</p>
@@ -156,7 +168,7 @@ pre{
 <h2><span class="eyebrow">08</span> 最小实施路线</h2>
 <table>
 <tr><th>优先级与规模</th><th>依据和改动</th><th>依赖、风险与验收</th></tr>
-<tr><td>P0 · 创作 S</td><td>scripts/creative 与 docs/creative 单曲演示</td><td>先复听。最怕文字和音乐错位。生成器反读 551 音，逐段定位，曲尾无挂音。</td></tr>
+<tr><td>P0 · 创作 S</td><td>scripts/creative 与 docs/creative 单曲演示</td><td>反读 MIDI 的 321 次起音，核对主题完整出现 3 次、调外音为 0。逐段复听，检查第 28–29 小节的衔接和曲尾收音。</td></tr>
 <tr><td>P0 · 声音 S</td><td>按第 04 节检测 piano.ts 与 transport.ts</td><td>沿用当前参数，只有同机复现超标才试调。避免扩大预取拖慢首音。</td></tr>
 <tr><td>P0 · 数据与交付 S</td><td>scripts/catalog.ts、曲目清单.csv 与第 09 节</td><td>前两项通过后执行。防止统计漂移或误发布未检查文件。任一失败都暂停推送。</td></tr>
 <tr><td>P1 · 同版缓存 M</td><td>第 05 节的 SW 与设置状态</td><td>先在 Chrome 复现。额外缓存占空间。重存失败后仍能断网刷新并播放是验收条件。</td></tr>
@@ -202,7 +214,7 @@ print(&quot;PASS 387 x 19&quot;)
 CHECK
 git status --short --untracked-files=all
 npm run preview -- --port 4173 --strictPort</code></pre>
-<p>桌面 Chrome 打开预览地址，冷开、手弹、变速、切歌、分手、暂停，再打开原谱与瀑布。保存离线后断网刷新，切回在线，确认无控制台异常。另开作品页，逐段跳转、暂停续播、左右手切换并听到结束。按第 04 节记录结果。检查 git status 仅有预期文件，提交前复核暂存差异。如合并 main 后内容变化，须在最终待推送版本重跑。只推送已检查的提交，推送后由管家核实 Pages 部署结果。</p>
+<p>桌面 Chrome 打开预览地址，冷开、手弹、变速、切歌、分手、暂停，再打开原谱与瀑布。保存离线后断网刷新，切回在线，确认无控制台异常。另开作品页，按第 06 节逐段跳转、暂停续播、切换左右手，听完第 40 小节的余音。按第 04 节记录结果。检查 git status 仅有预期文件，提交前复核暂存差异。如合并 main 后内容变化，须在最终待推送版本重跑。只推送已检查的提交，推送后由管家核实 Pages 部署结果。</p>
 <h2><span class="eyebrow">10</span> 所有者已决定</h2>
 <p>1. 定位是个人简单演示，平时用来了解音乐。</p>
 <p>2. 只保证桌面 Chrome，将原话 crown 理解为 Chrome。</p>
