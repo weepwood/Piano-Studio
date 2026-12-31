@@ -1,4 +1,5 @@
-import { lower, type Bar, type Note, type Song } from './model'
+import type { Bar, Note, Song } from './model'
+import { beatGroup, notesInBar, timeInBar } from './rhythm'
 
 type Sound = Pick<Note, 'pitch' | 'at' | 'off' | 'hand'>
 type Evidence = { weights: number[]; low: number; high: number; total: number }
@@ -19,6 +20,15 @@ export type Harmony = {
   confidence: '高' | '中' | '低'
   reading?: Reading
   explanation: string
+}
+
+export type HarmonySegment = Harmony & {
+  // Half-open offsets in quarter notes from the barline, plus absolute seconds.
+  startBeat: number
+  endBeat: number
+  start: number
+  end: number
+  inferred?: boolean
 }
 
 // Intervals are semitones above the root. Keep 14 distinct from 2 for naming ninths.
@@ -70,7 +80,7 @@ function chordSpelling(root: string, pitches: number[], intervals: number[]) {
   })
 }
 
-function profile(notes: readonly Sound[], window?: Bar) {
+function profile(notes: readonly Sound[], window?: Pick<Bar, 'start' | 'end' | 'beats'>) {
   const weights = Array<number>(12).fill(0)
   let low = Infinity,
     high = -Infinity,
@@ -162,6 +172,16 @@ function estimateKey(bars: ReturnType<typeof profile>[], fifths?: number): Key |
 
 function interpret(key: Key, root: number, pitches: number[], fifths?: number): Reading | undefined {
   const scale = key.minor ? minorScale : majorScale
+  const keyName = pitchName(key.tonic, fifths) + (key.minor ? ' 小调' : ' 大调')
+  // The major triad on the lowered supertonic has a predominant function.
+  if (
+    key.minor &&
+    pc(root - key.tonic) === 1 &&
+    pitches.length === 3 &&
+    pc(pitches[1] - root) === 4 &&
+    pc(pitches[2] - root) === 7
+  )
+    return { key: keyName, degree: '♭II', function: '下属' }
   const degree = scale.indexOf(pc(root - key.tonic))
   const dominant = key.minor && degree === 4 && pitches.includes(pc(key.tonic + 11))
   if (
@@ -178,7 +198,7 @@ function interpret(key: Key, root: number, pitches: number[], fifths?: number): 
   // Avoid attributing a dominant function to the natural minor v or VII.
   if (key.minor && ((degree === 4 && !dominant) || degree === 6)) return
   return {
-    key: pitchName(key.tonic, fifths) + (key.minor ? ' 小调' : ' 大调'),
+    key: keyName,
     degree: roman[degree],
     function:
       degree === 4 || degree === 6
@@ -264,23 +284,248 @@ function describe(bar: ReturnType<typeof profile>, fifths?: number, key?: Key): 
   }
 }
 
-// Called only on song/bar changes. Use the same performance order as the score,
-// including pickups and repeats, without reading or changing the audio clock.
-export function harmonyAt(song: Song, index: number): Harmony {
-  const meter = song.bars[index]
-  const inBar = (bar: Bar) => {
-    // tail bounds the search, but only pressed keys contribute to the profile.
-    const start = lower(song.notes, bar.start - song.tail, (n) => n.at)
-    const end = lower(song.notes, bar.end - 1e-6, (n) => n.at)
-    return profile(song.notes.slice(start, end), bar)
+type Profile = ReturnType<typeof profile>
+type Window = Pick<HarmonySegment, 'start' | 'end' | 'startBeat' | 'endBeat'>
+type Frame = Window & { sound: Profile; block?: boolean }
+type Beat = { beat: number; time: number; bass?: number }
+
+// A bass attack must be near the beat and last long enough to distinguish it
+// from a short lead-in. A held lower note will still take priority in profile().
+function pulseGrid(song: Song, bar: Bar, notes: Note[]): Beat[] {
+  const unit = beatGroup(bar)
+  const count = Math.round(bar.beats / unit)
+  if (count < 2 || count > 8 || Math.abs(count * unit - bar.beats) > 1e-5) return []
+  return Array.from({ length: count }, (_, i) => {
+    const beat = i * unit
+    let bass: number | undefined
+    for (const n of notes) {
+      if (Math.abs(n.beat - bar.beat - beat) > 0.08 * unit || n.length < 0.28 * unit) continue
+      if (bass === undefined || n.pitch < bass) bass = n.pitch
+    }
+    return { beat, time: timeInBar(song, bar, beat), bass }
+  })
+}
+
+// Try all partitions of the supported beat boundaries (usually 1–3 cuts).
+// Charge for every additional chord, and require *both* sides to introduce
+// chord tones. This protects arpeggios, inversions and passing sevenths.
+function splitFrames(bar: Bar, notes: Note[], grid: Beat[], whole: Profile): Frame[] {
+  const single = { start: bar.start, end: bar.end, startBeat: 0, endBeat: bar.beats, sound: whole }
+  let best = [single]
+  if (!whole.total || !grid.length) return best
+  const cuts = grid.filter(
+    ({ bass }, i) =>
+      i && bass !== undefined && (grid[i - 1].bass === undefined || pc(bass) !== pc(grid[i - 1].bass!)),
+  )
+  if (!cuts.length) return best
+  // A pair of fully struck triads can also spell a single seventh/ninth.
+  // Reward the independent attacks only when every chord member is present.
+  const unit = beatGroup(bar)
+  const blockTones = (beat: number) =>
+    new Set(
+      notes
+        .filter((n) => Math.abs(n.beat - bar.beat - beat) <= 0.08 * unit && n.length >= 0.45 * unit)
+        .map((n) => pc(n.pitch)),
+    )
+  if (
+    (whole.chord?.coverage ?? 0) > 0.93 &&
+    (blockTones(0).size < 3 || !cuts.some(({ beat }) => blockTones(beat).size >= 3))
+  )
+    return best
+  const edges = [grid[0], ...cuts, { beat: bar.beats, time: bar.end }]
+  const frames = new Map<number, Frame | null>()
+  function frame(i: number, j: number) {
+    const id = i * edges.length + j
+    if (frames.has(id)) return frames.get(id)
+    const { beat: startBeat, time: start } = edges[i]
+    const { beat: endBeat, time: end } = edges[j]
+    const sound = profile(notes, { start, end, beats: endBeat - startBeat })
+    const c = sound.chord
+    const valid =
+      c &&
+      c.coverage >= 0.88 &&
+      c.pitches.includes(pc(sound.low)) &&
+      c.pitches.every((p) => sound.weights[p] >= 0.055 * sound.total) &&
+      (i === 0 || sound.low === edges[i].bass)
+    const struck = valid && c.coverage >= 0.98 ? blockTones(startBeat) : undefined
+    const block = struck && c?.pitches.every((p) => struck.has(p))
+    const part = valid ? { startBeat, endBeat, start, end, sound, block } : null
+    frames.set(id, part)
+    return part
   }
-  const current = inBar(meter)
-  if (!current.chord) return describe(current, meter.fifths)
-  // Stop at a key signature change even if the old signature returns soon.
+  let bestScore = whole.chord?.coverage ?? 0.75
+  const path: Frame[] = []
+  function visit(i: number, covered: number, total: number) {
+    for (let j = edges.length - 1; j > i; j--) {
+      const last = j === edges.length - 1
+      if (i === 0 && last) continue
+      const part = frame(i, j)
+      if (!part) continue
+      const prev = path.at(-1)?.sound
+      const chord = part.sound.chord!
+      if (prev) {
+        const before = prev.chord!
+        if (
+          pc(prev.low) === pc(part.sound.low) ||
+          before.pitches.every((p) => chord.pitches.includes(p)) ||
+          chord.pitches.every((p) => before.pitches.includes(p))
+        )
+          continue
+      }
+      path.push(part)
+      const weight = total + part.sound.total
+      const matched = covered + part.sound.total * chord.coverage
+      const penalty = path.every((f) => f.block) ? -0.02 : 0.07
+      const score = matched / weight - penalty * (path.length - 1)
+      if (last && score > bestScore + 1e-6) {
+        bestScore = score
+        best = path.slice()
+      } else if (!last && path.length < 4) visit(j, matched, weight)
+      path.pop()
+    }
+  }
+  visit(0, 0, 0)
+  return best
+}
+
+// A repeated ground bass can begin with octaves alone. Only suggest diatonic
+// triads when the same line returns with supporting thirds/fifths AND there is
+// a bass V–I in the same key area. Never add these tones to the observed set.
+function groundBass(song: Song, index: number, notes: Note[], grid: Beat[], from: number, to: number) {
+  const bar = song.bars[index]
+  if (grid.length < 3 || grid.length > 4 || bar.fifths === undefined) return
+  const unit = beatGroup(bar)
+  const roots = grid.map((b) => (b.bass === undefined ? -1 : pc(b.bass)))
+  if (new Set(roots).size < 3 || roots.some((p, i) => p < 0 || p === roots[i - 1])) return
+  // A repeated broken triad (including an Alberti bass) is one harmony.
+  if (
+    roots.some((r) =>
+      templates.slice(0, 4).some(([, , intervals]) => roots.every((p) => intervals.includes(pc(p - r)))),
+    )
+  )
+    return
+  const tonic = pc(bar.fifths * 7)
+  const scale = majorScale.map((s) => pc(tonic + s))
+  if (!roots.includes(tonic) || !roots.includes(scale[4]) || !roots.every((p) => scale.includes(p))) return
+  const parts = grid.map(({ beat, time, bass }, i) => {
+    const end = grid[i + 1]?.time ?? bar.end
+    const sound = profile(notes, { start: time, end, beats: unit })
+    const degree = scale.indexOf(roots[i])
+    const triad = [roots[i], scale[(degree + 2) % 7], scale[(degree + 4) % 7]]
+    const supported = notes.some(
+      (n) =>
+        n.pitch === bass &&
+        n.hand === 'left' &&
+        Math.abs(n.beat - bar.beat - beat) <= 0.08 * unit &&
+        n.length >= 0.65 * unit,
+    )
+    return { start: time, end, startBeat: beat, endBeat: beat + unit, sound, triad, supported }
+  })
+  if (
+    parts.some(
+      ({ sound, triad, supported }, i) =>
+        !supported ||
+        sound.low !== grid[i].bass ||
+        sound.weights.filter(Boolean).length > 2 ||
+        sound.weights.some((w, p) => w && !triad.includes(p)),
+    )
+  )
+    return
+
+  let cadence = false,
+    corroborated = false
+  let previous: number | undefined
+  for (let j = from; j <= to; j++) {
+    const other = song.bars[j]
+    if (other.top !== bar.top || other.bottom !== bar.bottom || other.beats !== bar.beats) {
+      previous = undefined
+      continue
+    }
+    const ns = notesInBar(song, other)
+    const beats = pulseGrid(song, other, ns)
+    for (const { bass } of beats) {
+      const root = bass === undefined ? undefined : pc(bass)
+      if (previous === scale[4] && root === tonic) cadence = true
+      previous = root
+    }
+    if (index === j || !beats.every(({ bass }, k) => bass !== undefined && pc(bass) === roots[k])) continue
+    let support = 0,
+      thirds = 0
+    for (const [k, { time }] of beats.entries()) {
+      const { weights, total } = profile(ns, {
+        start: time,
+        end: beats[k + 1]?.time ?? other.end,
+        beats: unit,
+      })
+      const [, third, fifth] = parts[k].triad
+      if (weights[third] > total * 0.2) thirds++
+      if (weights[third] + weights[fifth] > total * 0.2) support++
+    }
+    if (support >= 2 && thirds) corroborated = true
+  }
+  if (!cadence || !corroborated) return
+  return parts.map(({ sound, triad, supported, ...window }): HarmonySegment => {
+    const [root, third] = triad
+    const minor = pc(third - root) === 3
+    const dim = pc(triad[2] - root) === 6
+    const name = pitchName(root, bar.fifths)
+    const spelling = chordSpelling(name, triad, [0, minor ? 3 : 4, dim ? 6 : 7])
+    const actual = spelling.filter((_, i) => sound.weights[triad[i]])
+    return {
+      ...window,
+      name: name + (dim ? 'dim' : minor ? 'm' : ''),
+      root: name,
+      quality: dim ? '减三' : minor ? '小三' : '大三',
+      bass: withOctave(name, sound.low),
+      melody: withOctave(spelling[triad.indexOf(pc(sound.high))], sound.high),
+      inferred: true,
+      tones: actual,
+      extra: [],
+      confidence: '低',
+      reading: interpret({ tonic, minor: false }, root, triad, bar.fifths),
+      explanation: '本拍只听到 ' + actual.join('、') + '，按重复低音和邻近声部推测和弦与级数。',
+    }
+  })
+}
+
+// One immutable performance per Song. Reuse whole-bar profiles in overlapping
+// key windows. Only the displayed bar needs beat-level analysis.
+const contexts = new WeakMap<Song, Map<number, Profile>>()
+export function harmonySegments(song: Song, index: number): HarmonySegment[] {
+  const bar = song.bars[index]
+  const notes = notesInBar(song, bar)
+  let cache = contexts.get(song)
+  if (!cache) contexts.set(song, (cache = new Map()))
+  const inBar = (i: number) => {
+    const b = song.bars[i]
+    let sound = cache.get(i)
+    if (!sound) {
+      sound = profile(i === index ? notes : notesInBar(song, b), b)
+      cache.set(i, sound)
+    }
+    return sound
+  }
   let from = index,
     to = index
-  while (from > 0 && from > index - 5 && song.bars[from - 1].fifths === meter.fifths) from--
-  while (to + 1 < song.bars.length && to < index + 5 && song.bars[to + 1].fifths === meter.fifths) to++
-  const context = song.bars.slice(from, to + 1).map((b) => (b === meter ? current : inBar(b)))
-  return describe(current, meter.fifths, estimateKey(context, meter.fifths))
+  while (from > 0 && from > index - 5 && song.bars[from - 1].fifths === bar.fifths) from--
+  while (to + 1 < song.bars.length && to < index + 5 && song.bars[to + 1].fifths === bar.fifths) to++
+  const grid = pulseGrid(song, bar, notes)
+  const inferred = groundBass(song, index, notes, grid, from, to)
+  if (inferred) return inferred
+  const frames = splitFrames(bar, notes, grid, inBar(index))
+  const key =
+    frames[0].sound.chord &&
+    estimateKey(
+      Array.from({ length: to - from + 1 }, (_, i) => inBar(from + i)),
+      bar.fifths,
+    )
+  return frames.map(({ sound, block, ...window }) => ({ ...window, ...describe(sound, bar.fifths, key) }))
+}
+
+export function currentSegment(segments: HarmonySegment[], time: number) {
+  return segments.findLast((h) => time >= h.start) ?? segments[0]
+}
+
+export function harmonyAt(song: Song, index: number, time = song.bars[index].start) {
+  return currentSegment(harmonySegments(song, index), time)
 }

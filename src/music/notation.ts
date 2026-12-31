@@ -56,13 +56,17 @@ export function staffWindow(bars: readonly Bar[], measure: number, width: number
   return { start, end }
 }
 
+export function heldAcross(note: Note, boundary: number) {
+  return note.at < boundary && note.off > boundary + 0.035
+}
+
 // A silent staff can still contain a key held since the preceding measure.
 // Ignore short legato overlaps and pedal-only resonance.
 export function staffContinues(song: Song, bar: Bar, upper: boolean) {
   for (let i = lower(song.notes, bar.start, (n) => n.at) - 1; i >= 0; i--) {
     const n = song.notes[i]
     if (n.at < bar.start - song.tail) break
-    if (n.off > bar.start + 0.035 && placement(n).upper === upper) return true
+    if (heldAcross(n, bar.start) && placement(n).upper === upper) return true
   }
   return false
 }
