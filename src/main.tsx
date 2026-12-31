@@ -3,6 +3,7 @@ import { useMemo, useCallback, useEffect, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import {
   BookOpen,
+  Droplet,
   Upload,
   SlidersHorizontal,
   Info,
@@ -578,6 +579,12 @@ function App() {
               <Upload />
               导入<span>乐谱</span>
             </button>
+            {!portable && (
+              <a className="creativeLink" href="./creative/sixth-raindrop.html">
+                <Droplet aria-hidden="true" />
+                <span>原创 · </span>第六滴雨
+              </a>
+            )}
             <i />
             <button aria-label="演奏设置" title="演奏设置" onClick={() => open('settings')}>
               <SlidersHorizontal />

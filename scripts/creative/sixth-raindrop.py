@@ -754,6 +754,9 @@ header{
 }
 header p{max-width:72%;line-height:1.9;color:#e1efee}
 header small,.panel strong{color:var(--sun)}
+#home{position:relative;z-index:1;color:#e1efee;display:inline-block;margin:0 18px 10px 0;font-size:14px}
+#home[hidden]{display:none}
+#home:hover{color:var(--sun)}
 .art{
   position:absolute;width:23%;right:3%;top:0;height:100%;
   display:flex;gap:12px;align-items:flex-start;transform:skew(-12deg)
@@ -889,6 +892,7 @@ pre{
 
 JS = r'''
 const $=id=>document.getElementById(id);
+if(location.protocol==='http:'||location.protocol==='https:')$('home').hidden=false;
 const song=JSON.parse($('music').textContent);
 const sections=song.sections,bars=song.bars,L=song.duration;
 const pos=(a,t)=>Math.max(0,a.findLastIndex(x=>x.start<=t));
@@ -1326,6 +1330,7 @@ def studio(song, raw):
     return document(TITLE + ' · 第四版', f"""
 <header>
   <div aria-hidden="true" class="art">{art}</div>
+  <a id="home" href="../" hidden>← 返回弦间钢琴</a>
   <small>弦间　/　原创钢琴手记　01　·　第四版</small>
   <h1>{TITLE}</h1>
   <p>{INTRO}</p>
@@ -1418,6 +1423,7 @@ class Check(HTMLParser):
         if 'href' in d:
             assert tag=='a'
             assert d['href'] in (
+                '../',
                 'creative/sixth-raindrop.html',
                 'creative/sixth-raindrop.md'
             )
@@ -1446,7 +1452,7 @@ def check_page(page,music=None):
     )
 
     if music is not None:
-        assert json.loads(a.raw)==music and not a.refs
+        assert json.loads(a.raw)==music and a.refs == ['../']
         assert len(music['sections']) == len(music['guide']) == len(FORM)
         for role, expected in (
             ('section', [a for a, _ in FORM]),

@@ -12,7 +12,7 @@ Piano-Studio v1.9.0　/　方案第 2 轮　/　个人音乐学习　/　作品�
 
 | 已证实的依据 | 对本轮的意义 |
 | --- | --- |
-| src/main.tsx 的 choose / activate 接入 src/library/index.ts，Transport 共享时钟驱动谱面和演奏 | 沿用现有选曲与音色，新增独立学习页，产品代码不变。 |
+| src/main.tsx 的 choose / activate 接入 src/library/index.ts，Transport 共享时钟驱动谱面和演奏 | 主界面用独立入口打开原创页，原有选曲和音色保持不变。 |
 | src/audio/transport.ts:147,209–213 每 25 ms 调度，网页预排 320 ms，启动预留 45 ms | 45 ms 仅用于自动起奏。手弹接触到出声需单独测量。 |
 | src/audio/piano.ts:293–325,523–556 预热 8 个根音，冷键可等待加载 | 先测首次解锁、冷键和热键，再决定是否换预取顺序。 |
 | src/library/series.ts:149–158 有 11 首原创与 3 个乐章的跟页规则 | 练习谱按事件重排，新作的详细分析按小节定位，不承诺 PDF 自动翻页。 |
@@ -34,7 +34,7 @@ Piano-Studio v1.9.0　/　方案第 2 轮　/　个人音乐学习　/　作品�
 
 只处理同版本重存失败。先保存 A，断网确认能播放，再模拟重复保存第二批失败。完整版本优先跳过重复下载。确需刷新时先写临时缓存，核对清单并写完成标志，成功再切换，失败只丢弃临时缓存。改动限 scripts/sw.template.js 与 src/ui/Dialogs.tsx 的状态提示。跨版激活后提示重新保存，避免混用 A、B 资源。
 
-## 06 创意主线与接入条件
+## 06 第四版创作与在线入口
 
 [打开原创试听与乐理页](creative/sixth-raindrop.html) · [阅读创作手记](creative/sixth-raindrop.md)
 
@@ -66,30 +66,30 @@ Piano-Studio v1.9.0　/　方案第 2 轮　/　个人音乐学习　/　作品�
 
 试听页提供主旋律、副旋律、主副旋律合听、低音旋律以及左右手单听。可从第 19 小节听右手的第二条线，再从第 45 小节听它换到左手。过渡单列在表中，计入上一节点的尾部。
 
-创作资料独立保存在 docs/creative，本轮内置总数维持 387。
+接入在线站已完成，实际 Pages 部署待管家推送后确认。打开在线钢琴，在顶部「导入乐谱」旁点击「原创 · 第六滴雨」，即可进入第四版试听与创作说明页。点击页首「返回弦间钢琴」回到主站。作品独立展示，曲库仍为 387 个版本。
 
-.github/workflows/pages.yml 仅上传 dist。docs 路径不会因推送 main 就自动出现在 Pages。当前用本地 HTML 试听。以后若需在线分享，先在构建后将该自包含页面单独复制至 dist/creative 并验证 URL。这样它只在线可用，不在已经生成的 SW 离线清单中。
+生成器维护 docs/creative/sixth-raindrop.html。Vite 开发与构建共用这份文件，站内使用相对路径 ./creative/sixth-raindrop.html 和 ../ 往返。直接用文件方式打开 docs 版仍可试听，返回链接会隐藏。单文件独立版也隐藏站内入口。
+
+构建时，Vite 先输出 dist/creative/sixth-raindrop.html，随后 scripts/pack.mjs 把页面纳入离线保存清单与版本计算。构建后自动校验入口、页面字节、内嵌 JSON 和离线缓存往返。GitHub Pages 仍只上传 dist。已有用户在新版本生效后重新保存离线资源，即可断网访问创作页。
 
 正式入库前需校对双谱表 PDF，在 public/scores 放入同 ID 的 MIDI/PDF，更新 src/library/editions.json 的手别 lr、弱起、版本和摘要，补段落及页码。先处理 scripts/catalog.ts 强制两次副歌与 series.ts 每页 16 小节的假设。禁止为通过检查伪造副歌。再生成 stats、同步 CSV、参照和数量检查，复核新增曲的 72 小节、约 184.5 秒与 650 次起音。
 
-## 07 接下来只做五件事
+## 07 接下来三项待办
 
-1. 听第四版的七个故事节点及六处过渡，切换声部，对照伏笔、受阻、蓄势和开窗的变化。
-2. 在桌面 Chrome 上测在线钢琴首音、热键和两段参考音乐。
-3. 保护在线版已存好的同版本资源，验证断网再开。
-4. 固化曲库清单与生成统计对照，确保独立作品没有改变内置数据。
-5. 运行第 09 节清单，完成手工试听和范围复核后，由管家直接向 main 交付。
+1. 声音测量。在桌面 Chrome 上按第 04 节测首音、热键和参考片段，记录硬件与误差。
+2. 离线缓存保护。按第 05 节复现同版重存失败，保留可用旧缓存，并验证断网后主站与创作页都能打开。
+3. 数据与发布检查。核对曲库清单和统计，按第 09 节复跑测试、构建和手工试听，由管家合并推送并核实实际 Pages 链接。
 
 ## 08 最小实施路线
 
 | 优先级与规模 | 依据和改动 | 依赖、风险与验收 |
 | --- | --- | --- |
-| P0 · 创作 S | scripts/creative 与 docs/creative 单曲演示 | 反读 650 次起音，核对第一版高音线 30/30、和弦 8/8、完整主题 2 次、调外音 0 和五次副旋律。 |
-| P0 · 声音 S | 按第 04 节检测 piano.ts 与 transport.ts | 沿用当前参数，只有同机复现超标才试调。避免扩大预取拖慢首音。 |
-| P0 · 数据与交付 S | scripts/catalog.ts、曲目清单.csv 与第 09 节 | 前两项通过后执行。防止统计漂移或误发布未检查文件。任一失败都暂停推送。 |
-| P1 · 同版缓存 M | 第 05 节的 SW 与设置状态 | 先在 Chrome 复现。额外缓存占空间。重存失败后仍能断网刷新并播放是验收条件。 |
+| 已完成 · 接入在线站 | 顶部入口、第四版创作页、返回主站与离线保存 | 构建自动验证 docs 与 dist 一致，核对 650 次起音，并模拟缓存往返。 |
+| 待办 1 · 声音 S | 按第 04 节检测 piano.ts 与 transport.ts | 沿用当前参数，只有同机复现超标才试调。避免扩大预取拖慢首音。 |
+| 待办 2 · 同版缓存 M | 第 05 节的 SW 与设置状态 | 先在 Chrome 复现。额外缓存占空间。重存失败后仍能断网刷新并播放是验收条件。 |
+| 待办 3 · 数据与发布 S | scripts/catalog.ts、曲目清单.csv 与第 09 节 | 复核曲库和构建产物，交付前跑完整清单并核实部署。 |
 
-S 预计 1–2 人日，M 预计 3–5 人日。创作已出本轮样稿。产品改动留到后续，暂不扩展其他阶段。
+S 预计 1–2 人日，M 预计 3–5 人日。入口已实现，真实设备声音、同版缓存保护及最终发布核验仍待完成。
 
 ## 09 直接推送 main 前的完整检查
 
@@ -106,7 +106,7 @@ python3 scripts/creative/sixth-raindrop.py --check
 npm test
 npm run build
 git diff --exit-code HEAD -- src/library/stats.json
-for p in index.html NOTICE.txt sw.js vendor/pdf.worker.min.mjs keys/v8-60.mp3 scores/846.pdf scores/halfbeat.mid
+for p in index.html creative/sixth-raindrop.html NOTICE.txt sw.js vendor/pdf.worker.min.mjs keys/v8-60.mp3 scores/846.pdf scores/halfbeat.mid
 do
   test -s "dist/$p"
 done
@@ -136,7 +136,7 @@ git status --short --untracked-files=all
 npm run preview -- --port 4173 --strictPort
 ```
 
-桌面 Chrome 打开预览地址，冷开、手弹、变速、切歌、分手、暂停，再打开原谱与瀑布。保存离线后断网刷新，切回在线，确认无控制台异常。另开作品页，按第 06 节逐段跳转、暂停续播、切换左右手，对照主副旋律和六处过渡，听完第 72 小节的余音。按第 04 节记录结果。检查 git status 仅有预期文件，提交前复核暂存差异。如合并 main 后内容变化，须在最终待推送版本重跑。只推送已检查的提交，推送后由管家核实 Pages 部署结果。
+桌面 Chrome 打开预览地址，冷开、手弹、变速、切歌、分手、暂停，再打开原谱与瀑布。保存离线后断网刷新，切回在线，确认无控制台异常。从主站点「原创 · 第六滴雨」，按第 06 节逐段跳转、暂停续播、切换声部，听完第 72 小节的余音。断网后再次从入口打开第四版并点击「返回弦间钢琴」，确认主站可用。按第 04 节记录结果。检查 git status 仅有预期文件，提交前复核暂存差异。如合并 main 后内容变化，须在最终待推送版本重跑。只推送已检查的提交，推送后由管家核实 Pages 部署结果。
 
 ## 10 所有者已决定
 

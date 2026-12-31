@@ -21,7 +21,8 @@ writeFileSync(
 )
 const assets = Object.fromEntries(
   files
-    .filter((f) => f !== 'index.html' && !f.startsWith('assets/'))
+    // Only the single-file edition omits the separate story page.
+    .filter((f) => f !== 'index.html' && f !== 'creative/sixth-raindrop.html' && !f.startsWith('assets/'))
     .map((f) => [f, read(f).toString('base64')]),
 )
 const html = read('index.html')

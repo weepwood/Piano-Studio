@@ -6,10 +6,11 @@
   "scripts": {
     "dev": "vite --host 127.0.0.1",
     "build": "tsc --noEmit && vite build && node scripts/pack.mjs",
-    "test": "tsx --test tests/*.test.ts",
+    "postbuild": "node tests/creative-site.mjs",
+    "test": "node --import tsx --test tests/*.test.ts",
     "preview": "vite preview --host 127.0.0.1",
     "test:browser": "node tests/browser.mjs",
-    "catalog": "tsx scripts/catalog.ts",
+    "catalog": "node --import tsx scripts/catalog.ts",
     "prebuild": "node scripts/vendor.mjs && npm run catalog",
     "predev": "node scripts/vendor.mjs",
     "test:playback": "node tests/performance.mjs",
