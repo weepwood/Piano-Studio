@@ -14,6 +14,7 @@ import { midi } from '../src/music/midi.ts'
 import { harmonySegments } from '../src/music/harmony.ts'
 import { cascade } from '../src/ui/cascade.ts'
 import { fitSong, keyboardLayout } from '../src/ui/keys.ts'
+import { XmlScoreCache } from '../src/ui/xmlScores.ts'
 
 const rows = []
 const median = (samples) => samples.sort((a, b) => a - b)[samples.length >> 1]
@@ -273,6 +274,9 @@ async function xmlScore() {
   Element.prototype.remove = function () {
     this.parentNode?.removeChild(this)
   }
+  Element.prototype.replaceChildren = function () {
+    while (this.firstChild) this.removeChild(this.firstChild)
+  }
   document.querySelector = (selector) => document.getElementById(selector.slice(1))
   Object.assign(Element.prototype, {
     clientWidth: 1222,
@@ -309,25 +313,81 @@ async function xmlScore() {
     '</part></score-partwise>'
 
   const load = [],
-    render = []
-  for (let i = 0; i < 6; i++) {
-    const div = document.createElement('div')
-    document.body.appendChild(div)
-    const osmd = new OpenSheetMusicDisplay(div, { autoResize: false, backend: 'svg' })
+    render = [],
+    uncached = [],
+    first = [],
+    hit = []
+  const options = { autoResize: false, backend: 'svg' }
+  const mount = () => document.body.appendChild(document.createElement('div'))
+  // Keep the old load/render breakdown and separately time the complete old open.
+  async function original(i) {
+    const div = mount()
+    const open = performance.now()
+    const osmd = new OpenSheetMusicDisplay(div, options)
     const start = performance.now()
     await osmd.load(xml)
     const loaded = performance.now()
     osmd.render()
     const end = performance.now()
-    assert.ok(div.getElementsByTagName('svg').length && div.getElementsByTagName('path').length)
     if (i) {
       load.push(loaded - start)
       render.push(end - loaded)
+      uncached.push(end - open)
     }
-    document.body.removeChild(div)
+    assert.ok(div.getElementsByTagName('svg').length && div.getElementsByTagName('path').length)
+    osmd.dispose()
+    div.remove()
+  }
+  let pathCount
+  async function cached(i) {
+    const cache = new XmlScoreCache()
+    let creates = 0
+    async function open(container) {
+      const request = {
+        container,
+        xml,
+        scale: 1,
+        signal: new AbortController().signal,
+        create: () => {
+          creates++
+          return new OpenSheetMusicDisplay(container, options)
+        },
+      }
+      const start = performance.now()
+      await cache.render(request)
+      return performance.now() - start
+    }
+    const div = mount()
+    const cold = await open(div)
+    const paths = div.getElementsByTagName('path')
+    pathCount = paths.length
+    assert.ok(div.getElementsByTagName('svg').length && paths.length)
+    const expected = div.toString()
+    paths[0].setAttribute('fill', 'orange')
+    div.remove()
+    const next = mount()
+    const warm = await open(next)
+    assert.equal(creates, 1, 'a hit must skip OSMD construction, load and render')
+    assert.equal(next.toString(), expected, 'all pages, attributes, text and path geometry must match')
+    assert.notEqual(next.getElementsByTagName('path')[0], paths[0])
+    next.remove()
+    if (i) {
+      first.push(cold)
+      hit.push(warm)
+    }
+  }
+  for (let i = 0; i < 6; i++) {
+    if (i % 2) await original(i)
+    await cached(i)
+    if (!(i % 2)) await original(i)
   }
   measure('OSMD / 32 bars / load', load, 'ms')
   measure('OSMD / 32 bars / SVG', render, 'ms')
+  measure('OSMD / original open', uncached, 'ms')
+  measure('OSMD / first + save', first, 'ms')
+  measure('OSMD / reopen', hit, 'ms · ' + pathCount + ' paths · 0/' + hit.length + ' OSMD creations')
+  rows.push(['OSMD / first vs hit', (median(first) / median(hit)).toFixed(2), 'x'])
+  rows.push(['OSMD / original vs hit', (median(uncached) / median(hit)).toFixed(2), 'x'])
 }
 
 await startup()

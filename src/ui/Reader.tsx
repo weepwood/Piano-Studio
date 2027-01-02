@@ -2,10 +2,12 @@ import { useEffect, useState, useRef } from 'react'
 import { ChevronLeft, ChevronRight, Minus, Plus, Download } from 'lucide-react'
 import { bytes, jsFile, portable } from '../assets'
 import { PdfPageCache } from './pdfPages'
+import { XmlScoreCache } from './xmlScores'
 import type { PDFDocumentProxy } from 'pdfjs-dist'
 import type { OpenSheetMusicDisplay } from 'opensheetmusicdisplay'
 export type DocumentData = { name: string; file?: File; pdf?: string; xml?: string; page?: number }
 const pages = new PdfPageCache()
+const scores = new XmlScoreCache()
 let lib: Promise<typeof import('pdfjs-dist')> | undefined
 class BinaryDataFactory {
   async fetch({ kind, filename }: { kind: string; filename: string }) {
@@ -77,22 +79,66 @@ export function Reader({
     div = useRef<HTMLDivElement>(null),
     body = useRef<HTMLDivElement>(null)
   const image = item.file && /\.(png|jpe?g|webp)$/i.test(item.file.name)
+  const [layout, refreshLayout] = useState(0)
   useEffect(() => {
+    const container = div.current,
+      xml = item.xml
+    if (!container || !xml) return
+    const controller = new AbortController()
+    const { signal } = controller
+    setBusy(true)
+    setError('')
+    // Even a warm loader yields until the parent dialog has called showModal().
+    void getXml()
+      .then(({ OpenSheetMusicDisplay }) =>
+        scores.render({
+          xml,
+          container,
+          scale,
+          signal,
+          create: () => new OpenSheetMusicDisplay(container, { autoResize: false, backend: 'svg' }),
+        }),
+      )
+      .then(() => {
+        if (!signal.aborted) setBusy(false)
+      })
+      .catch((e) => {
+        if (signal.aborted) return
+        console.warn(e)
+        setError('无法渲染原谱。请检查文件内容，或下载谱本后用阅读器打开。')
+      })
+    return () => {
+      controller.abort()
+      container.replaceChildren()
+    }
+  }, [item, scale, layout])
+  useEffect(() => {
+    // Observe the viewport's outer width. Inserting a tall score can change the
+    // inner width via its scrollbar, which must not start another layout.
+    const viewport = body.current
+    if (!item.xml || !viewport || typeof ResizeObserver === 'undefined') return
+    let timer = 0,
+      width = 0
+    const observer = new ResizeObserver(() => {
+      const next = viewport.offsetWidth
+      if (!next || next === width) return
+      clearTimeout(timer)
+      if (width) timer = window.setTimeout(() => refreshLayout((n) => n + 1), 150)
+      width = next
+    })
+    observer.observe(viewport, { box: 'border-box' })
+    return () => {
+      clearTimeout(timer)
+      observer.disconnect()
+    }
+  }, [item])
+  useEffect(() => {
+    if (item.xml) return
     const source = item.file ? Symbol() : item.pdf!
     let cancelled = false,
       uri = '',
       destroy = () => {}
     ;(async () => {
-      if (item.xml) {
-        const { OpenSheetMusicDisplay } = await getXml()
-        if (!div.current || cancelled) return
-        const osmd = new OpenSheetMusicDisplay(div.current, { autoResize: false, backend: 'svg' })
-        await osmd.load(item.xml)
-        if (cancelled) return
-        osmd.render()
-        setBusy(false)
-        return
-      }
       const data = item.file ? new Uint8Array(await item.file.arrayBuffer()) : await bytes(item.pdf!)
       if (cancelled) return
       uri = URL.createObjectURL(new Blob([data], { type: image ? item.file!.type : 'application/pdf' }))
