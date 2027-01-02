@@ -7,7 +7,7 @@ import { readFileSync, statSync } from 'node:fs'
 import { createCanvas } from '@napi-rs/canvas'
 import { getDocument } from 'pdfjs-dist/legacy/build/pdf.mjs'
 import { library, readEdition } from '../src/library/index.ts'
-import { matchesEdition, normalizeSearch } from '../src/library/series.ts'
+import { searchEditions, searchTerms } from '../src/library/search.ts'
 import { Piano } from '../src/audio/piano.ts'
 import { Transport } from '../src/audio/transport.ts'
 import { midi } from '../src/music/midi.ts'
@@ -131,8 +131,7 @@ async function catalogue() {
     switchCosts = []
   for (let i = 0; i < 36; i++) {
     let start = performance.now()
-    const terms = '肖邦'.split(/\s+/).map(normalizeSearch)
-    const hits = library.filter((x) => matchesEdition(x, terms))
+    const hits = searchEditions(searchTerms('肖邦'))
     const elapsed = performance.now() - start
     assert.ok(hits.length)
     start = performance.now()

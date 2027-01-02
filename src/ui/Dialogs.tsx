@@ -1,14 +1,13 @@
 import { Choice, namedOptions } from './Choice'
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { Download, Play, ArrowUpRight, Check, Heart, Music2, Search, Trash2, X } from 'lucide-react'
 import { library, type Edition } from '../library'
 import wish from '../library/wishlist.json'
 import type { LocalEntry } from '../library/local'
 import { catalogue } from '../library/catalogues'
+import { matchesRow, prepareSearchIndex, searchEditions, searchLocal, searchTerms } from '../library/search'
 import {
   beethoven,
-  matchesEdition,
-  normalizeSearch as norm,
   animeFor,
   popular,
   originalTune,
@@ -121,8 +120,18 @@ export function Library(props: LibraryProps) {
     [composer, setComposer] = useState(''),
     [list, setList] = useState(0)
   const q = search.trim(),
-    terms = q.split(/\s+/).map(norm),
-    match = (s: string) => terms.every((t) => norm(s).includes(t))
+    terms = searchTerms(q)
+  const favorites = useMemo(() => new Set(fav), [fav])
+  // Show the empty-query list immediately. If typing beats idle time, the
+  // first search will initialize the same index synchronously.
+  useEffect(() => {
+    if (typeof requestIdleCallback === 'function') {
+      const idle = requestIdleCallback(prepareSearchIndex)
+      return () => cancelIdleCallback(idle)
+    }
+    const timer = window.setTimeout(prepareSearchIndex, 0)
+    return () => window.clearTimeout(timer)
+  }, [])
   function clearFilters() {
     setStyle('')
     setFilter('')
@@ -135,29 +144,25 @@ export function Library(props: LibraryProps) {
     setList(0)
   }
   const selection = list === 2 ? (cycle ? beethoven[Number(cycle) - 1] : beethoven.flat()) : library
-  const hits = selection.filter(
-    (e) =>
-      matchesEdition(e, terms) &&
-      (!style || e.style === style) &&
-      (!composer || e.composer === composer) &&
-      collections[list][1](e) &&
-      (!level || level === e.level) &&
-      (tab !== 1 || fav.includes(e.id)),
-  )
-  const links = external.filter((e) => match(e.join(' ')))
-  const more = links.filter((e) => !hits.some((h) => h.source === e[4]))
-  const mine = files.filter(
-    (s) =>
-      match([s.title, s.name, s.composer, s.category].join(' ')) &&
-      (!filter || (filter === 'play' ? s.mode === 'play' : s.mode !== 'play')),
-  )
+  const hits = searchEditions(terms, {
+    selection,
+    style,
+    composer,
+    collection: collections[list][1],
+    level,
+    favorites: tab === 1 ? favorites : undefined,
+  })
+  const links = external.filter((e) => matchesRow(e, terms))
+  const sources = q && tab === 0 ? new Set(hits.map((h) => h.source)) : undefined
+  const more = sources ? links.filter((e) => !sources.has(e[4])) : []
+  const mine = searchLocal(files, terms, filter)
   const temporary = files.some((s) => s.temporary)
   const playable = files.filter((s) => s.mode === 'play').length
   const linked = new Map<string, LocalEntry>()
   for (const e of files)
     if (e.link && (!linked.has(e.link) || (linked.get(e.link)?.mode !== 'play' && e.mode === 'play')))
       linked.set(e.link, e)
-  const candidates = wish.filter((row) => (!kind || row[0] === kind) && match(row.join(' ')))
+  const candidates = wish.filter((row) => (!kind || row[0] === kind) && matchesRow(row, terms))
   const ready = candidates.filter(([, title]) => linked.get(title)?.mode === 'play')
   const wants = readyOnly
     ? ready
@@ -383,8 +388,8 @@ export function Library(props: LibraryProps) {
             <div className={'songItem' + (current.id === e.id ? ' selected' : '')} key={e.id}>
               <button
                 className="heart"
-                aria-label={(fav.includes(e.id) ? '取消收藏' : '收藏') + e.title}
-                aria-pressed={fav.includes(e.id)}
+                aria-label={(favorites.has(e.id) ? '取消收藏' : '收藏') + e.title}
+                aria-pressed={favorites.has(e.id)}
                 onClick={() => favorite(e.id)}
               >
                 <Heart />

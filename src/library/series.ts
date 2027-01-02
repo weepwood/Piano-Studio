@@ -113,10 +113,20 @@ export const normalizeSearch = (s: string) =>
     .normalize('NFD')
     .replace(/[\u0300-\u036f\s.,·]/g, '')
 
+// Published editions are immutable. A different edition with the same ID can
+// carry different metadata, so cache by object identity.
+const texts = new WeakMap<Edition, string>()
+export function editionText(e: Edition) {
+  let text = texts.get(e)
+  if (text === undefined) {
+    text = normalizeSearch([e.title, e.composer, e.name, e.writer, e.opus, e.style, keywords(e)].join(' '))
+    texts.set(e, text)
+  }
+  return text
+}
+
 export function matchesEdition(e: Edition, terms: string[]) {
-  const text = normalizeSearch(
-    [e.title, e.composer, e.name, e.writer, e.opus, e.style, keywords(e)].join(' '),
-  )
+  const text = editionText(e)
   return terms.every((term) => text.includes(term))
 }
 
