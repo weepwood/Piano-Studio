@@ -27,6 +27,7 @@ const onsets = (n: { at: number }) => n.at
 type Beam = {
   x: number
   width: number
+  strokes: CanvasGradient[]
   black: boolean
   el: HTMLElement
   lit: number
@@ -35,6 +36,7 @@ type Beam = {
   strength: number
 }
 type Spark = { x: number; start: number; vx: number; vy: number; life: number; size: number; ink: number }
+type Dot = { x: number; y: number; r: number; alpha: number; next?: Dot }
 export function cascade(
   c: CanvasRenderingContext2D,
   layout: KeyLayout,
@@ -47,17 +49,33 @@ export function cascade(
 ) {
   const colors = palette(scene),
     light = colors.map(brush)
+  const hands = colors.slice(0, 2)
   const lanes = new Map<number, Beam>()
   const unit = (w / layout.length) * 1.68
   const simple = reduce || scene === 'clear'
   const embers: Spark[] = []
   const y = h - 1
   const px = y / horizon
+  // Waterfall sets the two backing-store scales independently after pixel rounding.
+  const { a: sx, d: sy } = c.getTransform()
   for (const [i, k] of layout.entries()) {
     const bw = clamp(w * k.width * (k.white ? 0.73 : 0.76), 3, 44)
+    const center = w * k.center,
+      x = center - bw / 2
+    // The horizontal gradient stays on the key while the note falls.
+    const strokes = hands.map((color) => {
+      const g = c.createLinearGradient(x, 0, x + bw, 0)
+      g.addColorStop(0, color + '95')
+      g.addColorStop(0.09, color)
+      g.addColorStop(0.5, color + 'cd')
+      g.addColorStop(0.95, color)
+      g.addColorStop(1, color + '91')
+      return g
+    })
     lanes.set(k.pitch, {
-      x: w * k.center,
+      x: center,
       width: bw,
+      strokes,
       black: !k.white,
       el: keys.children[i] as HTMLElement,
       lit: -2,
@@ -66,17 +84,9 @@ export function cascade(
       strength: 0,
     })
   }
-  const strokes = colors.map((color) => {
-    const g = c.createLinearGradient(0, 0, 1, 0)
-    g.addColorStop(0, color + '95')
-    g.addColorStop(0.09, color)
-    g.addColorStop(0.5, color + 'cd')
-    g.addColorStop(0.95, color)
-    g.addColorStop(1, color + '91')
-    return g
-  })
-  const trail = colors.map((color) => {
-    const g = c.createLinearGradient(0, 0, 0, 1)
+  const tail = Math.min(48, h * 0.13)
+  const trail = hands.map((color) => {
+    const g = c.createLinearGradient(0, 0, 0, tail)
     g.addColorStop(0, color + '00')
     g.addColorStop(1, color + '48')
     return g
@@ -84,35 +94,28 @@ export function cascade(
   const top = c.createLinearGradient(0, 0, 0, h * 0.12)
   top.addColorStop(0, '#0a1120d0')
   top.addColorStop(1, '#0a112000')
+  // Consecutive glows and sparks set their own alpha. Reset only before opaque drawing.
   function shine(ink: number, x: number, y: number, rx: number, ry: number, alpha: number) {
     c.globalAlpha = alpha
     c.drawImage(light[ink], x - rx, y - ry, 2 * rx, 2 * ry)
-    c.globalAlpha = 1
   }
   function note(lane: Beam, ink: number, start: number, end: number, hit: boolean) {
     const bw = lane.width,
       x = lane.x - bw / 2
     const height = Math.max(2, end - start)
     const r = Math.min(6, bw * 0.26, height * 0.44)
-    if (!simple) {
-      const tail = Math.min(48, h * 0.13)
-      c.save()
-      c.translate(x, start - tail + 2)
-      c.scale(bw, tail)
-      c.fillStyle = trail[ink]
-      c.fillRect(0, 0, 1, 1)
-      c.restore()
-      shine(ink, lane.x, (end + start) / 2, bw * 1.32, height * 0.65 + 14, 0.36)
-    }
     c.beginPath()
+    if (!simple) {
+      c.setTransform(sx, 0, 0, sy, 0, (start - tail + 2) * sy)
+      c.fillStyle = trail[ink]
+      c.fillRect(x, 0, bw, tail)
+      c.setTransform(sx, 0, 0, sy, 0, 0)
+      shine(ink, lane.x, (end + start) / 2, bw * 1.32, height * 0.65 + 14, 0.36)
+      c.globalAlpha = 1
+    }
     c.roundRect(x, start, bw, height, r)
-    c.save()
-    c.translate(x, 0)
-    c.scale(bw, 1)
-    c.fillStyle = strokes[ink]
+    c.fillStyle = lane.strokes[ink]
     c.fill()
-    c.restore()
-    c.lineWidth = 1
     c.strokeStyle = hit ? '#ffffff' : lane.black ? '#0b192c' : '#ffffffaa'
     c.stroke()
     c.fillStyle = '#ffffff95'
@@ -140,8 +143,21 @@ export function cascade(
       })
     }
   }
+  const inks = [...colors, '#fff']
+  const dots: Dot[] = []
+  // One list per color and 8-bit opacity. A lone dot keeps its original precision.
+  const buckets = new Array<Dot | undefined>(inks.length * 256)
+  const pixel = 1 / Math.max(sx, sy)
+  function canPair(a: Dot, b: Dot) {
+    // Compound paths rasterize larger circles differently. Keep bright edges independent.
+    if (Math.max(a.r, b.r) > pixel && Math.max(a.alpha, b.alpha) > 0.1) return false
+    // A single fill would lose additive light if even the antialiased edges overlapped.
+    const gap = a.r + b.r + 2 * pixel
+    return Math.abs(a.x - b.x) > gap || Math.abs(a.y - b.y) > gap
+  }
   function drawSparks(now: number) {
-    c.globalCompositeOperation = 'lighter'
+    if (!embers.length) return
+    let stroke = ''
     for (let i = embers.length - 1; i >= 0; i--) {
       const s = embers[i],
         dt = (now - s.start) * 0.001,
@@ -157,7 +173,7 @@ export function cascade(
         alpha = (1 - f) ** 1.1
       if (r > 1) shine(s.ink, x, yy, r * 4, r * 4, alpha * 0.73)
       if (i % 5 === 0 && f < 0.46) {
-        c.strokeStyle = colors[s.ink]
+        if (stroke !== colors[s.ink]) c.strokeStyle = stroke = colors[s.ink]
         c.globalAlpha = 0.75 - f
         c.lineWidth = r * 0.86
         c.beginPath()
@@ -165,14 +181,40 @@ export function cascade(
         c.lineTo(x - s.vx * 0.025, yy + s.vy * 0.036 * (1 - f))
         c.stroke()
       }
-      c.globalAlpha = alpha
-      c.fillStyle = i % 3 ? colors[s.ink] : '#fff'
-      c.beginPath()
-      c.arc(x, yy, r, 0, Math.PI * 2)
-      c.fill()
+      // 'lighter' lets us draw the cores after the glows and streaks. Reuse the
+      // projected dots independently of the swap/pop that removes expired sparks.
+      const key = (i % 3 ? s.ink : 3) * 256 + Math.round(Math.min(1, alpha) * 255)
+      const dot = (dots[i] ??= { x, y: yy, r, alpha })
+      dot.x = x
+      dot.y = yy
+      dot.r = r
+      dot.alpha = alpha
+      dot.next = buckets[key]
+      buckets[key] = dot
     }
-    c.globalAlpha = 1
-    c.globalCompositeOperation = 'source-over'
+    let ink = -1
+    for (let key = 0; key < buckets.length; key++) {
+      let dot = buckets[key]
+      if (!dot) continue
+      buckets[key] = undefined
+      const color = key >> 8
+      if (color !== ink) {
+        ink = color
+        c.fillStyle = inks[ink]
+      }
+      c.globalAlpha = dot.next ? (key & 255) / 255 : dot.alpha
+      while (dot) {
+        c.beginPath()
+        c.arc(dot.x, dot.y, dot.r, 0, Math.PI * 2)
+        if (dot.next && canPair(dot, dot.next)) {
+          dot = dot.next
+          c.moveTo(dot.x + dot.r, dot.y)
+          c.arc(dot.x, dot.y, dot.r, 0, Math.PI * 2)
+        }
+        c.fill()
+        dot = dot.next
+      }
+    }
   }
   let previous = -1
   const song = t.song
@@ -219,6 +261,7 @@ export function cascade(
         note(lane, ink, topY, bottom, hit && playing)
       }
     }
+    c.lineWidth = 1
     slice(time, time + across, 0, true)
     if (t.loop && across < horizon) {
       const duration = region.b - region.a
@@ -253,11 +296,13 @@ export function cascade(
       shine(ink, lane.x, y, size * (1.7 + flare), size * (1.9 + flare), 0.64)
       shine(ink, lane.x, y, size * (3.5 + flare), 12 + flare * 11, 0.98)
       shine(ink, lane.x, y, size * 0.66, h * 0.46, 0.26)
+      c.globalAlpha = 1
       c.fillStyle = '#fff'
       c.fillRect(lane.x - size * 0.55, y - 2, size * 1.1, 3)
     }
-    c.globalCompositeOperation = 'source-over'
     drawSparks(now)
+    c.globalAlpha = 1
+    c.globalCompositeOperation = 'source-over'
     return t.status === 'playing' || embers.length > 0
   }
   return frame
