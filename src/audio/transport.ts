@@ -2,6 +2,17 @@ import { shapeDynamics } from '../music/dynamics'
 import { lower, clamp, type Song } from '../music/model'
 import type { Piano } from './piano'
 
+// A reopened catalogue performance keeps its notes. Reuse only the derived
+// velocities, never the transport state, and let eviction release both together.
+const dynamics = new WeakMap<Song, Uint8Array>()
+function levelsFor(song: Song) {
+  const cached = dynamics.get(song)
+  if (cached) return cached
+  const levels = shapeDynamics(song)
+  if (levels) dynamics.set(song, levels)
+  return levels
+}
+
 export type Segment = { a: number; b: number }
 export class Transport {
   song: Song
@@ -30,7 +41,7 @@ export class Transport {
     song: Song,
   ) {
     this.song = song
-    this.levels = shapeDynamics(song)
+    this.levels = levelsFor(song)
   }
   private velocity(i: number) {
     return this.expressive && this.levels ? this.levels[i] : this.song.notes[i].velocity
@@ -54,7 +65,7 @@ export class Transport {
   change(song: Song) {
     this.pause()
     this.song = song
-    this.levels = shapeDynamics(song)
+    this.levels = levelsFor(song)
     this.offset = 0
     this.section = undefined
     this.loop = false

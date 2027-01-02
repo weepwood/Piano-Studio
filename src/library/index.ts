@@ -11,7 +11,27 @@ export const library = editions.map((e) => {
   return { ...e, ...detail }
 })
 export type Edition = (typeof library)[number]
-export async function readEdition(e: Edition): Promise<Song> {
+
+// Catalogue editions and their parsed scores are immutable for the page lifetime.
+// Keep only a short practice history, including pending reads. An evicted request
+// can still finish for its caller, but must never displace a newer request.
+const recent = new Map<Edition, Promise<Song>>()
+const historySize = 4
+export function readEdition(e: Edition): Promise<Song> {
+  let request = recent.get(e)
+  if (request) recent.delete(e)
+  else {
+    request = parseEdition(e)
+    void request.catch(() => {
+      if (recent.get(e) === request) recent.delete(e)
+    })
+  }
+  recent.set(e, request)
+  if (recent.size > historySize) recent.delete(recent.keys().next().value!)
+  return request
+}
+
+async function parseEdition(e: Edition): Promise<Song> {
   if (e.id === '846') return prelude()
   const data = await bytes('scores/' + e.id + '.mid')
   const song = midi(data, e.title, {
