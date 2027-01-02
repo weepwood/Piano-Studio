@@ -1,9 +1,11 @@
 import { useEffect, useState, useRef } from 'react'
 import { ChevronLeft, ChevronRight, Minus, Plus, Download } from 'lucide-react'
 import { bytes, jsFile, portable } from '../assets'
+import { PdfPageCache } from './pdfPages'
 import type { PDFDocumentProxy } from 'pdfjs-dist'
 import type { OpenSheetMusicDisplay } from 'opensheetmusicdisplay'
 export type DocumentData = { name: string; file?: File; pdf?: string; xml?: string; page?: number }
+const pages = new PdfPageCache()
 let lib: Promise<typeof import('pdfjs-dist')> | undefined
 class BinaryDataFactory {
   async fetch({ kind, filename }: { kind: string; filename: string }) {
@@ -59,13 +61,15 @@ export function Reader({
   children?: React.ReactNode
   autoPage?: number
 }) {
-  const [pdf, setDoc] = useState<PDFDocumentProxy>(),
+  const [opened, setDoc] = useState<{ item: DocumentData; pdf: PDFDocumentProxy; source: string | symbol }>(),
     [page, setPage] = useState(item.page || 1),
     [scale, zoom] = useState(1),
     [error, setError] = useState(''),
     [busy, setBusy] = useState(true),
     [url, setUrl] = useState('')
   const [sync, setSync] = useState(true)
+  const active = opened?.item === item ? opened : undefined
+  const pdf = active?.pdf
   useEffect(() => {
     if (autoPage && sync) setPage(autoPage)
   }, [autoPage, sync])
@@ -74,6 +78,7 @@ export function Reader({
     body = useRef<HTMLDivElement>(null)
   const image = item.file && /\.(png|jpe?g|webp)$/i.test(item.file.name)
   useEffect(() => {
+    const source = item.file ? Symbol() : item.pdf!
     let cancelled = false,
       uri = '',
       destroy = () => {}
@@ -110,53 +115,54 @@ export function Reader({
         void task.destroy()
       }
       const doc = await task.promise
-      if (!cancelled) setDoc(doc)
+      if (!cancelled) setDoc({ item, pdf: doc, source })
     })().catch((e) => {
       if (!cancelled) console.warn(e)
       if (!cancelled) setError('无法渲染原谱。请检查文件内容，或下载谱本后用阅读器打开。')
     })
     return () => {
       cancelled = true
+      if (typeof source === 'symbol') pages.forget(source)
       if (uri) URL.revokeObjectURL(uri)
       destroy()
     }
   }, [item, image])
   useEffect(() => {
-    if (!pdf) return
-    let cancelled = false,
-      stop = () => {}
+    const c = canvas.current,
+      container = body.current
+    if (!active || !c || !container) return
+    const controller = new AbortController()
+    const { signal } = controller
     setBusy(true)
     setError('')
-    void pdf
-      .getPage(page)
-      .then(async (p) => {
-        if (cancelled || !canvas.current || !body.current) return
-        const c = canvas.current,
-          basic = p.getViewport({ scale: 1 })
-        const factor = Math.min(
-          2900 / basic.width,
-          3500 / basic.height,
-          (Math.max(600, body.current.clientWidth - 22) * scale * 1.75) / basic.width,
-        )
-        const viewport = p.getViewport({ scale: factor })
-        c.width = viewport.width
-        c.height = viewport.height
-        const task = p.render({ canvas: c, viewport })
-        stop = () => task.cancel()
-        await task.promise
-        if (!cancelled) {
+    void pages
+      .render({
+        pdf: active.pdf,
+        source: active.source,
+        page,
+        scale,
+        canvas: c,
+        signal,
+        view: () => {
+          const style = getComputedStyle(c)
+          return {
+            width: container.clientWidth,
+            dpr: window.devicePixelRatio,
+            theme: style.colorScheme + '/' + style.backgroundColor,
+          }
+        },
+      })
+      .then(() => {
+        if (!signal.aborted) {
           setBusy(false)
-          body.current.scrollTop = 0
+          container.scrollTop = 0
         }
       })
       .catch(() => {
-        if (!cancelled) setError('这页谱面无法显示')
+        if (!signal.aborted) setError('这页谱面无法显示')
       })
-    return () => {
-      cancelled = true
-      stop()
-    }
-  }, [pdf, page, scale])
+    return () => controller.abort()
+  }, [active, page, scale])
   return (
     <div className="reader">
       <div className="readingControls">
